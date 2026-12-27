@@ -1,0 +1,265 @@
+/* ============================================================
+   INTI — fondasi untuk semua fitur baru.
+   - Registri modul: tiap fitur mendaftar lewat INTI.daftar({...})
+   - Migrasi save: tiap modul memberi nilai default lewat norm(S)
+   - Mesin NPC: hobi, kesukaan, ketidaksukaan, ingatan, preferensi yang bisa dipelajari
+   - Mesin kuis: soal pilihan ganda (bank soal di data/soal.js + matematika otomatis)
+   - Kuota per tahun, buku kas (pemasukan/pengeluaran)
+   Kode game utama membuka fungsinya lewat window.KS (dibuat di index.html).
+   ============================================================ */
+window.MODS = [];
+window.INTI = (function () {
+  const K = () => window.KS;
+  const I = {};
+
+  /* ---------- registri modul ----------
+     Bentuk modul: { id, norm(S), tahun(t), act:{...}, aktivitas(umur)->html,
+                     profil(p)->html, aksiOrang(p)->html, rel(p,k)->teks tambahan } */
+  I.daftar = m => { MODS.push(m); return m };
+  I.html = (hook, ...a) => MODS.map(m => (m[hook] ? m[hook](...a) || '' : '')).join('');
+
+  /* ---------- angka acak berbenih (supaya data NPC tetap sama setiap dimuat) ---------- */
+  I.hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
+  I.acak = seed => { let a = I.hash(seed); return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } };
+
+  /* ---------- kuota per tahun (reset setiap ulang tahun) ---------- */
+  I.kuota = (k, n, pesan) => {
+    const S = K().S, c = S.done['q:' + k] || 0;
+    if (c >= n) { K().toast(pesan || `Sudah ${n}× tahun ini`); return false }
+    S.done['q:' + k] = c + 1; return true;
+  };
+  I.sisa = (k, n) => Math.max(0, n - (K().S.done['q:' + k] || 0));
+
+  /* ---------- uang & buku kas ---------- */
+  I.catat = (n, ket, kat) => { const S = K().S; S.buku.unshift({ a: S.age, n: Math.round(n), k: ket, c: kat || 'lain' }); if (S.buku.length > 120) S.buku.length = 120 };
+  I.bayar = (n, ket, kat) => {
+    const S = K().S; n = Math.round(n);
+    if (S.money < n) { K().toast('Uang tidak cukup · butuh ' + K().rp(n)); return false }
+    S.money -= n; I.catat(-n, ket, kat); return true;
+  };
+  I.terima = (n, ket, kat) => { K().S.money += Math.round(n); I.catat(n, ket, kat) };
+
+  /* ---------- mesin NPC ---------- */
+  const D = () => window.DATA.npc;
+  I.pref = kode => D().suka.find(x => x[0] === kode);
+  // Lengkapi NPC lama maupun baru dengan data kepribadian. Hasilnya tetap untuk id yang sama.
+  I.npcIsi = p => {
+    if (p.hobi && p.suka && p.benci) { if (!p.tahu) p.tahu = []; return p }
+    const r = I.acak(p.id), d = D(), n = d.suka.length, pick = () => d.suka[Math.floor(r() * n)][0];
+    p.hobi = p.hobi || d.hobi[Math.floor(r() * d.hobi.length)];
+    const s = []; while (s.length < 2) { const k = pick(); if (!s.includes(k)) s.push(k) }
+    let b = pick(); while (s.includes(b)) b = pick();
+    p.suka = s; p.benci = b; p.tahu = p.tahu || [];
+    if (p.kenal == null) { const S = K().S; p.kenal = /Ayah|Ibu|Kakak|Adik/.test(p.type) ? 0 : S ? S.age : 0 }
+    return p;
+  };
+  I.npcBaru = (type, g, age, extra) => I.npcIsi(K().person(type, g, age, extra || {}));
+  I.orang = id => K().S.people.find(x => x.id === id);
+  // Pemain mempelajari kesukaan NPC lewat obrolan. Mengembalikan teks penemuan (atau '').
+  I.pelajari = p => {
+    I.npcIsi(p);
+    const belum = [...p.suka.map(k => ['s', k]), ['b', p.benci]].filter(([j, k]) => !p.tahu.includes(j + k));
+    if (!belum.length) return '';
+    const [j, k] = belum[0]; p.tahu.push(j + k);
+    const nm = I.pref(k)[1].toLowerCase();
+    return j === 's' ? ` Aku jadi tahu dia suka ${nm}.` : ` Ternyata dia tidak suka ${nm}.`;
+  };
+  I.tahuSuka = (p, k) => p.tahu.includes('s' + k);
+  I.tahuBenci = (p, k) => p.tahu.includes('b' + k);
+  // Reaksi hadiah: ditentukan selera, sifat, kedekatan, dan seberapa sering diberi (bukan acak murni).
+  I.reaksiHadiah = (p, kode, kali) => {
+    I.npcIsi(p);
+    const suka = p.suka.includes(kode), benci = p.benci === kode;
+    let d = suka ? 14 : benci ? -8 : 4;
+    if (d > 0 && p.tr === 'Pelit') d = Math.round(d * 1.5);
+    if (d > 0 && p.tr === 'Pemarah') d = Math.round(d * .8);
+    if (d > 0 && p.rel < 30) d = Math.round(d * .7);     // masih canggung
+    if (d > 0 && kali > 1) d = Math.max(1, Math.round(d / kali)); // terlalu sering memberi
+    return { d, suka, benci };
+  };
+
+  /* ---------- mesin kuis ---------- */
+  const acakUrut = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
+  // Soal matematika otomatis. lv 1 = SD, 2 = SMP, 3 = SMA ke atas.
+  I.soalMtk = lv => {
+    const R = K().R; let q, x;
+    const t = R(0, lv >= 3 ? 4 : lv >= 2 ? 3 : 2);
+    if (lv === 1) {
+      if (t === 0) { const a = R(5, 60), b = R(5, 40); q = `${a} + ${b} = ...`; x = a + b }
+      else if (t === 1) { const a = R(20, 90), b = R(1, a); q = `${a} − ${b} = ...`; x = a - b }
+      else { const a = R(2, 10), b = R(2, 10); q = `${a} × ${b} = ...`; x = a * b }
+    } else if (lv === 2) {
+      if (t === 0) { const a = R(12, 25), b = R(3, 12); q = `${a} × ${b} = ...`; x = a * b }
+      else if (t === 1) { const b = R(3, 12), x0 = R(4, 15); q = `${b * x0} ÷ ${b} = ...`; x = x0 }
+      else if (t === 2) { const p = [10, 20, 25, 50][R(0, 3)], n = R(2, 9) * 20; q = `${p}% dari ${n} = ...`; x = n * p / 100 }
+      else { const a = R(2, 9), b = R(1, 20), x0 = R(1, 10); q = `Jika ${a}x + ${b} = ${a * x0 + b}, maka x = ...`; x = x0 }
+    } else {
+      if (t === 0) { const a = R(11, 25); q = `${a}² = ...`; x = a * a }
+      else if (t === 1) { const a = R(2, 9), b = R(2, 9), x0 = R(-5, 12); q = `Jika ${a}x − ${b} = ${a * x0 - b}, maka x = ...`; x = x0 }
+      else if (t === 2) { const p = [15, 30, 40, 75][R(0, 3)], n = R(2, 9) * 40; q = `${p}% dari ${n} = ...`; x = n * p / 100 }
+      else if (t === 3) { const a = R(2, 6), n = R(2, 4); q = `${a} pangkat ${n} = ...`; x = a ** n }
+      else { const a = R(3, 9), b = R(3, 9); q = `Luas persegi panjang ${a} cm × ${b} cm = ... cm²`; x = a * b }
+    }
+    const pil = new Set([x]); let g = 0;
+    while (pil.size < 4 && g++ < 50) { const off = K().R(1, Math.max(3, Math.round(Math.abs(x) * .2))) * (Math.random() < .5 ? -1 : 1); pil.add(x + off) }
+    const arr = acakUrut([...pil]);
+    return { q, o: arr.map(String), a: arr.indexOf(x) };
+  };
+  I.ambilSoal = (topik, lv) => {
+    if (topik === 'mtk') return I.soalMtk(lv);
+    const b = window.DATA.soal[topik]; const s = b[Math.floor(Math.random() * b.length)];
+    const urut = acakUrut(s[1].map((t, i) => [t, i]));
+    return { q: s[0], o: urut.map(x => x[0]), a: urut.findIndex(x => x[1] === s[2]) };
+  };
+  // Jalankan kuis: o = { judul, topik (atau daftar topik), n, lv, akhir(benar, n) }
+  I.kuis = o => {
+    const { card, close, esc } = K(), n = o.n || 5, tp = [].concat(o.topik);
+    const dipakai = new Set(); const soal = [];
+    for (let i = 0, g = 0; soal.length < n && g < 60; g++) {
+      const s = I.ambilSoal(tp[i % tp.length], o.lv || 1);
+      if (dipakai.has(s.q)) continue; dipakai.add(s.q); soal.push(s); i++;
+    }
+    let i = 0, benar = 0;
+    const satu = () => {
+      const s = soal[i];
+      card(`<p class="kz-p">${esc(o.judul)} · soal ${i + 1}/${soal.length}</p><div class="kz-bar"><i style="width:${i / soal.length * 100}%"></i></div><h2 class="kz-q">${esc(s.q)}</h2><div class="kz-o">${s.o.map((t, j) => `<button class="btn g" data-j="${j}">${esc(t)}</button>`).join('')}</div><p class="kz-f" aria-live="polite"></p>`, ov => {
+        const bs = ov.querySelectorAll('[data-j]');
+        bs.forEach(b => b.onclick = () => {
+          const j = +b.dataset.j, ok = j === s.a; if (ok) benar++;
+          bs.forEach(x => { x.disabled = true; if (+x.dataset.j === s.a) x.classList.add('kz-ok'); else if (x === b) x.classList.add('kz-no') });
+          K().sfx && K().sfx(ok ? 'win' : 'lose');
+          ov.querySelector('.kz-f').textContent = ok ? 'Benar!' : 'Salah. Jawaban yang benar: ' + s.o[s.a];
+          const nx = document.createElement('button'); nx.className = 'btn'; nx.textContent = i + 1 < soal.length ? 'Soal berikutnya' : 'Lihat hasil';
+          nx.onclick = () => { close(ov); i++; if (i < soal.length) satu(); else o.akhir(benar, soal.length) };
+          ov.querySelector('.card').appendChild(nx); nx.focus();
+        });
+      }, true);
+    };
+    satu();
+  };
+
+  /* ---------- tampilan bersama ---------- */
+  I.baris = (label, nilai) => `<div class="kz-row"><span>${label}</span><b>${nilai}</b></div>`;
+  I.chip = t => `<span class="kz-chip">${t}</span>`;
+
+  document.head.insertAdjacentHTML('beforeend', `<style>
+.kz-p{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--mut)}
+.kz-bar{height:8px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft);margin-bottom:10px}
+.kz-bar i{display:block;height:100%;background:var(--gold)}
+.kz-q{font-family:inherit!important;font-size:20px!important;line-height:1.3!important}
+.kz-o{display:grid;gap:8px}.kz-o .btn{margin:0;text-align:left;padding:8px 12px}
+.kz-o .btn:disabled{opacity:1}
+.kz-o .kz-ok{background:var(--jade);color:#fff}.kz-o .kz-no{background:var(--red);color:#fff}
+.kz-f{font-weight:800;min-height:1.4em;margin:10px 0 0}
+.kz-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dashed color-mix(in srgb,var(--line) 25%,transparent);font-size:14px;font-weight:700}
+.kz-row span{color:var(--mut)}.kz-row b{text-align:right}
+.kz-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 9px;border:2px solid var(--line);border-radius:999px;background:var(--soft);font-size:13px;font-weight:800}
+.kz-chip.no{background:#fecaca;color:#1a1a1a}.kz-chip.ya{background:#bbf7d0;color:#1a1a1a}
+</style>`);
+
+  return I;
+})();
+
+/* ============================================================
+   Modul dasar: profil NPC + hadiah sesuai selera, dan Asah Otak (memakai mesin kuis).
+   ============================================================ */
+INTI.daftar({
+  id: 'inti',
+  norm(S) {
+    if (!S.buku) S.buku = [];
+    if (!S.asah) S.asah = { benar: 0, best: {} };
+    if (!S.ver || S.ver < 3) S.ver = 3;
+    S.people.forEach(INTI.npcIsi);
+  },
+  tahun() { KS.S.people.forEach(INTI.npcIsi) },
+
+  /* profil di halaman orang */
+  profil(p) {
+    INTI.npcIsi(p);
+    const S = KS.S, pr = INTI.pref, esc = KS.esc;
+    const suka = p.suka.map(k => INTI.tahuSuka(p, k) ? `<span class="kz-chip ya">${esc(pr(k)[1])}</span>` : `<span class="kz-chip">???</span>`).join('');
+    const benci = INTI.tahuBenci(p, p.benci) ? `<span class="kz-chip no">${esc(pr(p.benci)[1])}</span>` : `<span class="kz-chip">???</span>`;
+    const lama = S.age - (p.kenal || 0);
+    return `<div class="sec">Profil</div>` +
+      INTI.baris('Sifat', esc(p.tr || '-')) +
+      `<p class="story">${esc(window.DATA.npc.sifat[p.tr] || '')}</p>` +
+      INTI.baris('Hobi', esc(p.hobi)) +
+      INTI.baris('Kenal sejak', p.kenal ? `umurku ${p.kenal} (${lama} tahun)` : 'aku lahir') +
+      `<p class="story">Suka: ${suka}</p><p class="story">Tidak suka: ${benci}</p>` +
+      (p.tahu.length < 3 ? `<p class="story">Ngobrol atau curhat dengannya untuk mengenal seleranya.</p>` : '');
+  },
+  aksiOrang(p) {
+    return KS.item('hdhPilih', p.id, 'herb', '#bbf7d0', 'Pilih hadiah sesuai seleranya', 'Hadiah yang dia suka jauh lebih berkesan');
+  },
+  rel(p, k) { return (k === 'talk' || k === 'deep') ? INTI.pelajari(p) : '' },
+
+  aktivitas(a) {
+    if (a < 6) return '';
+    const S = KS.S, lv = INTI.lvOtak();
+    return `<div class="sec">Belajar mandiri</div>` + KS.item('asah', '', 'book', '#bfdbfe', 'Asah otak', `${lv[0]} · ${S.asah.benar} jawaban benar · sisa ${INTI.sisa('asah', 3)}× tahun ini`);
+  },
+
+  act: {
+    /* --- hadiah sesuai selera --- */
+    hdhPilih: id => KS.open(() => INTI.sheetHadiah(id)),
+    hdhBeri: v => {
+      const [id, kode] = v.split('|'), p = INTI.orang(id), g = INTI.pref(kode); if (!p || !g) return;
+      const harga = Math.round(g[2] * (KS.S.age < 18 ? .5 : 1));
+      if (!INTI.bayar(harga, `Hadiah ${g[3]} untuk ${p.name}`, 'hadiah')) return;
+      const dk = 'gh' + id, kali = KS.S.done[dk] = (KS.S.done[dk] || 0) + 1;
+      const r = INTI.reaksiHadiah(p, kode, kali);
+      p.rel = KS.cl(p.rel + r.d);
+      if (r.suka && !INTI.tahuSuka(p, kode)) p.tahu.push('s' + kode);
+      if (r.benci && !INTI.tahuBenci(p, kode)) p.tahu.push('b' + kode);
+      if (r.suka && kali === 1) KS.mem(p, `Kuberi ${g[3]}, kesukaannya`);
+      if (r.benci) KS.mem(p, `Kuberi ${g[3]} padahal dia tidak suka`);
+      const t = r.benci ? `Aku memberi ${p.name} ${g[3]}. Wajahnya langsung datar. "Eh... makasih." Sepertinya dia tidak suka ${g[1].toLowerCase()}.`
+        : r.suka ? `Aku memberi ${p.name} ${g[3]}. Matanya berbinar! "Kok kamu tahu aku suka ini?!"`
+          : `Aku memberi ${p.name} ${g[3]}. "Makasih ya," katanya sopan.`;
+      KS.done(KS.av(p), '#fbcfe8', t + (kali > 2 && r.d > 0 ? ' (Terlalu sering memberi hadiah, kesannya berkurang.)' : ''));
+    },
+
+    /* --- asah otak --- */
+    asah: () => KS.open(INTI.sheetAsah),
+    asahMain: topik => {
+      if (!INTI.kuota('asah', 3, 'Otakmu butuh istirahat. Coba lagi tahun depan.')) return;
+      const S = KS.S, lv = S.age < 12 ? 1 : S.age < 15 ? 2 : 3;
+      INTI.kuis({
+        judul: 'Asah otak · ' + window.DATA.soal.topik[topik], topik, n: 5, lv,
+        akhir(b, n) {
+          const S = KS.S, lv0 = INTI.lvOtak()[0];
+          S.asah.benar += b; S.asah.best[topik] = Math.max(S.asah.best[topik] || 0, b);
+          const sm = b * 2 - (b <= 1 ? 1 : 0);
+          KS.fx({ sma: sm, hap: b >= 4 ? 3 : b <= 1 ? -2 : 0 });
+          const lv1 = INTI.lvOtak()[0];
+          KS.done('book', '#bfdbfe', `Aku mengerjakan ${n} soal ${window.DATA.soal.topik[topik].toLowerCase()} dan menjawab benar ${b}. ` + (b === n ? 'Sempurna!' : b >= 3 ? 'Lumayan.' : 'Masih harus banyak belajar.') + (lv1 !== lv0 ? ` Kemampuan berpikirku naik menjadi "${lv1}"!` : ''));
+        }
+      });
+    }
+  }
+});
+
+/* tingkat Asah Otak: membuka soal yang memberi kecerdasan lebih besar lewat statistik */
+INTI.LVOTAK = [[0, 'Pemula'], [15, 'Rajin'], [40, 'Cerdik'], [80, 'Pemikir'], [140, 'Cendekia'], [220, 'Jenius']];
+INTI.lvOtak = () => { const b = KS.S.asah.benar; let r = INTI.LVOTAK[0]; INTI.LVOTAK.forEach(x => { if (b >= x[0]) r = x }); return [r[1], r[0]] };
+
+INTI.sheetAsah = () => {
+  const S = KS.S, T = window.DATA.soal.topik, lv = INTI.lvOtak(), nx = INTI.LVOTAK.find(x => x[0] > S.asah.benar);
+  let h = `<p class="sub">Kerjakan 5 soal. Makin banyak benar, makin besar kecerdasan yang naik. Bisa 3× setahun.</p>` +
+    INTI.baris('Tingkat', lv[0]) + INTI.baris('Total jawaban benar', S.asah.benar) +
+    (nx ? INTI.baris('Tingkat berikutnya', `${nx[1]} (${nx[0]} benar)`) : '') +
+    INTI.baris('Sisa tahun ini', INTI.sisa('asah', 3) + '×') + `<div class="sec">Pilih topik</div>`;
+  h += Object.keys(T).map(k => KS.item('asahMain', k, k === 'mtk' ? 'scroll' : k === 'logika' ? 'yin' : 'book', '#bfdbfe', T[k], `Skor terbaik ${S.asah.best[k] || 0}/5`, null, !INTI.sisa('asah', 3))).join('');
+  KS.sheet('Asah otak', h, null, () => KS.tab('aktivitas'));
+};
+
+INTI.sheetHadiah = id => {
+  const p = INTI.orang(id); if (!p) return; INTI.npcIsi(p);
+  const S = KS.S, esc = KS.esc, kid = S.age < 18;
+  let h = `<p class="sub">Hadiah yang sesuai selera ${esc(p.name)} jauh lebih berkesan. Kesukaan yang sudah kamu ketahui diberi tanda.${kid ? ' Harga versi pelajar (lebih murah).' : ''}</p>`;
+  h += window.DATA.npc.suka.map(g => {
+    const tag = INTI.tahuSuka(p, g[0]) ? 'Dia suka ini!' : INTI.tahuBenci(p, g[0]) ? 'Dia tidak suka ini' : g[1];
+    return KS.item('hdhBeri', p.id + '|' + g[0], INTI.tahuBenci(p, g[0]) ? 'skull' : 'herb', INTI.tahuSuka(p, g[0]) ? '#bbf7d0' : '#fef3c7', g[3][0].toUpperCase() + g[3].slice(1), tag, KS.rp(Math.round(g[2] * (kid ? .5 : 1))), null, INTI.tahuSuka(p, g[0]));
+  }).join('');
+  KS.sheet('Hadiah untuk ' + p.name, h, null, () => KS.personSheet(id));
+};

@@ -1,1 +1,71 @@
-# Game-Kultivasi
+# Game-Kultivasi — Kehidupan Kultivasi
+
+Game simulasi kehidupan berbasis teks dan gambar (gaya BitLife) dengan unsur kultivasi xianxia.
+Lahir, sekolah, bekerja, berkeluarga, berkultivasi menembus ranah, sampai naik ke Alam Abadi —
+dan permainan tetap berlanjut setelah menjadi abadi.
+
+Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa library, tanpa build step).
+Nyaman dimainkan di HP; di iPhone bisa dipasang lewat Safari → **Bagikan → Tambahkan ke Layar Utama**.
+
+## Cara menjalankan
+
+Buka `index.html` di browser. Tidak perlu server atau instalasi.
+Progres tersimpan otomatis di `localStorage` perangkat.
+
+## Fitur utama
+
+- **Kehidupan:** keluarga, sekolah sampai S2, karier 30+ profesi dengan jenjang jabatan, usaha, politik, kriminal, pindah negara
+- **Relasi:** NPC bernama dengan sifat, hobi, kesukaan, dan kenangan; pacaran, menikah, anak, aplikasi kencan
+- **Kultivasi:** akar roh, ranah dan terobosan, sekte, alkimia, formasi, jimat, pusaka, pemahaman Dao, tempa tubuh, pertarungan
+- **Dunia Kecil:** ciptakan dunia di dalam dantian dengan zona, hukum dunia, dan peradaban yang tumbuh sendiri
+- **Alam Abadi:** jabatan istana langit, kediaman abadi, murid
+- **Dunia hidup:** siklus ekonomi, ekosistem qi dan herba, hewan peliharaan, impian hidup, pencapaian
+- **Asah Otak:** kuis pilihan ganda (matematika otomatis + bank soal) yang menaikkan kecerdasan
+
+## Struktur file
+
+```
+index.html        Game utama: tampilan, logika inti, kultivasi, karier, relasi, dll.
+data/             Data murni (mudah ditambah tanpa menyentuh logika)
+  npc.js            Hobi, kesukaan + harga hadiah, penjelasan sifat NPC
+  soal.js           Bank soal kuis per topik
+fitur/            Modul fitur yang dimuat sebelum skrip utama
+  inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, kuota, buku kas
+```
+
+### Menambah fitur baru
+
+Setiap fitur adalah modul yang mendaftar lewat `INTI.daftar({...})` di `fitur/*.js`:
+
+| Kunci | Fungsi |
+|---|---|
+| `norm(S)` | Memberi nilai default supaya save lama tetap bisa dimuat |
+| `tahun(t)` | Dipanggil setiap ulang tahun |
+| `act` | Aksi tombol (`data-a`) |
+| `aktivitas(umur)` | HTML tambahan di tab Aktivitas |
+| `profil(p)` / `aksiOrang(p)` | HTML tambahan di halaman orang |
+| `rel(p, k)` | Teks tambahan setelah aksi relasi |
+
+Modul memakai fungsi game lewat `window.KS` (misalnya `KS.S`, `KS.sheet`, `KS.item`, `KS.done`).
+
+## Cheat
+
+Menu ☰ → **Cheat**, lalu masukkan kode. Contoh: `KAYARAYA`, `ABADI`, `NAIKRANAH`, `DUNIAKECIL`, `RESETTAHUN`.
+Daftar lengkap ada di dalam game.
+
+## Rencana pengembangan
+
+Pendalaman fitur bertahap (setiap fitur punya menu, NPC, progres, dan aksi sendiri):
+
+- [x] Tahap 0 — Fondasi modul, profil NPC, hadiah sesuai selera, Asah Otak
+- [ ] Tahap 1 — Sekolah & kuliah
+- [ ] Tahap 2 — Pekerjaan
+- [ ] Tahap 3 — Usaha
+- [ ] Tahap 4 — Keuangan
+- [ ] Tahap 5 — Rumah
+- [ ] Tahap 6 — Belanja
+- [ ] Tahap 7 — Lelang
+- [ ] Tahap 8 — Media sosial
+- [ ] Tahap 9 — Hubungan & keluarga
+- [ ] Tahap 10 — Kesehatan & hobi
+- [ ] Tahap 11 — Politik, kriminal, sekte, Alam Abadi
