@@ -164,6 +164,8 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="data/npc.js"></script>
 <script src="data/soal.js"></script>
 <script src="fitur/inti.js"></script>
+<script src="data/sekolah.js"></script>
+<script src="fitur/sekolah.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -733,7 +735,7 @@ function ageUp(quiet){
   if(S.money<0&&S.age>=18){fx({hap:-6});if(S.money<-500e6)t.push('Utangku menumpuk, aku stres berat.')}
   S.assets.forEach(a=>{a.val=Math.round(a.val*(1+R(-6,8)/100));S.money-=a.cost*.02});
   if(S.assets.length)fx({hap:Math.min(6,S.assets.length*2)});
-  petYear(t);iwYear(t);goalYear(t);MODS.forEach(m=>m.tahun&&m.tahun(t));
+  petYear(t);iwYear(t);MODS.forEach(m=>m.tahun&&m.tahun(t));goalYear(t);
   if(S.pol!=null&&!S.jail){const p=POL[S.pol];S.money+=p[3];fx({fame:1});t.push(`Gaji sebagai ${p[0]}: ${rp(p[3])}.`)}
   if(E.cur&&E.cur<=3){S.grade=cl(Math.round(S.sma*.7+R(5,30)));if(S.club!=null)fx(CLUBS[S.club][1])}else if(S.club!=null&&!E.cur){t.push(`Masa ekskul ${CLUBS[S.club][0]} berakhir.`);S.club=null}
   if(S.biz){const r=R(-10,30),pr=Math.round(S.biz.val*r/200);S.money+=pr;S.biz.val=Math.max(1e6,Math.round(S.biz.val*(1+R(-5,12)/100)));t.push(`${S.biz.n} ${pr>=0?'untung':'rugi'} ${rp(Math.abs(pr))}. Nilai usaha ${rp(S.biz.val)}.`)}
@@ -792,7 +794,7 @@ function askEv(e){
 }
 const fightE=e=>P(winP(cp(),e));
 function evRoot(){return{h:'Ujian Akar Roh',i:'temple',b:'#ddd6fe',t:'Seorang tetua berjubah datang ke sekolah dan meminta setiap anak menyentuh batu uji akar roh.',o:[{l:'Sentuh batu uji',f:()=>{setRoot(rollRoot(S.fam===3?2:0));const c=cv();if(c.root>0){beginCult();return `Batu uji menyala ${c.root>=5?'menyilaukan seluruh aula':'terang'}! Aku memiliki ${ROOT[c.root][0]} (${c.els.join(', ')}). Tetua memberiku Sutra Napas Dasar. Aku kini kultivator Pemurnian Qi tahap 1.`}return 'Batu uji tetap gelap. Aku tidak punya akar roh... Kata orang, Pil Pemurni Akar bisa mengubah takdir.'}}]}}
-function evCollege(){return{h:'Lulus SMA!',i:'book',b:'#bfdbfe',t:'Saatnya memilih jalan hidup. Mau kuliah jurusan apa? (Rp 40 jt/tahun)',o:MAJ.map(m=>({l:'Kuliah '+m,f:()=>{S.edu.cur=4;S.edu.yrs=4;S.edu.major=m;return `Aku mulai kuliah jurusan ${m}.`+(S.edu.schol?' Dengan beasiswa penuh!':'')}})).concat([{l:'Langsung kerja saja',f:()=>'Aku memutuskan tidak kuliah.'},{l:'Menyepi di gunung untuk berkultivasi',c:()=>isC(),f:()=>'Aku menyepi di gunung selama setahun.'+addQi(qiGain(4))}])}}
+function evCollege(){return{h:'Lulus SMA!',i:'book',b:'#bfdbfe',t:'Saatnya memilih jalan hidup. Mau kuliah jurusan apa? (Rp 40 jt/tahun)',o:MAJ.map(m=>({l:'Kuliah '+m,c:()=>!window.SKL||SKL.jurOK(m),f:()=>{S.edu.cur=4;S.edu.yrs=4;S.edu.major=m;return `Aku mulai kuliah jurusan ${m}.`+(S.edu.schol?' Dengan beasiswa penuh!':'')}})).concat([{l:'Langsung kerja saja',f:()=>'Aku memutuskan tidak kuliah.'},{l:'Menyepi di gunung untuk berkultivasi',c:()=>isC(),f:()=>'Aku menyepi di gunung selama setahun.'+addQi(qiGain(4))}])}}
 const EV=[
  {c:()=>S.age>=7&&S.age<=16,h:'Dirundung',i:'fist',b:'#fed7aa',t:'Seorang kakak kelas merebut uang jajanku dan mengejekku.',o:[
    {l:'Lawan balik',f:()=>{if(isC()||S.hea>R(40,90)){fx({hap:10,fame:2});return 'Aku melawan dan menang. Tidak ada yang berani lagi mengganggu.'}fx({hea:-10,hap:-6});return 'Aku kalah dan pulang dengan memar.'}},
@@ -1457,10 +1459,11 @@ function tab(k){
   if(abd()&&ABT[k])return ABT[k]();
   if(k==='karier'){
     const E=S.edu;let h=`<div class="sec">Pendidikan</div><p class="sub">Tertinggi: ${EDU[E.lv]}${E.major?' · '+esc(E.major):''}${E.cur?` · Sedang ${EDU[E.cur]} (${E.yrs} th lagi)`:''}</p>`;
+    h+=INTI.html('karier');
     if(E.cur)h+=item('study','','book','#bfdbfe','Belajar lebih giat','Kecerdasan naik')+item('skip','','star','#fde68a','Bolos','Bahagia naik, cerdas turun')+(E.cur>=3&&S.age>=15?item('dropout','','skull','#e5e7eb','Berhenti sekolah',''):'');
     else if(E.lv===3&&S.age>=18)h+=item('college','','book','#bfdbfe','Daftar kuliah','Rp 40 jt/tahun'+(E.schol?' (beasiswa)':''));
     else if(E.lv===4)h+=item('master','','crown','#ddd6fe','Kuliah S2','2 tahun');
-    if(E.cur&&E.cur<=3){h+=`<div class="sec">Rapor & ekskul</div><p class="sub">Nilai rata-rata ${S.grade||'-'} · ekskul: ${S.club!=null?CLUBS[S.club][0]:'belum ikut'}</p>`;if(S.club==null&&S.age>=8)h+=CLUBS.map((c,i)=>item('club2',i,'star','#bfdbfe','Ikut '+c[0],Object.keys(c[1]).map(k=>({hea:'sehat',karma:'karma',loo:'rupawan',hap:'bahagia',sma:'cerdas',fame:'tenar'})[k]+' +'+c[1][k]).join(', ')+' tiap tahun')).join('')}
+    if(E.cur&&E.cur<=3&&!S.sek){h+=`<div class="sec">Rapor & ekskul</div><p class="sub">Nilai rata-rata ${S.grade||'-'} · ekskul: ${S.club!=null?CLUBS[S.club][0]:'belum ikut'}</p>`;if(S.club==null&&S.age>=8)h+=CLUBS.map((c,i)=>item('club2',i,'star','#bfdbfe','Ikut '+c[0],Object.keys(c[1]).map(k=>({hea:'sehat',karma:'karma',loo:'rupawan',hap:'bahagia',sma:'cerdas',fame:'tenar'})[k]+' +'+c[1][k]).join(', ')+' tiap tahun')).join('')}
     if(S.jail){h+=`<div class="sec">Penjara</div>`+item('escape','','bars','#d1d5db','Coba kabur','Ranah kultivasi membantu');return sheet('Karier',h)}
     if(S.job){const j=jfix(S.job);
       h+=`<div class="sec">Kantor</div><div class="wcard" style="border-color:var(--line)"><b>${esc(jTitle(j))}</b><p class="sub">${esc(j.n)} · Jenjang ${j.lvl}/6 · ${j.y} tahun · gaji ${rp(j.s)}/th${j.last?` · rapor tahun lalu: ${j.last}`:''}</p>${wbar('Kinerja',j.perf,'#22c55e')}${wbar('Keahlian',j.skill,'#3b82f6')}${wbar('Stres',j.str,'#ef4444')}${wbar('Atasan',j.boss,'#a855f7')}${wbar('Rekan kerja',j.col,'#f59e0b')}</div>`;
@@ -1696,7 +1699,7 @@ $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();

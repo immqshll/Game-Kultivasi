@@ -21,6 +21,7 @@ Progres tersimpan otomatis di `localStorage` perangkat.
 - **Alam Abadi:** jabatan istana langit, kediaman abadi, murid
 - **Dunia hidup:** siklus ekonomi, ekosistem qi dan herba, hewan peliharaan, impian hidup, pencapaian
 - **Asah Otak:** kuis pilihan ganda (matematika otomatis + bank soal) yang menaikkan kecerdasan
+- **Sekolah & kuliah:** teman sekelas dan guru bernama, mapel dengan PR dan ujian berupa soal/mini-game, rapor dan ranking, ekskul dengan jabatan dan lomba berjenjang, kantin/perpustakaan/lapangan/UKS, OSIS/BEM, jurusan SMA, beasiswa, skripsi
 
 ## Struktur file
 
@@ -29,8 +30,10 @@ index.html        Game utama: tampilan, logika inti, kultivasi, karier, relasi, 
 data/             Data murni (mudah ditambah tanpa menyentuh logika)
   npc.js            Hobi, kesukaan + harga hadiah, penjelasan sifat NPC
   soal.js           Bank soal kuis per topik
+  sekolah.js        Nama sekolah, mapel, jurusan, mata kuliah, ekskul, lomba, menu kantin, buku, obrolan
 fitur/            Modul fitur yang dimuat sebelum skrip utama
-  inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, kuota, buku kas
+  inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, mini-game, kuota, buku kas
+  sekolah.js        Sekolah & kuliah
 ```
 
 ### Menambah fitur baru
@@ -45,6 +48,8 @@ Setiap fitur adalah modul yang mendaftar lewat `INTI.daftar({...})` di `fitur/*.
 | `aktivitas(umur)` | HTML tambahan di tab Aktivitas |
 | `profil(p)` / `aksiOrang(p)` | HTML tambahan di halaman orang |
 | `rel(p, k)` | Teks tambahan setelah aksi relasi |
+| `karier()` | HTML tambahan di tab Karier |
+| `cari(id)` / `bukaOrang(id)` | NPC milik modul (misalnya teman sekelas) bisa ditemukan dan dibuka dari fitur lain |
 
 Modul memakai fungsi game lewat `window.KS` (misalnya `KS.S`, `KS.sheet`, `KS.item`, `KS.done`).
 
@@ -58,7 +63,7 @@ Daftar lengkap ada di dalam game.
 Pendalaman fitur bertahap (setiap fitur punya menu, NPC, progres, dan aksi sendiri):
 
 - [x] Tahap 0 — Fondasi modul, profil NPC, hadiah sesuai selera, Asah Otak
-- [ ] Tahap 1 — Sekolah & kuliah
+- [x] Tahap 1 — Sekolah & kuliah
 - [ ] Tahap 2 — Pekerjaan
 - [ ] Tahap 3 — Usaha
 - [ ] Tahap 4 — Keuangan

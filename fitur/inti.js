@@ -54,7 +54,10 @@ window.INTI = (function () {
     return p;
   };
   I.npcBaru = (type, g, age, extra) => I.npcIsi(K().person(type, g, age, extra || {}));
-  I.orang = id => K().S.people.find(x => x.id === id);
+  // Cari NPC di mana pun: relasi utama dulu, lalu modul lain (teman sekelas, guru, dll.) lewat hook cari(id).
+  I.orang = id => { const p = K().S.people.find(x => x.id === id); if (p) return p; for (const m of MODS) { const q = m.cari && m.cari(id); if (q) return q } return null };
+  // Buka halaman NPC yang sesuai (relasi utama atau halaman milik modul).
+  I.bukaOrang = id => { if (K().S.people.some(x => x.id === id)) return K().personSheet(id); for (const m of MODS) if (m.bukaOrang && m.bukaOrang(id)) return };
   // Pemain mempelajari kesukaan NPC lewat obrolan. Mengembalikan teks penemuan (atau '').
   I.pelajari = p => {
     I.npcIsi(p);
@@ -138,6 +141,61 @@ window.INTI = (function () {
     satu();
   };
 
+  /* ---------- mini-game: hentikan penanda di zona hijau ----------
+     o = { judul, n (putaran), lebar (% zona, makin besar makin mudah), kec (kecepatan), akhir(skor, n) } */
+  I.tepat = o => {
+    const { card, close, esc } = K(), n = o.n || 3, lebar = Math.max(8, Math.min(45, o.lebar || 20)), kec = o.kec || 1;
+    let i = 0, skor = 0;
+    const satu = () => {
+      const z0 = 10 + Math.random() * (80 - lebar);
+      card(`<p class="kz-p">${esc(o.judul)} · putaran ${i + 1}/${n}</p><h2 class="kz-q">Tekan BERHENTI saat penanda di zona hijau</h2><div class="mg-bar"><i class="mg-z" style="left:${z0}%;width:${lebar}%"></i><i class="mg-m"></i></div><p class="kz-f" aria-live="polite"></p><button class="btn" data-stop>BERHENTI!</button>`, ov => {
+        const m = ov.querySelector('.mg-m'), bt = ov.querySelector('[data-stop]'); let x = 0, d = 1, run = true, last = performance.now();
+        const step = t => { if (!run) return; const dt = Math.min(50, t - last); last = t; x += d * dt * .09 * kec; if (x >= 100) { x = 100; d = -1 } if (x <= 0) { x = 0; d = 1 } m.style.left = x + '%'; requestAnimationFrame(step) };
+        requestAnimationFrame(step);
+        bt.onclick = () => {
+          if (!run) return; run = false; const ok = x >= z0 && x <= z0 + lebar; if (ok) skor++;
+          K().sfx && K().sfx(ok ? 'win' : 'lose');
+          ov.querySelector('.kz-f').textContent = ok ? 'Tepat!' : 'Meleset!';
+          bt.textContent = i + 1 < n ? 'Putaran berikutnya' : 'Lihat hasil';
+          bt.onclick = () => { close(ov); i++; if (i < n) satu(); else o.akhir(skor, n) };
+        };
+      }, true);
+    };
+    satu();
+  };
+
+  /* ---------- mini-game: ingat urutan warna ----------
+     o = { judul, n (putaran), mulai (panjang urutan awal), tampil (ms per kotak), akhir(skor, n) } */
+  I.ingat = o => {
+    const { card, close, esc } = K(), n = o.n || 3, W = ['#ef4444', '#3b82f6', '#22c55e', '#eab308'], NW = ['Merah', 'Biru', 'Hijau', 'Kuning'];
+    let i = 0, skor = 0;
+    const satu = () => {
+      const len = (o.mulai || 3) + i, seq = Array.from({ length: len }, () => Math.floor(Math.random() * 4));
+      card(`<p class="kz-p">${esc(o.judul)} · putaran ${i + 1}/${n}</p><h2 class="kz-q">Perhatikan urutan ${len} warna, lalu ulangi</h2><div class="mg-g">${W.map((c, j) => `<button class="mg-t" data-t="${j}" style="background:${c}" aria-label="${NW[j]}" disabled></button>`).join('')}</div><p class="kz-f" aria-live="polite">Perhatikan...</p>`, ov => {
+        const ts = ov.querySelectorAll('[data-t]'), f = ov.querySelector('.kz-f'), dur = o.tampil || 650; let k = 0, pos = 0;
+        const nyala = () => {
+          if (k > 0) ts[seq[k - 1]].classList.remove('on');
+          if (k >= seq.length) { f.textContent = 'Giliranmu!'; ts.forEach(t => t.disabled = false); return }
+          setTimeout(() => { ts[seq[k]].classList.add('on'); k++; setTimeout(nyala, dur) }, 180);
+        };
+        setTimeout(nyala, 500);
+        const selesai = ok => {
+          ts.forEach(t => t.disabled = true); if (ok) skor++; K().sfx && K().sfx(ok ? 'win' : 'lose');
+          f.textContent = ok ? 'Benar semua!' : 'Salah urutan. Yang benar: ' + seq.map(j => NW[j]).join(', ');
+          const nx = document.createElement('button'); nx.className = 'btn'; nx.textContent = i + 1 < n ? 'Putaran berikutnya' : 'Lihat hasil';
+          nx.onclick = () => { close(ov); i++; if (i < n) satu(); else o.akhir(skor, n) };
+          ov.querySelector('.card').appendChild(nx);
+        };
+        ts.forEach(t => t.onclick = () => {
+          const j = +t.dataset.t; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 150);
+          if (j !== seq[pos]) return selesai(false);
+          pos++; if (pos >= seq.length) selesai(true);
+        });
+      }, true);
+    };
+    satu();
+  };
+
   /* ---------- tampilan bersama ---------- */
   I.baris = (label, nilai) => `<div class="kz-row"><span>${label}</span><b>${nilai}</b></div>`;
   I.chip = t => `<span class="kz-chip">${t}</span>`;
@@ -154,6 +212,11 @@ window.INTI = (function () {
 .kz-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dashed color-mix(in srgb,var(--line) 25%,transparent);font-size:14px;font-weight:700}
 .kz-row span{color:var(--mut)}.kz-row b{text-align:right}
 .kz-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 9px;border:2px solid var(--line);border-radius:999px;background:var(--soft);font-size:13px;font-weight:800}
+.mg-bar{position:relative;height:34px;border:2.5px solid var(--line);border-radius:10px;background:var(--soft);margin:12px 0;overflow:hidden}
+.mg-z{position:absolute;top:0;bottom:0;background:#22c55e}.mg-m{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--line);border-radius:3px}
+.mg-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px auto;max-width:260px}
+.mg-t{aspect-ratio:1;border:2.5px solid var(--line);border-radius:14px;opacity:.45;box-shadow:3px 3px 0 var(--line)}
+.mg-t.on{opacity:1;transform:scale(1.05)}.mg-t:disabled{cursor:default}
 .kz-chip.no{background:#fecaca;color:#1a1a1a}.kz-chip.ya{background:#bbf7d0;color:#1a1a1a}
 </style>`);
 
@@ -261,5 +324,5 @@ INTI.sheetHadiah = id => {
     const tag = INTI.tahuSuka(p, g[0]) ? 'Dia suka ini!' : INTI.tahuBenci(p, g[0]) ? 'Dia tidak suka ini' : g[1];
     return KS.item('hdhBeri', p.id + '|' + g[0], INTI.tahuBenci(p, g[0]) ? 'skull' : 'herb', INTI.tahuSuka(p, g[0]) ? '#bbf7d0' : '#fef3c7', g[3][0].toUpperCase() + g[3].slice(1), tag, KS.rp(Math.round(g[2] * (kid ? .5 : 1))), null, INTI.tahuSuka(p, g[0]));
   }).join('');
-  KS.sheet('Hadiah untuk ' + p.name, h, null, () => KS.personSheet(id));
+  KS.sheet('Hadiah untuk ' + p.name, h, null, () => INTI.bukaOrang(id));
 };

@@ -3,7 +3,7 @@
 window.DATA = window.DATA || {};
 DATA.soal = {
   topik: {
-    mtk: 'Matematika', ipa: 'IPA', ips: 'IPS', bhs: 'Bahasa Indonesia', umum: 'Pengetahuan umum', logika: 'Logika'
+    mtk: 'Matematika', ipa: 'IPA', ips: 'IPS', bhs: 'Bahasa Indonesia', umum: 'Pengetahuan umum', logika: 'Logika', ing: 'Bahasa Inggris'
   },
   ipa: [
     ['Planet terbesar di tata surya adalah...', ['Jupiter', 'Saturnus', 'Bumi', 'Mars'], 0],
@@ -60,6 +60,20 @@ DATA.soal = {
     ['Satu abad sama dengan...', ['100 tahun', '10 tahun', '1.000 tahun', '50 tahun'], 0],
     ['Bendera Indonesia berwarna...', ['Merah putih', 'Putih merah', 'Merah kuning', 'Hijau putih'], 0],
     ['Pulau terbesar di Indonesia (wilayah Indonesia) adalah...', ['Kalimantan', 'Jawa', 'Bali', 'Sulawesi'], 0]
+  ],
+  ing: [
+    ['Bahasa Inggris dari "kucing" adalah...', ['Cat', 'Dog', 'Cow', 'Bird'], 0],
+    ['"I ___ a student." Kata yang tepat adalah...', ['am', 'is', 'are', 'be'], 0],
+    ['Lawan kata "big" adalah...', ['Small', 'Tall', 'Long', 'Wide'], 0],
+    ['"Good morning" diucapkan pada...', ['Pagi hari', 'Malam hari', 'Sore hari', 'Tengah malam'], 0],
+    ['Bentuk lampau dari "go" adalah...', ['Went', 'Goed', 'Gone', 'Going'], 0],
+    ['"She ___ to school every day." Kata yang tepat adalah...', ['goes', 'go', 'going', 'gone'], 0],
+    ['Arti kata "beautiful" adalah...', ['Cantik', 'Jelek', 'Cepat', 'Kuat'], 0],
+    ['Bahasa Inggris dari "perpustakaan" adalah...', ['Library', 'Laboratory', 'Canteen', 'Hospital'], 0],
+    ['"How are you?" Jawaban yang tepat adalah...', ["I'm fine, thank you", "I'm ten years old", 'My name is Budi', 'I live in Jakarta'], 0],
+    ['Hari setelah Monday adalah...', ['Tuesday', 'Sunday', 'Friday', 'Thursday'], 0],
+    ['Jamak dari "child" adalah...', ['Children', 'Childs', 'Childes', 'Childrens'], 0],
+    ['Arti kata "hungry" adalah...', ['Lapar', 'Haus', 'Lelah', 'Marah'], 0]
   ],
   logika: [
     ['2, 4, 8, 16, ... angka berikutnya?', ['32', '24', '20', '18'], 0],
