@@ -166,6 +166,8 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/inti.js"></script>
 <script src="data/sekolah.js"></script>
 <script src="fitur/sekolah.js"></script>
+<script src="data/kerja.js"></script>
+<script src="fitur/kerja.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1465,7 +1467,8 @@ function tab(k){
     else if(E.lv===4)h+=item('master','','crown','#ddd6fe','Kuliah S2','2 tahun');
     if(E.cur&&E.cur<=3&&!S.sek){h+=`<div class="sec">Rapor & ekskul</div><p class="sub">Nilai rata-rata ${S.grade||'-'} · ekskul: ${S.club!=null?CLUBS[S.club][0]:'belum ikut'}</p>`;if(S.club==null&&S.age>=8)h+=CLUBS.map((c,i)=>item('club2',i,'star','#bfdbfe','Ikut '+c[0],Object.keys(c[1]).map(k=>({hea:'sehat',karma:'karma',loo:'rupawan',hap:'bahagia',sma:'cerdas',fame:'tenar'})[k]+' +'+c[1][k]).join(', ')+' tiap tahun')).join('')}
     if(S.jail){h+=`<div class="sec">Penjara</div>`+item('escape','','bars','#d1d5db','Coba kabur','Ranah kultivasi membantu');return sheet('Karier',h)}
-    if(S.job){const j=jfix(S.job);
+    h+=INTI.html('kantor');
+    if(S.job&&!window.KRJ){const j=jfix(S.job);
       h+=`<div class="sec">Kantor</div><div class="wcard" style="border-color:var(--line)"><b>${esc(jTitle(j))}</b><p class="sub">${esc(j.n)} · Jenjang ${j.lvl}/6 · ${j.y} tahun · gaji ${rp(j.s)}/th${j.last?` · rapor tahun lalu: ${j.last}`:''}</p>${wbar('Kinerja',j.perf,'#22c55e')}${wbar('Keahlian',j.skill,'#3b82f6')}${wbar('Stres',j.str,'#ef4444')}${wbar('Atasan',j.boss,'#a855f7')}${wbar('Rekan kerja',j.col,'#f59e0b')}</div>`;
       const J=(k,ic,bg,t,s2)=>item('jw',k,ic,bg,t,s2,null,!!S.done['jw'+k]);
       h+=J('hard','star','#bfdbfe','Kerja lebih keras','Kinerja ↑ · stres ↑')+J('chill','lotus','#bbf7d0','Kerja santai','Stres ↓ · kinerja sedikit ↓')+J('train','book','#bfdbfe','Ikut pelatihan & sertifikasi',`Keahlian ↑ · ${rp(Math.round(j.s*.05))}`)+J('over','hourglass','#fde68a','Lembur','Uang ↑ · sehat ↓ · stres ↑')+J('boss','crown','#ddd6fe','Dekati atasan','Hubungan atasan ↑')+J('col','heart','#fbcfe8','Makan siang bareng rekan','Hubungan rekan ↑ · stres ↓')+J('promo','chart','#bbf7d0','Minta promosi',`Butuh kinerja 70 & keahlian ${Math.min(95,j.lvl*15)}`)+J('raise','money','#bbf7d0','Minta naik gaji','Tergantung kinerja & atasan')+J('cuti','island','#bae6fd','Ambil cuti panjang','Stres hilang · kinerja ↓')+J('hunt','phone','#bfdbfe','Cari tawaran perusahaan lain','Butuh keahlian 40')+J('sab','mask','#fca5a5','Fitnah rekan kerja','Licik · bisa ketahuan')+(S.age>=55?item('retire','','island','#fde68a','Pensiun','Dapat 40% gaji tiap tahun'):'')+item('quit','','house','#fecaca','Mengundurkan diri','')}
@@ -1659,6 +1662,8 @@ const CHEATS={
  DAOSEMPURNA:['Pemahaman Dao tingkat 9',()=>{const d=cv().dao;if(d.k==null)d.k=0;d.lv=9}],
  JIMATBANYAK:['+10 setiap jenis jimat',()=>{const t=cv().tal;t.petir+=10;t.perisai+=10;t.kabur+=10}],
  SEMUASAYANG:['Semua hubungan 100% dan semua orang jadi penyayang',()=>{S.people.forEach(p=>{p.rel=100;p.tr='Penyayang'})}],
+ KARIERPUNCAK:['Jabatan langsung puncak, kinerja & keahlian 100, target tercapai (butuh pekerjaan)',()=>{const j=S.job&&jfix(S.job);if(!j)return toast('Belum punya pekerjaan');if(j.lvl<6)j.s=Math.round(j.s*Math.pow(1.28,6-j.lvl));j.lvl=6;j.perf=100;j.skill=100;j.str=0;if(S.kerja){S.kerja.prog=S.kerja.tgt;S.kerja.hit=1}}],
+ BOSSAYANG:['Atasan & semua rekan kerja sayang padaku (100%)',()=>{if(!S.kerja)return toast('Belum punya pekerjaan');Object.values(S.kerja.org).forEach(p=>p.rel=100);if(S.job){S.job.boss=100;S.job.col=100;S.kerja.lb=100;S.kerja.lc=100}}],
  RESETTAHUN:['Aktivitas tahun ini bisa diulang',()=>S.done={}]
 };
 const cheatStatus=()=>`Status: Abadi ${S.cheat.imm?'ON':'off'} · Energi ∞ ${S.cheat.nrg?'ON':'off'} · Terobosan pasti ${S.cheat.sure?'ON':'off'} · Kerja bebas ${S.cheat.job?'ON':'off'}`;
@@ -1699,7 +1704,7 @@ $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();

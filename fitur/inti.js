@@ -108,7 +108,23 @@ window.INTI = (function () {
     const arr = acakUrut([...pil]);
     return { q, o: arr.map(String), a: arr.indexOf(x) };
   };
+  // Generator soal khusus (dipakai fitur pekerjaan). Mengembalikan { q, o, a }.
+  const angka = (q, x, fmt, step) => {
+    const R = K().R, pil = new Set([x]); let g = 0;
+    while (pil.size < 4 && g++ < 60) { const d = R(1, 4) * (step || Math.max(1, Math.round(Math.abs(x) * .1))) * (Math.random() < .5 ? -1 : 1); if (x + d > 0) pil.add(x + d) }
+    const arr = acakUrut([...pil]); return { q, o: arr.map(fmt || String), a: arr.indexOf(x) };
+  };
+  const rb = n => K().rp(n);
+  I.gen = {
+    kembalian: () => { const R = K().R, h = R(3, 95) * 500 + R(0, 1) * 250, b = [20000, 50000, 100000].find(v => v > h) || 100000; return angka(`Belanja ${rb(h)}, dibayar ${rb(b)}. Kembaliannya?`, b - h, rb, 500) },
+    stok: () => { const R = K().R, a = R(12, 80), b = R(5, 40), c = R(3, 30); return angka(`Stok awal ${a}, masuk ${b}, terjual ${c}. Sisa stok?`, a + b - c, null, 2) },
+    belanja: () => { const R = K().R, q = R(2, 12), h = R(4, 30) * 1000; return angka(`${q} kg seharga ${rb(h)} per kg. Totalnya?`, q * h, rb, 1000) },
+    akun: () => { const R = K().R, t = R(0, 2); if (t === 0) { const p = R(1, 9) * 1e6, pj = [10, 11, 12][R(0, 2)]; return angka(`Penjualan ${rb(p)} kena pajak ${pj}%. Pajaknya?`, p * pj / 100, rb, 10000) } if (t === 1) { const a = R(20, 90) * 1e5, b = R(5, 19) * 1e5; return angka(`Pemasukan ${rb(a)}, pengeluaran ${rb(b)}. Laba?`, a - b, rb, 100000) } const m = R(2, 9) * 1e6, n = R(2, 6); return angka(`Modal ${rb(m)} dibagi rata ${n} cabang (dibulatkan ke ribuan). Per cabang?`, Math.round(m / n / 1000) * 1000, rb, 50000) },
+    luas: () => { const R = K().R, p = R(4, 15), l = R(3, 12), t = R(0, 1); return t ? angka(`Ruangan ${p} m × ${l} m. Luas lantainya?`, p * l, v => v + ' m²', 3) : angka(`Lantai ${p * l} m², satu dus keramik untuk 2 m². Butuh berapa dus?`, Math.ceil(p * l / 2), v => v + ' dus', 2) },
+    koreksi: () => { const R = K().R, a = R(3, 12), b = R(3, 12), ok = Math.random() < .5, j = ok ? a * b : a * b + R(1, 6) * (Math.random() < .5 ? -1 : 1); return { q: `Murid menjawab ${a} × ${b} = ${j}. Jawabannya...`, o: ['Benar', 'Salah'], a: ok ? 0 : 1 } }
+  };
   I.ambilSoal = (topik, lv) => {
+    if (I.gen[topik]) return I.gen[topik](lv);
     if (topik === 'mtk') return I.soalMtk(lv);
     const b = window.DATA.soal[topik]; const s = b[Math.floor(Math.random() * b.length)];
     const urut = acakUrut(s[1].map((t, i) => [t, i]));
