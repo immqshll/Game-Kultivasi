@@ -37,6 +37,7 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   rumah.js          Tempat sewa & milik, lingkungan, ruangan, perabot, asisten rumah
   belanja.js        Toko, merek, barang & efeknya, barang habis pakai, kalimat menawar
   lelang.js         Kategori & barang lelang, gaya menawar, kolektor, soal museum, tren
+  sosmed.js         Bentuk, topik, gaya & teks postingan, komentar, DM, sponsor, kreator
 fitur/            Modul fitur yang dimuat sebelum skrip utama
   inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, mini-game, kuota, buku kas
   sekolah.js        Sekolah & kuliah
@@ -46,6 +47,7 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   rumah.js          Tempat tinggal: kenyamanan, renovasi, perabot, perawatan, pindah, tetangga, asuransi, sewakan properti
   belanja.js        Belanja: 8 toko, keranjang, diskon, cicilan, garansi, inventaris, garasi, jual kembali
   lelang.js         Lelang: katalog tahunan, ruang lelang per ronde, cek keaslian, koleksi, pameran
+  sosmed.js         Media sosial: beranda, postingan, komentar, DM, sponsor, verifikasi, statistik
 ```
 
 ### Menambah fitur baru
@@ -83,7 +85,7 @@ Pendalaman fitur bertahap (setiap fitur punya menu, NPC, progres, dan aksi sendi
 - [x] Tahap 5 — Rumah
 - [x] Tahap 6 — Belanja
 - [x] Tahap 7 — Lelang
-- [ ] Tahap 8 — Media sosial
+- [x] Tahap 8 — Media sosial
 - [ ] Tahap 9 — Hubungan & keluarga
 - [ ] Tahap 10 — Kesehatan & hobi
 - [ ] Tahap 11 — Politik, kriminal, sekte, Alam Abadi
