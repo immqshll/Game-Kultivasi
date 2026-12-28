@@ -53,7 +53,7 @@ window.UANG = (function () {
   U.nilaiDep = () => G().dep.reduce((a, d) => a + d.j, 0);
   U.kekayaan = () => {
     const st = S(), g = G();
-    return Math.round(st.money + g.tab + U.nilaiDep() + st.inv + U.nilaiSaham() + g.emas.g * g.emas.h + st.assets.reduce((a, x) => a + x.val, 0) + (st.biz ? st.biz.val || 0 : 0) - g.pin.reduce((a, p) => a + p.sisa, 0) - g.kk.tagihan);
+    return Math.round(st.money + g.tab + U.nilaiDep() + st.inv + U.nilaiSaham() + g.emas.g * g.emas.h + st.assets.reduce((a, x) => a + x.val, 0) + (st.biz ? st.biz.val || 0 : 0) + (window.LLG ? LLG.nilai() : 0) - g.pin.reduce((a, p) => a + p.sisa, 0) - g.kk.tagihan);
   };
   U.gradeSkor = s => s >= 750 ? ['Sangat baik', '#22c55e'] : s >= 650 ? ['Baik', '#3b82f6'] : s >= 500 ? ['Cukup', '#d4a017'] : ['Buruk', '#ef4444'];
   U.bungaTab = () => D().bungaTab[ph()] || .03;

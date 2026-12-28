@@ -176,6 +176,8 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/rumah.js"></script>
 <script src="data/belanja.js"></script>
 <script src="fitur/belanja.js"></script>
+<script src="data/lelang.js"></script>
+<script src="fitur/lelang.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1681,6 +1683,9 @@ const CHEATS={
  BELANJAGRATIS:['Semua barang di toko gratis (on/off)',()=>S.cheat.belanja=!S.cheat.belanja],
  LEMARIPENUH:['Punya semua pakaian, elektronik & barang mewah kualitas premium',()=>{if(window.BLJ){BLJ.fix();['baju','elek','mewah'].forEach(t=>DATA.belanja.barang[t].forEach(b=>BLJ.serah({id:b[0],m:DATA.belanja.merek[t].length-1,gar:1},0)))}}],
  SEMUABARU:['Semua barang & kendaraan kondisi 100% dan bergaransi 5 tahun',()=>{if(window.BLJ){BLJ.fix();S.belanja.inv.forEach(i=>{i.kond=100;i.gar=5});S.assets.forEach(a=>{if(a.vk){a.vk.kond=100;a.vk.gar=5}})}}],
+ MATADEWA:['Kejelian 100 & semua barang di katalog dan koleksi langsung ketahuan asli/palsunya serta harganya',()=>{if(window.LLG){LLG.fix();const g=S.lelang;Object.keys(g.mata).forEach(k=>g.mata[k]=100);[...g.lot,...g.kol].forEach(i=>{i.cek=i.asli?'asli':'palsu';i.tak=1})}}],
+ RAJALELANG:['Reputasi balai lelang 100 & semua kolektor sayang padaku',()=>{if(window.LLG){LLG.fix();S.lelang.rep=100;Object.values(S.lelang.org).forEach(p=>p.rel=100)}}],
+ MUSEUMPRIBADI:['Dapat 5 mahakarya asli, satu tiap kategori',()=>{if(window.LLG){LLG.fix();const D=DATA.lelang;Object.keys(D.kategori).forEach(k=>S.lelang.kol.push({u:Math.random().toString(36).slice(2,9),k,l:2,n:D.kategori[k][4][2][0],dasar:1e10,asli:true,sulit:50,cek:'asli',kond:100,beli:0,a:S.age}))}}],
  RESETTAHUN:['Aktivitas tahun ini bisa diulang',()=>S.done={}]
 };
 const cheatStatus=()=>`Status: Abadi ${S.cheat.imm?'ON':'off'} · Energi ∞ ${S.cheat.nrg?'ON':'off'} · Terobosan pasti ${S.cheat.sure?'ON':'off'} · Kerja bebas ${S.cheat.job?'ON':'off'}`;
