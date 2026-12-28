@@ -84,7 +84,7 @@ window.KRJ = (function () {
   const E = {};
   const nilai = ['Keliru', 'Kurang tepat', 'Tepat!'];
   E.skenario = (set, n, cb) => {
-    const list = acak(D().skenario[set]).slice(0, n); let i = 0, sk = 0;
+    const list = acak(Array.isArray(set) ? set : D().skenario[set]).slice(0, n); let i = 0, sk = 0;
     const satu = () => {
       const s = list[i], ops = acak(s[1].map((t, j) => [t, 2 - j]));
       kartu(`<p class="kz-p">Situasi ${i + 1}/${list.length}</p><h2 class="kz-q">${esc(s[0])}</h2><div class="kz-o">${ops.map((o, j) => `<button class="btn g" data-j="${j}">${esc(o[0])}</button>`).join('')}</div><p class="kz-f"></p>`, ov => {
@@ -519,6 +519,7 @@ window.KRJ = (function () {
     K.sync();
   };
 
+  K.E = E;
   return K;
 })();
 

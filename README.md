@@ -32,10 +32,12 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   soal.js           Bank soal kuis per topik
   sekolah.js        Nama sekolah, mapel, jurusan, mata kuliah, ekskul, lomba, menu kantin, buku, obrolan
   kerja.js          Kategori profesi, tugas khas, kasus pasien, resep, bug kode, kasus polisi, skenario kerja & wawancara
+  usaha.js          Jenis usaha, produk, peran karyawan, lokasi, peningkatan, promosi, skenario usaha
 fitur/            Modul fitur yang dimuat sebelum skrip utama
   inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, mini-game, kuota, buku kas
   sekolah.js        Sekolah & kuliah
   kerja.js          Pekerjaan: lamaran & wawancara, kantor, tugas khas tiap profesi, atasan & rekan, target, promosi, cuti, resign
+  usaha.js          Usaha sendiri: stok, harga, karyawan, promosi, cabang, pemasok, pesaing, laporan laba-rugi
 ```
 
 ### Menambah fitur baru
@@ -51,6 +53,7 @@ Setiap fitur adalah modul yang mendaftar lewat `INTI.daftar({...})` di `fitur/*.
 | `profil(p)` / `aksiOrang(p)` | HTML tambahan di halaman orang |
 | `rel(p, k)` | Teks tambahan setelah aksi relasi |
 | `karier()` / `kantor()` | HTML tambahan di tab Karier |
+| `aset()` | HTML tambahan di tab Aset |
 | `cari(id)` / `bukaOrang(id)` | NPC milik modul (misalnya teman sekelas) bisa ditemukan dan dibuka dari fitur lain |
 
 Modul memakai fungsi game lewat `window.KS` (misalnya `KS.S`, `KS.sheet`, `KS.item`, `KS.done`).
@@ -67,7 +70,7 @@ Pendalaman fitur bertahap (setiap fitur punya menu, NPC, progres, dan aksi sendi
 - [x] Tahap 0 — Fondasi modul, profil NPC, hadiah sesuai selera, Asah Otak
 - [x] Tahap 1 — Sekolah & kuliah
 - [x] Tahap 2 — Pekerjaan
-- [ ] Tahap 3 — Usaha
+- [x] Tahap 3 — Usaha
 - [ ] Tahap 4 — Keuangan
 - [ ] Tahap 5 — Rumah
 - [ ] Tahap 6 — Belanja
