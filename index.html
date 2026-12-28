@@ -174,6 +174,8 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/uang.js"></script>
 <script src="data/rumah.js"></script>
 <script src="fitur/rumah.js"></script>
+<script src="data/belanja.js"></script>
+<script src="fitur/belanja.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1488,7 +1490,7 @@ function tab(k){
     let h=`<div class="sec">Milikku</div>`+(S.assets.length?S.assets.map((a,i)=>item('sell',i,a.k,'#fde68a',a.n,'Nilai '+rp(a.val),'Jual')).join(''):'<p class="sub">Belum punya aset.</p>');
     if(!window.UANG)h+=`<div class="sec">Investasi saham</div><p class="sub">Nilai sekarang ${rp(S.inv)} · hasil −15% sampai +25% per tahun</p>`+[10e6,100e6,1e9,100e9].map(v=>item('invest',v,'chart','#bbf7d0','Tanam '+rp(v),'',null,S.age<18||S.money<v)).join('')+(S.inv>0?item('withdraw','','money','#fde68a','Cairkan semua',rp(S.inv)):'');
     if(window.USH)h+=INTI.html('aset');else h+=`<div class="sec">Bisnis</div>`+(S.biz?`<p class="sub">${esc(S.biz.n)} · nilai ${rp(S.biz.val)} · untung/rugi tiap tahun</p>`+item('bizGrow','','chart','#bbf7d0','Kembangkan usaha','Biaya '+rp(Math.round(S.biz.val*.5)))+item('bizSell','','money','#fde68a','Jual usaha',rp(S.biz.val)):BIZ.map((b,i)=>item('bizStart',i,'money','#bbf7d0','Dirikan '+b[0],'Untung atau rugi tiap tahun',rp(b[1]),S.age<18||S.money<b[1])).join(''));
-    h+=`<div class="sec">Toko</div>`+SHOP.map((s,i)=>item('buy',i,s[3],'#bbf7d0',s[0],'Bahagia +'+s[2]+(s[3]==='mount'?' · kultivasi +20%':''),rp(s[1]),S.age<18||S.money<s[1]||S.jail)).join('');
+    if(!window.BLJ||abd())h+=`<div class="sec">Toko</div>`+SHOP.map((s,i)=>item('buy',i,s[3],'#bbf7d0',s[0],'Bahagia +'+s[2]+(s[3]==='mount'?' · kultivasi +20%':''),rp(s[1]),S.age<18||S.money<s[1]||S.jail)).join('');
     sheet('Aset',h);
   }
   if(k==='relasi'){
@@ -1676,6 +1678,9 @@ const CHEATS={
  MATAPASAR:['Lihat prospek semua saham tahun ini',()=>{if(window.UANG){UANG.fix();DATA.uang.saham.forEach(x=>S.uang.cur['an'+x[0]]=1)}}],
  RUMAHIMPIAN:['Rumah yang kutinggali: kondisi & kebersihan 100, semua ruangan mewah, semua perabot',()=>{if(window.RMH){RMH.fix();const u=RMH.unit();u.kond=100;u.keb=100;DATA.rumah.ruang.forEach(r=>u.ruang[r[0]]=3);S.rumah.perabot=DATA.rumah.perabot.map(p=>p[0])}}],
  TETANGGABAIK:['Semua tetangga, asisten, pemilik kontrakan & penyewa sayang padaku, tidak ada yang bising',()=>{if(window.RMH){RMH.fix();const g=S.rumah;[...g.tet,...Object.values(g.jasa),...Object.values(g.disewa),g.pemilik].forEach(p=>{if(p){p.rel=100;p.bising=0}})}}],
+ BELANJAGRATIS:['Semua barang di toko gratis (on/off)',()=>S.cheat.belanja=!S.cheat.belanja],
+ LEMARIPENUH:['Punya semua pakaian, elektronik & barang mewah kualitas premium',()=>{if(window.BLJ){BLJ.fix();['baju','elek','mewah'].forEach(t=>DATA.belanja.barang[t].forEach(b=>BLJ.serah({id:b[0],m:DATA.belanja.merek[t].length-1,gar:1},0)))}}],
+ SEMUABARU:['Semua barang & kendaraan kondisi 100% dan bergaransi 5 tahun',()=>{if(window.BLJ){BLJ.fix();S.belanja.inv.forEach(i=>{i.kond=100;i.gar=5});S.assets.forEach(a=>{if(a.vk){a.vk.kond=100;a.vk.gar=5}})}}],
  RESETTAHUN:['Aktivitas tahun ini bisa diulang',()=>S.done={}]
 };
 const cheatStatus=()=>`Status: Abadi ${S.cheat.imm?'ON':'off'} · Energi ∞ ${S.cheat.nrg?'ON':'off'} · Terobosan pasti ${S.cheat.sure?'ON':'off'} · Kerja bebas ${S.cheat.job?'ON':'off'}`;

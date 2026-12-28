@@ -136,7 +136,7 @@ window.UANG = (function () {
         if (p.telat >= 3 && p.aset) {
           const i = st.assets.findIndex(a => a.kpr === p.id); if (i >= 0) { const a = st.assets.splice(i, 1)[0], sisaLelang = Math.max(0, Math.round(a.val * .7) - p.sisa); if (sisaLelang) INTI.terima(sisaLelang, 'Sisa hasil lelang ' + a.n, 'aset'); t.push(`${a.n} disita bank karena cicilan macet!` + (sisaLelang ? ` Setelah dilelang, aku menerima sisa ${rp(sisaLelang)}.` : '')); KS.fx({ hap: -15 }) }
           lunas.push(p); g.skor -= 100;
-        } else if (p.telat >= 3 && (p.k === 'kta' || p.k === 'usaha')) { const ambil = Math.min(p.sisa, Math.max(0, g.tab)); g.tab -= ambil; p.sisa -= ambil; KS.fx({ hap: -8 }); t.push(ambil ? `Debt collector datang. Tabunganku ${rp(ambil)} dipotong untuk utang.` : 'Debt collector datang menagih ke rumah. Malu sekali.'); p.telat = 0 }
+        } else if (p.telat >= 3 && (p.k === 'kta' || p.k === 'usaha' || p.k === 'toko')) { const ambil = Math.min(p.sisa, Math.max(0, g.tab)); g.tab -= ambil; p.sisa -= ambil; KS.fx({ hap: -8 }); t.push(ambil ? `Debt collector datang. Tabunganku ${rp(ambil)} dipotong untuk utang.` : 'Debt collector datang menagih ke rumah. Malu sekali.'); p.telat = 0 }
       }
     });
     g.pin = g.pin.filter(p => !lunas.includes(p) && p.sisa >= 1000);

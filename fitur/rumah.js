@@ -91,6 +91,7 @@ window.RMH = (function () {
   H.nilai = () => G().tipe === 'milik' ? H.aset(G().rid).val : 0;
   H.biayaTukang = () => { const k = 100 - H.unit().kond; return Math.max(hrg(5e5), bulat((G().tipe === 'milik' ? H.nilai() * .04 : 30e6 * ep()) * k / 100)) };
   H.biayaRuang = r => { const x = D().ruang.find(z => z[0] === r), lv = H.lv(r); return lv >= 3 ? 0 : hrg(x[4][lv] * (H.info().l === 'elite' ? 1.5 : 1) * (S().done['r:diskon'] ? .85 : 1)) };
+  H.hargaP = p => Math.round(hrg(p[2]) * (window.BLJ ? BLJ.k('furnitur') : 1));
   H.sewaTh = id => hrg(D().sewa.find(x => x[0] === id)[2]);
   const potong = (n, ket) => window.UANG && S().uang ? UANG.debet(n, ket, 'rumah') : (S().money >= n ? (S().money -= n, INTI.catat(-n, ket, 'rumah'), true) : false);
 
@@ -180,7 +181,7 @@ window.RMH = (function () {
     const g = G(), i = H.info(), pk = H.pakai();
     let h = INTI.baris('Terpasang', `${pk.length}/${i.cap}`) + `<p class="sub">Makin tinggi kelas perabot, makin nyaman rumahnya. Perabot ikut pindah bersamaku. Yang tidak muat atau tidak ada ruangannya disimpan di gudang.</p>`;
     h += `<div class="sec">Punyaku</div>` + (g.perabot.length ? g.perabot.map(id => { const p = pbt(id); return act('jualp|' + id, p[7], pk.includes(id) ? '#bbf7d0' : '#e5e7eb', p[1], `${pk.includes(id) ? 'Terpasang' : 'Di gudang'} · kelas ${p[3]}${p[6] ? ' · ' + p[6] : ''}`, 'Jual ' + rp(hrg(p[2] * .5))) }).join('') : '<p class="story">Belum punya perabot sendiri.</p>');
-    h += `<div class="sec">Toko perabot</div>` + D().perabot.filter(p => !g.perabot.includes(p[0])).map(p => { const no = p[4] && !H.lv(p[4]), b = hrg(p[2]); return act('beli|' + p[0], p[7], '#fff', p[1], `Kelas ${p[3]}${p[6] ? ' · ' + p[6] : ''}${no ? ' · butuh ' + D().ruang.find(z => z[0] === p[4])[1].toLowerCase() : ''}`, rp(b), no || S().money < b) }).join('');
+    h += `<div class="sec">Toko perabot</div>` + D().perabot.filter(p => !g.perabot.includes(p[0])).map(p => { const no = p[4] && !H.lv(p[4]), b = H.hargaP(p); return act('beli|' + p[0], p[7], '#fff', p[1], `Kelas ${p[3]}${p[6] ? ' · ' + p[6] : ''}${no ? ' · butuh ' + D().ruang.find(z => z[0] === p[4])[1].toLowerCase() : ''}`, rp(b), no || S().money < b) }).join('');
     KS.sheet('Perabot', h, null, back('hub'));
   };
   V.rawat = () => {
@@ -207,14 +208,14 @@ window.RMH = (function () {
     h += D().sewa.map(s => { const c = H.sewaTh(s[0]), ini = g.tipe === 'sewa' && g.sw === s[0], bisa = c <= has * .5 || st.money >= c * 3; return act('sewa|' + s[0], 'house', ini ? '#fde68a' : '#fff', s[1] + (ini ? ' (sekarang)' : ''), `${D().lingkungan[s[3]][0]} · ${s[7]}${bisa ? '' : ' · pemilik minta penghasilan 2× sewa atau uang 3× sewa'}`, rp(c) + '/th', ini || !bisa || st.money < c + biaya) }).join('');
     const ml = st.assets.filter(properti);
     h += `<div class="sec">Properti milikku</div>` + (ml.length ? ml.map(a => { const ini = g.tipe === 'milik' && g.rid === a.rid; return act('milik|' + a.rid, a.k, ini ? '#fde68a' : '#bbf7d0', a.n + (ini ? ' (sekarang)' : ''), g.disewa[a.rid] ? 'Sedang disewakan' : D().lingkungan[D().milik[a.n][0]][0], rp(biaya), ini || !!g.disewa[a.rid] || st.money < biaya) }).join('') : '<p class="story">Belum punya properti.</p>');
-    h += (window.UANG ? KS.item('uang', 'aj:kpr', 'temple', '#bfdbfe', 'Beli dengan KPR', 'Uang muka 20%') : '') + act('toko', 'money', '#bbf7d0', 'Beli tunai di toko', 'Buka menu Aset');
+    h += (window.UANG ? KS.item('uang', 'aj:kpr', 'temple', '#bfdbfe', 'Beli dengan KPR', 'Uang muka 20%') : '') + act('toko', 'money', '#bbf7d0', 'Beli tunai', 'Lewat agen properti');
     const o = H.ortuHidup(), rel = o.length ? Math.max(...o.map(p => p.rel)) : 0;
     h += `<div class="sec">Keluarga</div>` + act('ortu', 'heart', '#fbcfe8', 'Pulang ke rumah orang tua', !o.length ? 'Orang tua sudah tiada' : rel < 30 ? 'Butuh hubungan 30 dengan Ayah atau Ibu' : 'Tanpa sewa, biaya hidup −30%', rp(biaya), g.tipe === 'ortu' || !o.length || rel < 30 || st.money < biaya);
     KS.sheet('Pindah rumah', h, null, back('hub'));
   };
   V.prop = () => {
     const ml = S().assets.filter(properti), g = G();
-    KS.sheet('Properti milikku', ml.length ? ml.map(a => nav('pr:' + a.rid, a.k, '#ddd6fe', a.n, `Nilai ${rp(a.val)} · kondisi ${Math.round(H.unit(a.rid).kond)}${g.tipe === 'milik' && g.rid === a.rid ? ' · kutinggali' : g.disewa[a.rid] ? ' · disewa ' + esc(g.disewa[a.rid].name) : ' · kosong'}${g.asur[a.rid] ? ' · diasuransikan' : ''}`)).join('') : '<p class="story">Belum punya properti. Beli tunai lewat menu Aset, atau pakai KPR dari menu Pindah rumah.</p>', null, back('hub'));
+    KS.sheet('Properti milikku', ml.length ? ml.map(a => nav('pr:' + a.rid, a.k, '#ddd6fe', a.n, `Nilai ${rp(a.val)} · kondisi ${Math.round(H.unit(a.rid).kond)}${g.tipe === 'milik' && g.rid === a.rid ? ' · kutinggali' : g.disewa[a.rid] ? ' · disewa ' + esc(g.disewa[a.rid].name) : ' · kosong'}${g.asur[a.rid] ? ' · diasuransikan' : ''}`)).join('') : '<p class="story">Belum punya properti. Beli tunai lewat agen properti di menu Belanja, atau pakai KPR dari menu Pindah rumah.</p>', null, back('hub'));
   };
   V.pr = r => {
     const a = H.aset(r), g = G(); if (!a) return V.prop(); const u = H.unit(r), p = g.disewa[r], ini = g.tipe === 'milik' && g.rid === r, premi = bulat(a.val * D().asuransi), bt = Math.max(hrg(5e5), bulat(a.val * .04 * (100 - u.kond) / 100));
@@ -252,7 +253,7 @@ window.RMH = (function () {
   H.a = {
     tawar() { if (sudah('tawar')) return; tandai('tawar'); INTI.kuis({ judul: 'Hitung bersama kontraktor', topik: 'luas', n: 3, akhir: b => { if (b >= 2) tandai('diskon'); res('dice', b >= 2 ? '#bbf7d0' : '#fecaca', b >= 2 ? `${b} dari 3 benar. Kontraktor tidak bisa melebihkan harga: diskon 15% untuk renovasi tahun ini.` : `Hanya ${b} benar. Kontraktor tersenyum dan memakai hitungannya sendiri. Tidak ada diskon.`) } }) },
     renov(r) { const b = H.biayaRuang(r), x = D().ruang.find(z => z[0] === r); if (G().tipe !== 'milik' || sudah('renov') || H.lv(r) >= 3 || !INTI.bayar(b, 'Renovasi ' + x[1].toLowerCase(), 'rumah')) return; tandai('renov'); const u = H.unit(); u.ruang[r] = (u.ruang[r] || 0) + 1; u.keb = cl(u.keb - 15); const a = H.aset(G().rid); a.val += Math.round(b * .7); res('house', '#fde68a', `${x[1]} selesai direnovasi jadi ${D().tingkat[u.ruang[r]].toLowerCase()}. Debu di mana-mana, tapi hasilnya memuaskan.`) },
-    beli(id) { const p = pbt(id); if (G().perabot.includes(id) || !INTI.bayar(hrg(p[2]), 'Beli ' + p[1].toLowerCase(), 'rumah')) return; G().perabot.push(id); res(p[7], '#fed7aa', H.pakai().includes(id) ? `${p[1]} sudah terpasang di rumah.` : `${p[1]} kubeli, tapi rumah sudah penuh. Sementara masuk gudang.`) },
+    beli(id) { const p = pbt(id); const b = H.hargaP(p); if (G().perabot.includes(id) || (b > 0 && !INTI.bayar(b, 'Beli ' + p[1].toLowerCase(), 'rumah'))) return; G().perabot.push(id); if (window.BLJ && S().belanja) BLJ.catat('furnitur', p[1], b); res(p[7], '#fed7aa', H.pakai().includes(id) ? `${p[1]} sudah terpasang di rumah.` : `${p[1]} kubeli, tapi rumah sudah penuh. Sementara masuk gudang.`) },
     jualp(id) { const g = G(), p = pbt(id); if (!g.perabot.includes(id)) return; g.perabot = g.perabot.filter(x => x !== id); INTI.terima(hrg(p[2] * .5), 'Jual ' + p[1].toLowerCase(), 'rumah'); res(p[7], '#fde68a', `${p[1]} terjual seharga ${rp(hrg(p[2] * .5))}.`) },
     bersih() { if (!INTI.kuota('bersih', 3, 'Sudah cukup bersih-bersih tahun ini')) return; const u = H.unit(); u.keb = cl(u.keb + 25); KS.fx({ hap: -1 }); if (G().tipe === 'ortu') H.ortuHidup().forEach(p => { p.rel = cl(p.rel + 1) }); res('herb', '#bbf7d0', G().tipe === 'ortu' ? 'Aku membantu membersihkan rumah. Orang tuaku senang.' : 'Menyapu, mengepel, menata ulang. Capek, tapi rumah terasa baru.') },
     jasabersih() { if (!INTI.bayar(hrg(1.5e6), 'Jasa kebersihan', 'rumah')) return; H.unit().keb = 100; res('star', '#bfdbfe', 'Petugas kebersihan datang dan rumah berkilau dalam tiga jam.') },
@@ -270,7 +271,7 @@ window.RMH = (function () {
     sewa(id) { const s = D().sewa.find(x => x[0] === id), c = H.sewaTh(id), g = G(); if (S().age < 18 || S().money < c + hrg(2e6)) return KS.toast('Uang tidak cukup'); if (g.tipe === 'sewa' && g.sw === id) return; INTI.bayar(c, 'Sewa ' + s[1], 'rumah'); kePindah(g => { g.tipe = 'sewa'; g.sw = id; g.pemilik = null; g.unit['sw:' + id] = unitBaru(s[5]) }, `Aku pindah ke ${s[1].toLowerCase()} di ${D().lingkungan[s[3]][0].toLowerCase()}.`) },
     milik(r) { const a = H.aset(r); if (!a || G().disewa[r]) return; kePindah(g => { g.tipe = 'milik'; g.rid = r }, `Aku pindah ke ${a.n} milikku sendiri.`, a.k) },
     ortu() { if (!H.ortuHidup().length) return; kePindah(g => { g.tipe = 'ortu' }, 'Aku pulang ke rumah orang tua. Kamarku masih sama seperti dulu.') },
-    toko() { KS.tab('aset') },
+    toko() { if (window.BLJ) KS.open(() => BLJ.v('toko:properti')); else KS.tab('aset') },
     asur(r) { const g = G(), a = H.aset(r); if (g.asur[r]) delete g.asur[r]; else g.asur[r] = 1; res('cross', '#bbf7d0', g.asur[r] ? `${a.n} kini diasuransikan. Premi ditarik tiap akhir tahun.` : `Asuransi ${a.n} dihentikan.`) },
     rapikan(r) { const a = H.aset(r), u = H.unit(r), b = Math.max(hrg(5e5), bulat(a.val * .04 * (100 - u.kond) / 100)); if (!INTI.bayar(b, 'Perbaikan ' + a.n, 'rumah')) return; u.kond = 95; const p = G().disewa[r]; if (p) { p.rel = cl(p.rel + 8); KS.mem(p, 'Senang rumah sewanya kuperbaiki') } res('house', '#fed7aa', `${a.n} selesai diperbaiki.` + (p ? ` ${p.name} berterima kasih.` : '')) },
     sewakan(r) { const g = G(), a = H.aset(r); if (g.disewa[r] || (g.tipe === 'milik' && g.rid === r)) return; const p = npc('Penyewa', 'Penyewa ' + a.n, R(45, 60)); g.disewa[r] = p; res(KS.av(p), '#bbf7d0', `${p.name} menyewa ${a.n}. Uang sewa ${rp(H.sewaMasuk(r))} masuk tiap akhir tahun.`) },
