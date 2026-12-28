@@ -34,12 +34,14 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   kerja.js          Kategori profesi, tugas khas, kasus pasien, resep, bug kode, kasus polisi, skenario kerja & wawancara
   usaha.js          Jenis usaha, produk, peran karyawan, lokasi, peningkatan, promosi, skenario usaha
   uang.js           Bunga bank, jenis pinjaman, saham fiktif & sektor, gaya hidup, tarif pajak
+  rumah.js          Tempat sewa & milik, lingkungan, ruangan, perabot, asisten rumah
 fitur/            Modul fitur yang dimuat sebelum skrip utama
   inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, mini-game, kuota, buku kas
   sekolah.js        Sekolah & kuliah
   kerja.js          Pekerjaan: lamaran & wawancara, kantor, tugas khas tiap profesi, atasan & rekan, target, promosi, cuti, resign
   usaha.js          Usaha sendiri: stok, harga, karyawan, promosi, cabang, pemasok, pesaing, laporan laba-rugi
   uang.js           Keuangan: tabungan, deposito, pinjaman & KPR, kartu kredit, skor kredit, saham, reksa dana, emas, pajak, gaya hidup, buku kas
+  rumah.js          Tempat tinggal: kenyamanan, renovasi, perabot, perawatan, pindah, tetangga, asuransi, sewakan properti
 ```
 
 ### Menambah fitur baru
@@ -74,7 +76,7 @@ Pendalaman fitur bertahap (setiap fitur punya menu, NPC, progres, dan aksi sendi
 - [x] Tahap 2 — Pekerjaan
 - [x] Tahap 3 — Usaha
 - [x] Tahap 4 — Keuangan
-- [ ] Tahap 5 — Rumah
+- [x] Tahap 5 — Rumah
 - [ ] Tahap 6 — Belanja
 - [ ] Tahap 7 — Lelang
 - [ ] Tahap 8 — Media sosial

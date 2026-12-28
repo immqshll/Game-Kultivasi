@@ -172,6 +172,8 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/usaha.js"></script>
 <script src="data/uang.js"></script>
 <script src="fitur/uang.js"></script>
+<script src="data/rumah.js"></script>
+<script src="fitur/rumah.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -691,7 +693,7 @@ const winP=(a,b)=>cl(.5+.3*Math.log2(Math.max(a,1)/Math.max(b,1)),.03,.97);
 const techQ=()=>cv().techs.reduce((t,k)=>{const x=TECH[k];return t+x.q*(x.el&&cv().els.includes(x.el)?1.5:1)},0);
 const sect=()=>cv().sect!=null?SECTS[cv().sect]:null;
 function cp(){const c=cv();if(c.r<1)return Math.round(3+S.hea/10);let m=1+c.techs.reduce((t,k)=>t+TECH[k].cp,0)+c.arts.reduce((t,i)=>t+ARTS[i][1]*(1+.25*(c.alv[i]||0)),0)+(sect()?sect().cp:0);let v=base(L())*m*(1+c.form*.05)*(S.ms?1+S.ms.lv[4]*.04:1)*bodyM()*daoCp()*iwC();if(c.beast)v+=base(c.beast.L)*.5;v*=.5+S.hea/200;return Math.round(v)}
-function qiGain(m=1){const c=cv();if(c.r<1)return 0;const v=need(L())*.1*ROOT[c.root][1]*(1+techQ())*(sect()?sect().q:1)*(S.assets.some(a=>a.k==='mount')&&!abd()?1.2:1)*caveMult()*(S.ms?1+S.ms.lv[2]*.05:1)*daoQi()*(abd()?1:eco().qi)*iwQ()*m/(1+(c.r-1)*.35);return Math.max(1,Math.round(v))}
+function qiGain(m=1){const c=cv();if(c.r<1)return 0;const v=need(L())*.1*ROOT[c.root][1]*(1+techQ())*(sect()?sect().q:1)*(S.assets.some(a=>a.k==='mount')&&!abd()?1.2:1)*caveMult()*(S.ms?1+S.ms.lv[2]*.05:1)*daoQi()*(abd()?1:eco().qi)*iwQ()*(window.RMH?RMH.qiK():1)*m/(1+(c.r-1)*.35);return Math.max(1,Math.round(v))}
 const ready=()=>cv().r>=1&&cv().r<MAXR&&cv().s===9&&cv().qi>=need(L());
 function addQi(n){const c=cv();if(c.r<1)return '';c.qi+=n;let out='';
   while(c.qi>=need(L())&&c.s<9){c.qi-=need(L());c.s++;out+=` Menembus ke ${lname(L())}!`}
@@ -736,7 +738,7 @@ function ageUp(quiet){
   if(S.fame>=50&&S.age>=16){const e=S.fame*3e6;S.money+=e;INTI.catat(e,'Endorsement','gaji');t.push(`Penghasilan endorsement ${rp(e)}.`)}
   if(!abd())ecoYear(t);
   if(S.inv>0&&!window.UANG){const r=R(-15,25)+(abd()?0:ECO[eco().ph][3]);const d=Math.round(S.inv*r/100);S.inv+=d;t.push(`Saham ${r>=0?'naik':'turun'} ${Math.abs(r)}%. Nilai investasi kini ${rp(S.inv)}.`)}
-  if(S.age>=18&&!S.jail&&!E.cur){const bh=Math.round(Math.max(15e6,(S.job?S.job.s*CTRY[S.country][1]:0)*.3)*CTRY[S.country][2]*eco().price*(window.UANG?UANG.gayaK():1));S.money-=bh;INTI.catat(-bh,'Biaya hidup','hidup')}
+  if(S.age>=18&&!S.jail&&!E.cur){const bh=Math.round(Math.max(15e6,(S.job?S.job.s*CTRY[S.country][1]:0)*.3)*CTRY[S.country][2]*eco().price*(window.UANG?UANG.gayaK():1)*(window.RMH?RMH.hidupK():1));S.money-=bh;INTI.catat(-bh,'Biaya hidup','hidup')}
   if(E.cur>=4&&!E.schol){S.money-=40e6;INTI.catat(-40e6,'Biaya kuliah','sekolah')}
   if(S.money<0&&S.age>=18){fx({hap:-6});if(S.money<-500e6)t.push('Utangku menumpuk, aku stres berat.')}
   S.assets.forEach(a=>{a.val=Math.round(a.val*(1+R(-6,8)/100));S.money-=a.cost*.02});
@@ -885,7 +887,7 @@ const EV=[
  {c:()=>S.age>=25,h:'Reuni sekolah',i:'star',b:'#bfdbfe',t:'Teman-teman lama mengadakan reuni.',o:[
    {l:'Datang',f:()=>{fx({hap:8});if(P(.3)){const p=person('Teman',P(.5)?'m':'f',S.age);S.people.push(p);return `Aku akrab lagi dengan ${p.name}.`}return 'Kami tertawa mengenang masa lalu.'}},{l:'Tidak datang',f:()=>'Aku sedang sibuk.'}]},
  {c:()=>S.assets.some(a=>a.k==='house'),h:'Kebakaran!',i:'house',b:'#fecaca',t:'Korsleting listrik membakar rumahku.',o:[
-   {l:'Padamkan sendiri',f:()=>{if(cv().r>=2||P(.4))return 'Api berhasil dipadamkan.';const i=S.assets.findIndex(a=>a.k==='house');const a=S.assets.splice(i,1)[0];fx({hap:-20});return `${a.n} hangus terbakar.`}},
+   {l:'Padamkan sendiri',f:()=>{if(cv().r>=2||P(.4))return 'Api berhasil dipadamkan.';const i=S.assets.findIndex(a=>a.k==='house');const a=S.assets.splice(i,1)[0];fx({hap:-20});return `${a.n} hangus terbakar.`+(window.RMH?RMH.terbakar(a):'')}},
    {l:'Panggil pemadam',f:()=>{fx({money:-10e6});return 'Pemadam datang cepat. Kerugian Rp 10 jt.'}}]},
  {c:()=>S.age>=16&&S.loo>=70,h:'Tawaran jadi model',i:'star',b:'#fbcfe8',t:'Pencari bakat agensi model menghampiriku di mal.',o:[
    {l:'Terima',f:()=>{fx({fame:8,money:30e6});return 'Pemotretan pertamaku sukses. Bayaran Rp 30 jt.'}},{l:'Tolak',f:()=>'Aku tidak tertarik.'}]},
@@ -1672,6 +1674,8 @@ const CHEATS={
  KARYAWANSETIA:['Semua karyawan usahaku keahlian & semangat 100',()=>{if(!S.biz||!window.USH)return toast('Belum punya usaha');USH.fix();USH.kar().forEach(p=>{p.uS=100;p.uM=100;p.rel=100})}],
  SKORSEMPURNA:['Skor kredit 850 (semua pinjaman bank pasti disetujui dengan bunga terendah)',()=>{if(window.UANG){UANG.fix();S.uang.skor=850;S.uang.org.rm.rel=100}}],
  MATAPASAR:['Lihat prospek semua saham tahun ini',()=>{if(window.UANG){UANG.fix();DATA.uang.saham.forEach(x=>S.uang.cur['an'+x[0]]=1)}}],
+ RUMAHIMPIAN:['Rumah yang kutinggali: kondisi & kebersihan 100, semua ruangan mewah, semua perabot',()=>{if(window.RMH){RMH.fix();const u=RMH.unit();u.kond=100;u.keb=100;DATA.rumah.ruang.forEach(r=>u.ruang[r[0]]=3);S.rumah.perabot=DATA.rumah.perabot.map(p=>p[0])}}],
+ TETANGGABAIK:['Semua tetangga, asisten, pemilik kontrakan & penyewa sayang padaku, tidak ada yang bising',()=>{if(window.RMH){RMH.fix();const g=S.rumah;[...g.tet,...Object.values(g.jasa),...Object.values(g.disewa),g.pemilik].forEach(p=>{if(p){p.rel=100;p.bising=0}})}}],
  RESETTAHUN:['Aktivitas tahun ini bisa diulang',()=>S.done={}]
 };
 const cheatStatus=()=>`Status: Abadi ${S.cheat.imm?'ON':'off'} · Energi ∞ ${S.cheat.nrg?'ON':'off'} · Terobosan pasti ${S.cheat.sure?'ON':'off'} · Kerja bebas ${S.cheat.job?'ON':'off'}`;
