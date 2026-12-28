@@ -39,6 +39,8 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   lelang.js         Kategori & barang lelang, gaya menawar, kolektor, soal museum, tren
   sosmed.js         Bentuk, topik, gaya & teks postingan, komentar, DM, sponsor, kreator
   hubungan.js       Tempat kencan, obrolan, lamaran & pernikahan, pengasuhan, minat anak, acara, janji
+  sehat.js          Latihan, pola makan & tidur, penyakit & faktor risiko, terapi, asuransi
+  hobi.js           11 hobi, alat, karya, lomba
 fitur/            Modul fitur yang dimuat sebelum skrip utama
   inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, mini-game, kuota, buku kas
   sekolah.js        Sekolah & kuliah
@@ -50,6 +52,8 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   lelang.js         Lelang: katalog tahunan, ruang lelang per ronde, cek keaslian, koleksi, pameran
   sosmed.js         Media sosial: beranda, postingan, komentar, DM, sponsor, verifikasi, statistik
   hubungan.js       Hubungan & keluarga: pasangan, anak, keluarga besar, teman, janji, jejak tindakan
+  sehat.js          Kesehatan: kebugaran, pola hidup, dokter, pengobatan bertahap, asuransi
+  hobi.js           Hobi: latihan, alat, karya, royalti, lomba, komunitas
 ```
 
 ### Menambah fitur baru
@@ -89,5 +93,5 @@ Pendalaman fitur bertahap (setiap fitur punya menu, NPC, progres, dan aksi sendi
 - [x] Tahap 7 — Lelang
 - [x] Tahap 8 — Media sosial
 - [x] Tahap 9 — Hubungan & keluarga
-- [ ] Tahap 10 — Kesehatan & hobi
+- [x] Tahap 10 — Kesehatan & hobi
 - [ ] Tahap 11 — Politik, kriminal, sekte, Alam Abadi

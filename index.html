@@ -182,6 +182,10 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/sosmed.js"></script>
 <script src="data/hubungan.js"></script>
 <script src="fitur/hubungan.js"></script>
+<script src="data/sehat.js"></script>
+<script src="fitur/sehat.js"></script>
+<script src="data/hobi.js"></script>
+<script src="fitur/hobi.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -759,7 +763,7 @@ function ageUp(quiet){
   S.hap=cl(S.hap+Math.sign(55-S.hap)*R(0,4));
   if(c.r<2){if(S.age>45)S.hea=cl(S.hea-R(0,S.age>70?7:3));if(S.age>35)S.loo=cl(S.loo-R(0,2))}
   if(S.age<20)S.hea=cl(S.hea+R(0,2));
-  if(S.ill){S.hea=cl(S.hea-R(3,8));t.push(`Penyakit ${S.ill} terus menggerogoti tubuhku.`)}
+  if(window.SHT){}else if(S.ill){S.hea=cl(S.hea-R(3,8));t.push(`Penyakit ${S.ill} terus menggerogoti tubuhku.`)}
   else if(S.age>40&&c.r<2&&P(.04)){S.ill=ch(ILL);t.push(`Dokter mendiagnosis aku menderita ${S.ill}.`)}
   S.people.forEach(p=>{if(!p.alive)return;if(!p.inw)p.age++;p.rel=cl(p.rel-R(0,['Ayah','Ibu','Anak','Kakak','Adik'].includes(p.type)?2:4));
     if(p.type==='Pacar'&&p.rel<15&&P(.5)){p.alive=false;p.gone=1;t.push(`${p.name} memutuskanku.`);fx({hap:-15});return}
@@ -1511,12 +1515,12 @@ function tab(k){
   if(k==='aktivitas'){
     const a=S.age;let h='';
     if(S.jail){h=item('escape','','bars','#d1d5db','Coba kabur dari penjara','')+item('gym','','gym','#fecaca','Olahraga di sel','');return sheet('Aktivitas',h)}
-    h+=`<div class="sec">Diri sendiri</div>`+item('gym','','gym','#fecaca','Olahraga','Sehat & rupawan naik',null,a<8)+item('hairdo','','star','#fbcfe8','Ganti gaya rambut','Gratis · ubah penampilan avatar',null,a<6)+item('silat','','fist','#fed7aa','Latihan pencak silat','Sehat naik, sedikit qi',null,a<7)+item('lib','','book','#bfdbfe','Perpustakaan','Kecerdasan naik',null,a<6)+item('pray','','temple','#ddd6fe','Beribadah','Bahagia & karma naik',null,a<6)+item('doc','','cross','#fff','Ke dokter',(a>=18?'Rp 5 jt':'Gratis')+(S.ill?' · obati '+S.ill:''));
+    h+=`<div class="sec">Diri sendiri</div>`+(window.SHT?'':item('gym','','gym','#fecaca','Olahraga','Sehat & rupawan naik',null,a<8))+item('hairdo','','star','#fbcfe8','Ganti gaya rambut','Gratis · ubah penampilan avatar',null,a<6)+item('silat','','fist','#fed7aa','Latihan pencak silat','Sehat naik, sedikit qi',null,a<7)+item('lib','','book','#bfdbfe','Perpustakaan','Kecerdasan naik',null,a<6)+item('pray','','temple','#ddd6fe','Beribadah','Bahagia & karma naik',null,a<6)+(window.SHT&&a>=6?'':item('doc','','cross','#fff','Ke dokter',(a>=18?'Rp 5 jt':'Gratis')+(S.ill?' · obati '+S.ill:'')));
     h+=INTI.html('aktivitas',a);
-    h+=`<div class="sec">Hobi</div>`+item('music','','music','#fbcfe8','Belajar musik',`Keterampilan ${Math.min(100,S.sk.music)} · bisa tampil di konser`,null,a<6)+item('write','','book','#fde68a','Menulis novel',`Keterampilan ${Math.min(100,S.sk.write)} · bisa bestseller`,null,a<12)+item('game','','dice','#bfdbfe','Main game kompetitif',`Keterampilan ${Math.min(100,S.sk.game)} · turnamen esports`,null,a<8)+item('fish','','herb','#bae6fd','Memancing','Bahagia naik',null,a<6)+item('cook','','cauldron','#fed7aa','Memasak untuk keluarga','Sehat & hubungan naik',null,a<10)+item('karaoke','','music','#fbcfe8','Karaoke','Bahagia naik',null,a<10);
-    h+=`<div class="sec">Hobi & keahlian</div>`+HOB.map((x,i)=>item('hob',i,x[2],x[3],x[1],`${hobLv(S.sk[x[0]]||0)} · ${S.sk[x[0]]||0}/100`,null,a<x[5]||!!S.done['hb'+x[0]])).join('');
+    h+=`<div class="sec">${window.HBI?'Hiburan':'Hobi'}</div>`+(window.HBI?'':item('music','','music','#fbcfe8','Belajar musik',`Keterampilan ${Math.min(100,S.sk.music)} · bisa tampil di konser`,null,a<6)+item('write','','book','#fde68a','Menulis novel',`Keterampilan ${Math.min(100,S.sk.write)} · bisa bestseller`,null,a<12)+item('game','','dice','#bfdbfe','Main game kompetitif',`Keterampilan ${Math.min(100,S.sk.game)} · turnamen esports`,null,a<8))+item('fish','','herb','#bae6fd','Memancing','Bahagia naik',null,a<6)+item('cook','','cauldron','#fed7aa','Memasak untuk keluarga','Sehat & hubungan naik',null,a<10)+item('karaoke','','music','#fbcfe8','Karaoke','Bahagia naik',null,a<10);
+    if(!window.HBI)h+=`<div class="sec">Hobi & keahlian</div>`+HOB.map((x,i)=>item('hob',i,x[2],x[3],x[1],`${hobLv(S.sk[x[0]]||0)} · ${S.sk[x[0]]||0}/100`,null,a<x[5]||!!S.done['hb'+x[0]])).join('');
     h+=`<div class="sec">Jalan-jalan</div>`+GO.map((g,i)=>item('go',i,g[1],g[2],g[0],g[3]&&a>=18?rp(g[3]):'Gratis',null,a<g[6]||!!S.done['go'+i])).join('');
-    h+=`<div class="sec">Kesehatan</div>`+item('yoga','','lotus','#bbf7d0','Yoga','Sehat & bahagia',null,a<10)+item('diet','','herb','#bbf7d0','Diet sehat','Sehat & rupawan',null,a<14)+item('checkup','','cross','#fff','Cek kesehatan lengkap',a>=18?'Rp 3 jt · deteksi penyakit':'Gratis');
+    if(!window.SHT)h+=`<div class="sec">Kesehatan</div>`+item('yoga','','lotus','#bbf7d0','Yoga','Sehat & bahagia',null,a<10)+item('diet','','herb','#bbf7d0','Diet sehat','Sehat & rupawan',null,a<14)+item('checkup','','cross','#fff','Cek kesehatan lengkap',a>=18?'Rp 3 jt · deteksi penyakit':'Gratis');
     h+=`<div class="sec">Kerja sampingan</div>`+item('freelance','','phone','#bbf7d0','Proyek freelance','Hasil tergantung kecerdasan',null,a<16)+item('olshop','','money','#bbf7d0','Jualan online','Bisa untung atau rugi',null,a<15);
     h+=`<div class="sec">Tempat tinggal</div>`+item('ctry','','plane','#bae6fd','Pindah negara',`Sekarang: ${CTRY[S.country][0]} · gaji ×${CTRY[S.country][1]}`,null,a<18);
     h+=`<div class="sec">Sosial & hiburan</div>`+(window.SOS?'':item('post','','phone','#bfdbfe','Unggah ke media sosial','Ketenaran naik, bisa viral',null,a<13))+item('charity','','heart','#fbcfe8','Sedekah','Rp 10 jt · karma naik',null,a<18)+item('pet','','cat','#fed7aa','Adopsi hewan',S.pet?'Sudah punya '+S.pet:'Bahagia tiap tahun',null,a<8||!!S.pet)+item('trip','','plane','#bae6fd','Liburan','Rp 20 jt',null,a<18)+item('club','','music','#fbcfe8','Klub malam','',null,a<18)+item('plastic','','star','#fbcfe8','Operasi plastik','Rp 150 jt',null,a<18)+item('lotto','','crown','#fde68a','Beli lotere','Rp 100 rb · jackpot Rp 10 M',null,a<18)+item('casino','','dice','#bbf7d0','Kasino','Taruhan 10% uang',null,a<21);
@@ -1694,6 +1698,8 @@ const CHEATS={
  JAGOKONTEN:['Semua keahlian konten & kepercayaan 100, suasana tenang',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;Object.keys(g.sk).forEach(k=>g.sk[k]=100);g.per=100;g.panas=0}}],
  PASANGANIDEAL:['Pasangan: percaya, kemesraan, rencana & restu 100, tanpa masalah',()=>{if(window.HUB){HUB.fix();const p=HUB.pas();if(p){Object.assign(p.ps,{per:100,hgt:100,visi:100,restu:100,kon:null});p.rel=100}else toast('Belum punya pasangan')}}],
  ANAKHEBAT:['Semua anak: cerdas, mandiri & bahagia 100',()=>{if(window.HUB){HUB.fix();HUB.anak().forEach(a=>{Object.assign(a.ank,{cer:100,man:100,hap:100,tahu:1});a.rel=100})}}],
+ TUBUHBUGAR:['Sembuh dari semua penyakit, kebugaran & gizi 100, risiko nol',()=>{S.ill=null;S.hea=100;if(window.SHT){SHT.fix();const g=S.sehat;g.peny=[];g.gizi=100;g.tdr=100;Object.keys(g.bugar).forEach(k=>g.bugar[k]=100);Object.keys(g.risk).forEach(k=>g.risk[k]=0)}}],
+ MAESTRO:['Semua hobi 100 dengan alat terbaik',()=>{if(window.HBI){HBI.fix();Object.keys(DATA.hobi.hobi).forEach(k=>{S.sk[k]=100;S.hobi.h[k].alat=3})}}],
  RESETTAHUN:['Aktivitas tahun ini bisa diulang',()=>S.done={}]
 };
 const cheatStatus=()=>`Status: Abadi ${S.cheat.imm?'ON':'off'} · Energi ∞ ${S.cheat.nrg?'ON':'off'} · Terobosan pasti ${S.cheat.sure?'ON':'off'} · Kerja bebas ${S.cheat.job?'ON':'off'}`;
