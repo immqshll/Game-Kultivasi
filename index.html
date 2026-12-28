@@ -186,6 +186,14 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/sehat.js"></script>
 <script src="data/hobi.js"></script>
 <script src="fitur/hobi.js"></script>
+<script src="data/politik.js"></script>
+<script src="fitur/politik.js"></script>
+<script src="data/kriminal.js"></script>
+<script src="fitur/kriminal.js"></script>
+<script src="data/sekte.js"></script>
+<script src="fitur/sekte.js"></script>
+<script src="data/istana.js"></script>
+<script src="fitur/istana.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1484,13 +1492,13 @@ function tab(k){
     else if(E.lv===3&&S.age>=18)h+=item('college','','book','#bfdbfe','Daftar kuliah','Rp 40 jt/tahun'+(E.schol?' (beasiswa)':''));
     else if(E.lv===4)h+=item('master','','crown','#ddd6fe','Kuliah S2','2 tahun');
     if(E.cur&&E.cur<=3&&!S.sek){h+=`<div class="sec">Rapor & ekskul</div><p class="sub">Nilai rata-rata ${S.grade||'-'} · ekskul: ${S.club!=null?CLUBS[S.club][0]:'belum ikut'}</p>`;if(S.club==null&&S.age>=8)h+=CLUBS.map((c,i)=>item('club2',i,'star','#bfdbfe','Ikut '+c[0],Object.keys(c[1]).map(k=>({hea:'sehat',karma:'karma',loo:'rupawan',hap:'bahagia',sma:'cerdas',fame:'tenar'})[k]+' +'+c[1][k]).join(', ')+' tiap tahun')).join('')}
-    if(S.jail){h+=`<div class="sec">Penjara</div>`+item('escape','','bars','#d1d5db','Coba kabur','Ranah kultivasi membantu');return sheet('Karier',h)}
+    if(S.jail){h+=`<div class="sec">Penjara</div>`+(window.KRM?INTI.html('penjara'):item('escape','','bars','#d1d5db','Coba kabur','Ranah kultivasi membantu'));return sheet('Karier',h)}
     h+=INTI.html('kantor');
     if(S.job&&!window.KRJ){const j=jfix(S.job);
       h+=`<div class="sec">Kantor</div><div class="wcard" style="border-color:var(--line)"><b>${esc(jTitle(j))}</b><p class="sub">${esc(j.n)} · Jenjang ${j.lvl}/6 · ${j.y} tahun · gaji ${rp(j.s)}/th${j.last?` · rapor tahun lalu: ${j.last}`:''}</p>${wbar('Kinerja',j.perf,'#22c55e')}${wbar('Keahlian',j.skill,'#3b82f6')}${wbar('Stres',j.str,'#ef4444')}${wbar('Atasan',j.boss,'#a855f7')}${wbar('Rekan kerja',j.col,'#f59e0b')}</div>`;
       const J=(k,ic,bg,t,s2)=>item('jw',k,ic,bg,t,s2,null,!!S.done['jw'+k]);
       h+=J('hard','star','#bfdbfe','Kerja lebih keras','Kinerja ↑ · stres ↑')+J('chill','lotus','#bbf7d0','Kerja santai','Stres ↓ · kinerja sedikit ↓')+J('train','book','#bfdbfe','Ikut pelatihan & sertifikasi',`Keahlian ↑ · ${rp(Math.round(j.s*.05))}`)+J('over','hourglass','#fde68a','Lembur','Uang ↑ · sehat ↓ · stres ↑')+J('boss','crown','#ddd6fe','Dekati atasan','Hubungan atasan ↑')+J('col','heart','#fbcfe8','Makan siang bareng rekan','Hubungan rekan ↑ · stres ↓')+J('promo','chart','#bbf7d0','Minta promosi',`Butuh kinerja 70 & keahlian ${Math.min(95,j.lvl*15)}`)+J('raise','money','#bbf7d0','Minta naik gaji','Tergantung kinerja & atasan')+J('cuti','island','#bae6fd','Ambil cuti panjang','Stres hilang · kinerja ↓')+J('hunt','phone','#bfdbfe','Cari tawaran perusahaan lain','Butuh keahlian 40')+J('sab','mask','#fca5a5','Fitnah rekan kerja','Licik · bisa ketahuan')+(S.age>=55?item('retire','','island','#fde68a','Pensiun','Dapat 40% gaji tiap tahun'):'')+item('quit','','house','#fecaca','Mengundurkan diri','')}
-    if(S.age>=21){h+=`<div class="sec">Politik</div>`+(S.pol!=null?`<p class="sub">Menjabat ${POL[S.pol][0]} · gaji ${rp(POL[S.pol][3])}/tahun</p>`+item('polQuit','','crown','#e5e7eb','Mundur dari jabatan',''):'')+POL.map((p,i)=>item('run',i,'crown','#fde68a','Calonkan diri: '+p[0],`Butuh ketenaran ${p[1]} · dana kampanye ${rp(p[2])}`,rp(p[3])+'/th',S.pol===i||(S.fame<p[1]&&!S.cheat.job))).join('')}
+    if(S.age>=21&&!window.PLT){h+=`<div class="sec">Politik</div>`+(S.pol!=null?`<p class="sub">Menjabat ${POL[S.pol][0]} · gaji ${rp(POL[S.pol][3])}/tahun</p>`+item('polQuit','','crown','#e5e7eb','Mundur dari jabatan',''):'')+POL.map((p,i)=>item('run',i,'crown','#fde68a','Calonkan diri: '+p[0],`Butuh ketenaran ${p[1]} · dana kampanye ${rp(p[2])}`,rp(p[3])+'/th',S.pol===i||(S.fame<p[1]&&!S.cheat.job))).join('')}
     h+=`<div class="sec">Lowongan</div><p class="sub">Ekonomi: <b style="color:${ECO[eco().ph][1]}">${ECO[eco().ph][0]}</b> · gaji awal mengikuti indeks harga ×${eco().price.toFixed(2)}</p>`;
     JOBS.forEach((j,i)=>{const w=[];if(S.age<j.a)w.push('umur '+j.a);if(E.lv<j.e)w.push(EDU[j.e]);if(j.m&&E.major!==j.m)w.push(j.m);if(j.h&&S.hea<j.h)w.push('sehat '+j.h);if(j.l&&S.loo<j.l)w.push('rupawan '+j.l);if(j.f&&S.fame<j.f)w.push('tenar '+j.f);if(j.cv&&L()<j.cv)w.push(lname(j.cv));if(j.al&&cv().alch<j.al)w.push('alkimia '+j.al);
       const ok=!w.length||S.cheat.job;h+=item('apply',i,j.cv||j.al?'yin':'star',j.cv||j.al?'#ddd6fe':'#bbf7d0',j.n,(ok?'Bisa melamar':'Syarat: '+w.join(', '))+(JT[j.n]?' · puncak: '+JT[j.n][5]:''),rp(Math.round(j.s*eco().price)),!ok||(S.job&&S.job.n===j.n))});
@@ -1514,7 +1522,7 @@ function tab(k){
   }
   if(k==='aktivitas'){
     const a=S.age;let h='';
-    if(S.jail){h=item('escape','','bars','#d1d5db','Coba kabur dari penjara','')+item('gym','','gym','#fecaca','Olahraga di sel','');return sheet('Aktivitas',h)}
+    if(S.jail){h=(window.KRM?INTI.html('penjara'):item('escape','','bars','#d1d5db','Coba kabur dari penjara',''))+item('gym','','gym','#fecaca','Olahraga di sel','');return sheet('Aktivitas',h)}
     h+=`<div class="sec">Diri sendiri</div>`+(window.SHT?'':item('gym','','gym','#fecaca','Olahraga','Sehat & rupawan naik',null,a<8))+item('hairdo','','star','#fbcfe8','Ganti gaya rambut','Gratis · ubah penampilan avatar',null,a<6)+item('silat','','fist','#fed7aa','Latihan pencak silat','Sehat naik, sedikit qi',null,a<7)+item('lib','','book','#bfdbfe','Perpustakaan','Kecerdasan naik',null,a<6)+item('pray','','temple','#ddd6fe','Beribadah','Bahagia & karma naik',null,a<6)+(window.SHT&&a>=6?'':item('doc','','cross','#fff','Ke dokter',(a>=18?'Rp 5 jt':'Gratis')+(S.ill?' · obati '+S.ill:'')));
     h+=INTI.html('aktivitas',a);
     h+=`<div class="sec">${window.HBI?'Hiburan':'Hobi'}</div>`+(window.HBI?'':item('music','','music','#fbcfe8','Belajar musik',`Keterampilan ${Math.min(100,S.sk.music)} · bisa tampil di konser`,null,a<6)+item('write','','book','#fde68a','Menulis novel',`Keterampilan ${Math.min(100,S.sk.write)} · bisa bestseller`,null,a<12)+item('game','','dice','#bfdbfe','Main game kompetitif',`Keterampilan ${Math.min(100,S.sk.game)} · turnamen esports`,null,a<8))+item('fish','','herb','#bae6fd','Memancing','Bahagia naik',null,a<6)+item('cook','','cauldron','#fed7aa','Memasak untuk keluarga','Sehat & hubungan naik',null,a<10)+item('karaoke','','music','#fbcfe8','Karaoke','Bahagia naik',null,a<10);
@@ -1524,12 +1532,12 @@ function tab(k){
     h+=`<div class="sec">Kerja sampingan</div>`+item('freelance','','phone','#bbf7d0','Proyek freelance','Hasil tergantung kecerdasan',null,a<16)+item('olshop','','money','#bbf7d0','Jualan online','Bisa untung atau rugi',null,a<15);
     h+=`<div class="sec">Tempat tinggal</div>`+item('ctry','','plane','#bae6fd','Pindah negara',`Sekarang: ${CTRY[S.country][0]} · gaji ×${CTRY[S.country][1]}`,null,a<18);
     h+=`<div class="sec">Sosial & hiburan</div>`+(window.SOS?'':item('post','','phone','#bfdbfe','Unggah ke media sosial','Ketenaran naik, bisa viral',null,a<13))+item('charity','','heart','#fbcfe8','Sedekah','Rp 10 jt · karma naik',null,a<18)+item('pet','','cat','#fed7aa','Adopsi hewan',S.pet?'Sudah punya '+S.pet:'Bahagia tiap tahun',null,a<8||!!S.pet)+item('trip','','plane','#bae6fd','Liburan','Rp 20 jt',null,a<18)+item('club','','music','#fbcfe8','Klub malam','',null,a<18)+item('plastic','','star','#fbcfe8','Operasi plastik','Rp 150 jt',null,a<18)+item('lotto','','crown','#fde68a','Beli lotere','Rp 100 rb · jackpot Rp 10 M',null,a<18)+item('casino','','dice','#bbf7d0','Kasino','Taruhan 10% uang',null,a<21);
-    h+=`<div class="sec">Dunia gelap</div>`+item('pick','','money','#bbf7d0','Mencopet','Risiko penjara',null,a<12)+item('rob','','mask','#9ca3af','Rampok bank','Kultivator lebih mudah lolos',null,a<18)+item('hack','','phone','#fca5a5','Retas sistem bank','Butuh Cerdas 70 · risiko penjara',null,a<16);
+    if(window.KRM){if(a>=17)h+=`<div class="sec">Dunia gelap</div>`+INTI.html('gelap')}else h+=`<div class="sec">Dunia gelap</div>`+item('pick','','money','#bbf7d0','Mencopet','Risiko penjara',null,a<12)+item('rob','','mask','#9ca3af','Rampok bank','Kultivator lebih mudah lolos',null,a<18)+item('hack','','phone','#fca5a5','Retas sistem bank','Butuh Cerdas 70 · risiko penjara',null,a<16);
     sheet('Aktivitas',h);
   }
 }
 const ABT={
- karier:()=>{const c=cv();let h=`<div class="sec">Istana Langit</div><p class="sub">${S.post!=null?`Jabatanku: ${POSTS[S.post][0]} · gaji ${bs(POSTS[S.post][2])}/tahun`:'Belum punya jabatan di Istana Langit.'}</p>`+POSTS.map((p,i)=>item('cpost',i,'crown',S.post===i?'#bbf7d0':'#fde68a',p[0],`Syarat ${REALM[p[1]].n}`,big(p[2])+' ◆',c.r<p[1]||S.post===i)).join('')+(S.post!=null?item('cresign','','skull','#e5e7eb','Lepaskan jabatan',''):'');
+ karier:()=>{const c=cv();if(window.IST)return sheet('Istana Langit',INTI.html('istana'));let h=`<div class="sec">Istana Langit</div><p class="sub">${S.post!=null?`Jabatanku: ${POSTS[S.post][0]} · gaji ${bs(POSTS[S.post][2])}/tahun`:'Belum punya jabatan di Istana Langit.'}</p>`+POSTS.map((p,i)=>item('cpost',i,'crown',S.post===i?'#bbf7d0':'#fde68a',p[0],`Syarat ${REALM[p[1]].n}`,big(p[2])+' ◆',c.r<p[1]||S.post===i)).join('')+(S.post!=null?item('cresign','','skull','#e5e7eb','Lepaskan jabatan',''):'');
    h+=`<div class="sec">Murid</div><p class="sub">${S.disc.length?esc(S.disc.join(', ')):'Belum punya murid.'}</p>`+item('disciple','','scroll','#bfdbfe','Terima murid baru','Murid mempersembahkan batu roh tiap tahun',null,S.disc.length>=12);
    sheet('Istana Langit',h)},
  aset:()=>{const c=cv();let h=`<p class="sub">Batu roh ${big(c.stones)} · kultivasi ×${caveMult()} dari kediaman terbaik</p><div class="sec">Kediaman abadi</div>`+CAVES.map((v,i)=>item('cave',i,v[3],S.caves.includes(i)?'#bbf7d0':'#fde68a',v[0],S.caves.includes(i)?'Milikku':`Kultivasi ×${v[2]}`,big(v[1])+' ◆',S.caves.includes(i)||c.stones<v[1])).join('');
@@ -1548,7 +1556,7 @@ const SUB={
    if(me>20)rows+=`<p class="sub">Aku belum masuk 20 besar. Tantang peringkat #20 untuk masuk.</p>`;
    sheet(abd()?'Peringkat Sembilan Langit':'Peringkat Langit',`<p class="sub">Tantang hingga 3 peringkat di atasmu · 20 energi</p>`+rows,null,SUB.main)},
  mysect:()=>{const c=cv(),m=S.ms;if(!m)return sheet('Dirikan Sekte',`<p class="sub">Dirikan sekte sendiri, rekrut murid, bangun gedung, dan terima pemasukan batu roh tiap tahun. Mendirikan sekte membuatmu keluar dari sekte lama.</p><label for="msn">Nama sekte</label><input id="msn" maxlength="30" placeholder="Acak jika kosong" autocomplete="off"><button class="btn" id="msgo" ${c.stones<msU()*6||c.r<3?'disabled':''}>Dirikan (${bs(msU()*6)})</button>`,ov=>{ov.querySelector('#msgo').onclick=()=>{const n=ov.querySelector('#msn').value.trim()||`${ch(['Sekte','Paviliun','Istana','Lembah','Klan'])} ${ch(['Naga','Awan','Bulan','Pedang','Phoenix','Teratai'])} ${ch(['Langit','Giok','Emas','Abadi','Ungu','Suci'])}`;if(c.stones<msU()*6)return toast('Batu roh kurang');c.stones-=msU()*6;c.sect=null;c.srank=0;c.contrib=0;S.ms={n,lv:[0,0,0,0,0],mem:5,rep:10};close(ov);done('temple','#fde68a',`Aku mendirikan ${n}! Lima murid pertama bersujud di aula.`)}},SUB.main);
-   let h=`<div class="grid2"><div>Murid<b>${m.mem}/${10+m.lv[0]*20}</b></div><div>Reputasi<b>${m.rep}</b></div><div>Pemasukan<b>${bs(Math.round(m.mem*msU()/40))}/th</b></div><div>Energi<b>${S.cheat.nrg?'∞':c.en}</b></div></div><div class="sec">Kelola</div>`+item('msRecruit','','scroll','#bfdbfe','Rekrut murid','Sekali setahun')+item('msTour','','sword','#fde68a','Adakan turnamen',`${bs(msU()*3)} · reputasi naik`)+item('msMission','','gate','#bbf7d0','Kirim murid ke misi','Batu roh, ada risiko')+item('msWar','','mask','#fecaca','Serang sekte saingan','30 energi · harta & murid')+`<div class="sec">Bangunan</div>`+MSB.map((b,i)=>item('msBuild',i,'temple','#ddd6fe',`${b[0]} Tk ${m.lv[i]}`,b[1],m.lv[i]>=10?'Maks':bs(msU()*2*(m.lv[i]+1)**2),m.lv[i]>=10)).join('')+item('msDisband','','skull','#e5e7eb','Bubarkan sekte','');
+   let h=`<div class="grid2"><div>Murid<b>${m.mem}/${10+m.lv[0]*20}</b></div><div>Reputasi<b>${m.rep}</b></div><div>Pemasukan<b>${bs(Math.round(m.mem*msU()/40))}/th</b></div><div>Energi<b>${S.cheat.nrg?'∞':c.en}</b></div></div>`+INTI.html('sektemilik')+`<div class="sec">Kelola</div>`+item('msRecruit','','scroll','#bfdbfe','Rekrut murid','Sekali setahun')+item('msTour','','sword','#fde68a','Adakan turnamen',`${bs(msU()*3)} · reputasi naik`)+item('msMission','','gate','#bbf7d0','Kirim murid ke misi','Batu roh, ada risiko')+item('msWar','','mask','#fecaca','Serang sekte saingan','30 energi · harta & murid')+`<div class="sec">Bangunan</div>`+MSB.map((b,i)=>item('msBuild',i,'temple','#ddd6fe',`${b[0]} Tk ${m.lv[i]}`,b[1],m.lv[i]>=10?'Maks':bs(msU()*2*(m.lv[i]+1)**2),m.lv[i]>=10)).join('')+item('msDisband','','skull','#e5e7eb','Bubarkan sekte','');
    sheet(m.n,h,null,SUB.main)},
  sect:()=>sectSheet(),
  sshop:()=>sshopSheet(),
@@ -1583,7 +1591,7 @@ function cvSheet(){
 function sectSheet(){
   const c=cv(),s=sect();let h='';
   if(!s){h=`<p class="sub">Sekte memberi kecepatan kultivasi, gaji batu roh, misi, dan toko kontribusi.</p>`+SECTS.map((x,i)=>!!x.a!==abd()?'':item('join',i,'temple',x.c,x.n,`${x.d} · syarat ${ROOT[x.root][0]} · kultivasi ×${x.q}`,'',S.age<10||(S.age>60&&!abd()))).join('')}
-  else{const sr=SRANK[c.srank],nx=SRANK[c.srank+1];h=`<p class="sub">${esc(s.n)} · ${sr[0]} · ${c.contrib} kontribusi · gaji ${bs(stip(c.srank))}/tahun${nx?` · naik ke ${nx[0]}: ${REALM[sreq(c.srank+1)].n} & ${nx[2]} kontribusi`:''}</p>`+item('mission','','scroll','#bfdbfe','Ambil misi sekte','20 energi · dapat kontribusi & batu roh')+item('sub','sshop','scroll','#fde68a','Toko kontribusi','Kitab & pil')+item('leave','','skull','#e5e7eb','Keluar dari sekte','')}
+  else{const sr=SRANK[c.srank],nx=SRANK[c.srank+1];h=`<p class="sub">${esc(s.n)} · ${sr[0]} · ${c.contrib} kontribusi · gaji ${bs(stip(c.srank))}/tahun${nx?` · naik ke ${nx[0]}: ${REALM[sreq(c.srank+1)].n} & ${nx[2]} kontribusi`:''}</p>`+INTI.html('sekteku')+item('mission','','scroll','#bfdbfe','Ambil misi sekte','20 energi · dapat kontribusi & batu roh')+item('sub','sshop','scroll','#fde68a','Toko kontribusi','Kitab & pil')+item('leave','','skull','#e5e7eb','Keluar dari sekte','')}
   sheet(s?s.n:'Pilih Sekte',h,null,SUB.main);
 }
 function sshopSheet(){const c=cv(),s=sect();if(!s)return;const disc=s.alch?.6:1;
@@ -1700,6 +1708,10 @@ const CHEATS={
  ANAKHEBAT:['Semua anak: cerdas, mandiri & bahagia 100',()=>{if(window.HUB){HUB.fix();HUB.anak().forEach(a=>{Object.assign(a.ank,{cer:100,man:100,hap:100,tahu:1});a.rel=100})}}],
  TUBUHBUGAR:['Sembuh dari semua penyakit, kebugaran & gizi 100, risiko nol',()=>{S.ill=null;S.hea=100;if(window.SHT){SHT.fix();const g=S.sehat;g.peny=[];g.gizi=100;g.tdr=100;Object.keys(g.bugar).forEach(k=>g.bugar[k]=100);Object.keys(g.risk).forEach(k=>g.risk[k]=0)}}],
  MAESTRO:['Semua hobi 100 dengan alat terbaik',()=>{if(window.HBI){HBI.fix();Object.keys(DATA.hobi.hobi).forEach(k=>{S.sk[k]=100;S.hobi.h[k].alat=3})}}],
+ RAKYATSAYANG:['Dukungan politik 100, kepuasan rakyat 100, tanpa skandal',()=>{if(window.PLT){PLT.fix();const g=S.politik;g.duk={rakyat:100,media:100,usaha:100};if(g.par==null)g.par=3;if(g.jab){g.jab.setuju=100;g.jab.skandal=0;g.jab.janji.forEach(x=>x.n=100)}}}],
+ RAJABAYANGAN:['Kelicinan & nama 100, polisi tidak curiga, persiapan aksi penuh',()=>{if(window.KRM){KRM.fix();const g=S.krim;g.licin=100;g.nama=100;g.curiga=0;if(g.target)g.siap={intai:3,alat:3,rute:3}}}],
+ KESAYANGANGURU:['Wibawa 100, semua orang sekte & murid andalan sayang padaku',()=>{if(window.SKT){SKT.fix();const g=S.sekte;g.wib=100;SKT.semua().forEach(p=>{p.rel=100;if(p.bk!=null)p.ah=100})}}],
+ KESAYANGANKAISAR:['Restu Kaisar 100, jasa 400, semua pejabat langit sayang padaku',()=>{if(window.IST){IST.fix();const g=S.istana;g.restu=100;g.jasa=Math.max(400,g.jasa);if(g.org)Object.values(g.org).forEach(p=>p.rel=100)}}],
  RESETTAHUN:['Aktivitas tahun ini bisa diulang',()=>S.done={}]
 };
 const cheatStatus=()=>`Status: Abadi ${S.cheat.imm?'ON':'off'} · Energi ∞ ${S.cheat.nrg?'ON':'off'} · Terobosan pasti ${S.cheat.sure?'ON':'off'} · Kerja bebas ${S.cheat.job?'ON':'off'}`;
@@ -1740,7 +1752,7 @@ $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();

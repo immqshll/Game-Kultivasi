@@ -1,0 +1,98 @@
+/* ============================================================
+   DUNIA GELAP & PENJARA
+   Menu: Aktivitas > Dunia gelap > Kerja kecil / Aksi besar / Kru / Polisi. Di penjara: Kehidupan di sel, banding, rencana kabur
+   Data di S.krim. S.jail dan S.record lama tetap dipakai. Data tetap: data/kriminal.js
+   ============================================================ */
+window.KRM = (function () {
+  const M = {}, D = () => DATA.kriminal, k = INTI.kit('krm', 'km', 'x:'), { nav, act, res, sudah, tandai, hrg } = k;
+  const S = () => KS.S, G = () => KS.S.krim, rp = n => KS.rp(n), cl = (v, a, b) => KS.cl(v, a, b), esc = t => KS.esc(t), R = (a, b) => KS.R(a, b);
+  const SEL = 4;
+  M.fix = () => {
+    const st = S(); if (!st) return; if (!st.krim) st.krim = {}; const g = st.krim; if (g.licin == null) g.licin = 5; if (g.nama == null) g.nama = Math.min(40, (st.record || 0) * 8); if (g.curiga == null) g.curiga = 0; if (!g.kru) g.kru = []; if (!g.siap) g.siap = { intai: 0, alat: 0, rute: 0 }; if (g.target === undefined) g.target = null; if (!g.riw) g.riw = [];
+    if (!g.org) g.org = { polisi: k.npc('Polisi', 'Detektif', 30, 42), pengacara: k.npc('Pengacara', 'Pengacara', 45, 45) };
+    if (st.jail > 0) { if (!g.sel) g.sel = { baik: 0, kabur: 0, teman: k.npc('Teman sel', 'Teman satu sel', 40, R(24, 55), { peran: D().peran[R(0, 2)][0], ah: R(45, 80) }), awal: st.jail } } else g.sel = null;
+  };
+  M.semua = () => { const g = G(); return [...Object.values(g.org), ...g.kru, ...(g.sel ? [g.sel.teman] : [])] };
+  M.cari = id => { const g = S() && S().krim; return g && g.org ? M.semua().find(p => p.id === id) || null : null };
+  M.gelar = () => D().gelar.filter(x => G().nama >= x[0]).pop()[1];
+  // kesiapan aksi: persiapan, kelicinan, kru, dan sedikit bantuan kultivasi; dikurangi kecurigaan polisi
+  M.rinci = () => { const g = G(), a = x => { const p = g.kru.find(z => z.peran === x); return p ? p.ah / 100 * (.6 + p.rel / 160) : 0 }; return [['Pengintaian', Math.round(g.siap.intai * (6 + a('otak') * 5))], ['Perlengkapan', Math.round(g.siap.alat * (6 + a('kunci') * 5))], ['Jalur kabur', Math.round(g.siap.rute * (5 + a('sopir') * 4))], ['Kelicinanku', Math.round(g.licin * .25)], ['Kultivasi', Math.min(20, S().cv.r * 4)], ['Polisi curiga', -Math.round(g.curiga / 6)]] };
+  M.siap = () => Math.round(cl(M.rinci().reduce((a, x) => a + x[1], 0), 0, 120));
+  const penjara = (th, sebab, t) => { const st = S(), g = G(); st.jail = th; st.record++; st.job = null; if (st.pol != null) st.pol = null; g.curiga = 30; g.siap = { intai: 0, alat: 0, rute: 0 }; KS.fx({ hap: -20, karma: -10 }); g.riw.unshift({ a: st.age, t: `Dipenjara ${th} tahun karena ${sebab}` }); g.riw.length = Math.min(10, g.riw.length); M.fix(); if (!t) KS.setLast(() => M.v('sel')) };
+  M.hukuman = th => Math.max(1, Math.round(th * (G().org.pengacara.rel >= 60 ? .7 : 1)));
+  M.tahun = t => {
+    M.fix(); const st = S(), g = G(); if (st.world === 'abadi') { g.sel = null; return } Object.values(g.org).forEach(p => { p.age++; if (p.rel > 50) p.rel--; if (p.age > 70) { p.age = 35; p.name = p.name.split(' ')[0] + ' ' + KS.ch(KS.SUR); p.mem = [] } });
+    if (st.jail > 0 && g.sel) { if (g.sel.baik >= 60) { g.sel.baik -= 60; st.jail = Math.max(0, st.jail - 1); t.push(`Kelakuan baikku membuat hukuman berkurang 1 tahun. ${st.jail ? `Sisa ${st.jail} tahun.` : 'Aku bebas!'}`); if (!st.jail) M.fix() } return }
+    g.curiga = cl(g.curiga - 12 - (g.org.polisi.rel >= 60 ? 6 : 0)); g.kru.slice().forEach(p => { p.age++; p.rel = cl(p.rel - 5); if (p.rel < 15) { g.kru = g.kru.filter(x => x !== p); g.curiga = cl(g.curiga + 25); t.push(`${p.name} keluar dari kru dan bicara terlalu banyak. Polisi makin curiga.`) } });
+    if (g.curiga >= 90) { const th = M.hukuman(3); penjara(th, 'jejak kejahatan lama', 1); t.push(`${g.org.polisi.name} mengetuk pintu rumahku dengan surat perintah. Aku dipenjara ${th} tahun.`) }
+  };
+
+  const V = {}; M.v = k.rute(V, M.fix); const back = r => () => KS.open(() => M.v(r));
+  V.hub = () => {
+    if (S().jail) return V.sel(); const g = G(), b = g.target && D().besar.find(x => x[0] === g.target);
+    let h = `<div class="wcard"><b>${M.gelar()}</b>` + KS.wbar('Kelicinan', Math.round(g.licin), '#7c3aed') + KS.wbar('Nama di dunia gelap', Math.round(g.nama), '#111827') + KS.wbar('Kecurigaan polisi', Math.round(g.curiga), '#ef4444') + INTI.baris('Catatan kriminal', S().record) + `</div><p class="story">Kecurigaan 90 di akhir tahun berarti penangkapan. Semua uang di sini mengorbankan karma.</p>`;
+    h += nav('kecil', 'money', '#bbf7d0', 'Kerja kecil', 'Melatih kelicinan') + nav('besar', 'mask', '#9ca3af', 'Aksi besar', b ? `Target: ${b[1]} · kesiapan ${M.siap()}/${b[3]}` : 'Pilih target dan rencanakan', null, false, !!b) + nav('kru', 'cat', '#fed7aa', 'Kru', g.kru.length ? g.kru.map(p => p.name.split(' ')[0]).join(', ') : 'Belum punya kru') + Object.entries(g.org).map(([x, p]) => nav('org:' + x, KS.av(p), '', p.name, p.kerja, p.rel + '%')).join('') + act('tobat', 'temple', '#fff', 'Tinggalkan dunia gelap', 'Karma +15, kecurigaan −40, tapi nama dan kru hilang', null, g.nama < 5 && !g.kru.length);
+    if (g.riw.length) h += `<div class="sec">Riwayat</div>` + g.riw.map(x => `<p class="story"><b>Umur ${x.a}</b> · ${esc(x.t)}</p>`).join(''); KS.sheet('Dunia gelap', h, null, () => KS.tab('aktivitas'));
+  };
+  V.kecil = () => { const g = G(); KS.sheet('Kerja kecil', `<p class="sub">Aku tertangkap basah kalau kelicinan di bawah syarat dan ketepatanku buruk. Tiap jenis sekali setahun.</p>` + D().kecil.map(x => act('kecil|' + x[0], x[2], '#fff', x[1], `Butuh kelicinan ${x[3]} · kecurigaan +${x[5]}`, rp(hrg(x[4])), sudah(x[0]) || g.licin < x[3])).join(''), null, back('hub')) };
+  V.besar = () => {
+    const g = G(), b = g.target && D().besar.find(x => x[0] === g.target), s = M.siap();
+    let h = b ? `<div class="wcard"><b>${b[1]}</b><p class="sub">${b[6]}</p>` + KS.wbar(`Kesiapan ${s} dari ${b[3]}`, Math.min(100, Math.round(s / b[3] * 100)), s >= b[3] ? '#22c55e' : '#d97706') + M.rinci().filter(x => x[1]).map(x => INTI.baris(x[0], (x[1] > 0 ? '+' : '−') + Math.abs(x[1]))).join('') + INTI.baris('Bagianku setelah dibagi kru', rp(M.bagian(b))) + INTI.baris('Hukuman kalau gagal', M.hukuman(b[5]) + ' tahun') + `</div><div class="sec">Persiapan (masing-masing 3 tahap)</div>` + D().siap.map(x => act('siap|' + x[0], x[2], '#fff', `${x[1]} ${g.siap[x[0]]}/3`, sudah('s' + x[0]) ? 'Lanjut tahun depan' : 'Kesiapan naik, kecurigaan +3', rp(hrg(x[3])), g.siap[x[0]] >= 3 || sudah('s' + x[0]) || S().money < hrg(x[3]))).join('') + act('jalan', 'mask', s >= b[3] ? '#bbf7d0' : '#fecaca', 'Jalankan rencana', s >= b[3] ? 'Persiapan cukup. Tetap butuh tangan yang tenang' : `Kurang ${b[3] - s}. Ketepatan hanya menutup sampai 12`) + act('batal', 'skull', '#e5e7eb', 'Batalkan rencana', 'Persiapan hilang') : '';
+    if (!b) h += `<p class="sub">Aksi besar dipersiapkan bertahun-tahun. Pilih target sesuai kemampuan.</p>` + D().besar.map(x => act('target|' + x[0], x[2], '#fff', x[1], `${x[6]} · keamanan ${x[3]} · hukuman ${x[5]} tahun`, rp(hrg(x[4])))).join(''); KS.sheet('Aksi besar', h, null, back('hub'));
+  };
+  M.bagian = b => Math.round(hrg(b[4]) * (1 - G().kru.length * .15));
+  V.kru = () => { const g = G(); KS.sheet('Kru', `<p class="sub">Tiap peran memperkuat satu persiapan. Kesetiaan turun 5 tiap tahun. Di bawah 15 dia berkhianat.</p>` + D().peran.map(x => { const p = g.kru.find(z => z.peran === x[0]); return p ? nav('org:' + p.id, KS.av(p), '', p.name, `${x[1]} · keahlian ${p.ah}`, p.rel + '%') : act('rekrut|' + x[0], 'cat', '#fff', 'Rekrut ' + x[1].toLowerCase(), g.nama < 10 ? 'Butuh nama 10' : x[2], rp(hrg(15e6)), g.nama < 10 || S().money < hrg(15e6)) }).join(''), null, back('hub')) };
+  V.org = x => {
+    const g = G(), p = g.org[x] || g.kru.find(z => z.id === x) || (g.sel && g.sel.teman.id === x ? g.sel.teman : null); if (!p) return V.hub(); const kr = g.kru.includes(p), sl = g.sel && g.sel.teman === p, sg = hrg(4e7);
+    let h = k.kepala(p, `${esc(p.kerja)} · ${p.age} tahun · ${p.tr}`) + INTI.html('profil', p) + k.kenangan(p);
+    if (x === 'polisi') h += act('sogok', 'money', '#fecaca', 'Beri amplop', p.rel >= 40 ? 'Kecurigaan −35 · karma −5' : 'Hubungan di bawah 40, dia akan menolak dan makin curiga', rp(sg), !!S().jail || sudah('sogok') || S().money < sg) + act('info', 'scroll', '#bbf7d0', 'Bantu dengan informasi', 'Hubungan +12 · karma +4 · nama −15', null, !!S().jail || sudah('info') || g.nama < 15) + '<p class="story">Hubungan 60 membuat kecurigaan lebih cepat turun.</p>';
+    if (x === 'pengacara') h += '<p class="story">Hubungan 60 mengurangi hukuman 30% dan memperkuat banding.</p>';
+    if (kr) h += act('latihkru|' + p.id, 'gym', '#bfdbfe', 'Latih bersama', 'Keahlian +6 · kesetiaan +5', null, sudah('lk' + p.id)) + act('bonus|' + p.id, 'money', '#bbf7d0', 'Beri bagian lebih', 'Kesetiaan +15', rp(hrg(1e7)), sudah('bk' + p.id) || S().money < hrg(1e7)) + act('lepas|' + p.id, 'skull', '#e5e7eb', 'Keluarkan dari kru', p.rel >= 40 ? 'Berpisah baik-baik' : 'Dia bisa membocorkan rahasia');
+    if (sl) h += act('ajaksel', 'mask', '#fde68a', 'Ajak bergabung setelah bebas', g.kru.some(z => z.peran === p.peran) ? 'Peran itu sudah terisi' : 'Butuh hubungan 60', null, p.rel < 60 || !!p.ikut || g.kru.some(z => z.peran === p.peran));
+    KS.sheet(p.name, h + k.dekat(x, p, S().jail ? 0 : hrg(3e5)), null, back(sl ? 'sel' : kr ? 'kru' : 'hub'));
+  };
+  M.banding = () => Math.round(20 + G().org.pengacara.rel * .4 + (S().karma - 30) * .3 + G().sel.baik * .3 - S().record * 4);
+  V.sel = () => {
+    const g = G(), s = g.sel; if (!s) return V.hub(); const sisa = INTI.sisa('sel', SEL), b = hrg(6e7), bn = M.banding(), kb = s.kabur;
+    KS.sheet('Kehidupan di penjara', `<div class="wcard"><b>Sisa hukuman ${S().jail} tahun</b>` + KS.wbar('Kelakuan baik', Math.round(Math.min(100, s.baik)), '#22c55e') + `<p class="sub">Kelakuan baik 60 memotong hukuman 1 tahun.</p></div><div class="sec">Kegiatan (sisa ${sisa})</div>` + D().sel.map(x => act('sel|' + x[0], x[2], '#fff', x[1], x[3], null, !sisa)).join('') + `<div class="sec">Orang</div>` + nav('org:' + s.teman.id, KS.av(s.teman), '', s.teman.name, 'Teman satu sel', s.teman.rel + '%') + nav('org:pengacara', KS.av(g.org.pengacara), '', g.org.pengacara.name, 'Pengacara', g.org.pengacara.rel + '%') + `<div class="sec">Jalan keluar</div>` + act('banding', 'scroll', '#ddd6fe', 'Ajukan banding', `Kekuatan berkas ${bn}, butuh 50 · hukuman dipotong separuh`, rp(b), sudah('banding') || S().money < b) + act('kabur', 'bars', '#fecaca', kb < 3 ? `Rencana kabur: ${D().kabur[kb][0].toLowerCase()}` : 'Kabur malam ini', kb < 3 ? `Tahap ${kb + 1} dari 3 · kelakuan baik −10` : 'Butuh ketepatan. Gagal berarti tambah 2 tahun', null, sudah('kabur')), null, () => KS.tab('aktivitas'));
+  };
+
+  M.a = {
+    kecil(id) {
+      const x = D().kecil.find(z => z[0] === id), g = G(); if (!x || S().jail || sudah(id) || g.licin < x[3]) return; tandai(id);
+      INTI.tepat({ judul: x[1], n: 3, lebar: 14 + g.licin / 4 + (S().cv.r >= 1 ? 6 : 0), akhir: s => { g.licin = cl(g.licin + 3 + s); if (s === 0) { if (g.curiga >= 40) { const th = M.hukuman(id === 'copet' ? 1 : 2); penjara(th, x[1].toLowerCase()); return res('bars', '#fecaca', `Tanganku gemetar dan semua orang melihat. ${g.org.polisi.name} sudah menungguku. Dipenjara ${th} tahun.`) } g.curiga = cl(g.curiga + x[5] * 2); KS.fx({ karma: -3 }); return res('skull', '#fecaca', 'Aku ketahuan dan lari secepat mungkin. Kecurigaan polisi naik tajam.') } const n = Math.round(hrg(x[4]) * (.4 + s * .25)); INTI.terima(n, x[1], 'gelap'); g.curiga = cl(g.curiga + x[5]); g.nama = cl(g.nama + 2 + s); KS.fx({ karma: -4 }); res(x[2], '#bbf7d0', `${x[6]} Aku mendapat ${rp(n)}.`) } });
+    },
+    target(id) { const g = G(); if (S().jail || g.target) return; g.target = id; g.siap = { intai: 0, alat: 0, rute: 0 }; KS.save() },
+    siap(id) { const g = G(), x = D().siap.find(z => z[0] === id); if (!g.target || !x || g.siap[id] >= 3 || sudah('s' + id) || !INTI.bayar(hrg(x[3]), 'Persiapan', 'gelap')) return; tandai('s' + id); g.siap[id]++; g.curiga = cl(g.curiga + 3); g.licin = cl(g.licin + 1); res(x[2], '#fde68a', `${x[1]} tahap ${g.siap[id]} selesai. Kesiapan sekarang ${M.siap()}.`) },
+    batal() { const g = G(); g.target = null; g.siap = { intai: 0, alat: 0, rute: 0 }; res('skull', '#e5e7eb', 'Rencana dibatalkan. Mungkin itu keputusan paling waras tahun ini.') },
+    jalan() {
+      const g = G(), b = D().besar.find(z => z[0] === g.target); if (!b || S().jail || sudah('jalan')) return KS.toast('Sudah beraksi tahun ini'); const s0 = M.siap();
+      INTI.tepat({ judul: b[1], n: 3, lebar: 14 + g.licin / 5, kec: 1.1, akhir: n => { tandai('jalan'); const s = s0 + n * 4, ok = s >= b[3] && !(n === 0 && s0 < b[3] + 10); g.target = null; g.siap = { intai: 0, alat: 0, rute: 0 };
+        if (ok) { const d = M.bagian(b); INTI.terima(d, 'Aksi: ' + b[1], 'gelap'); g.nama = cl(g.nama + 14); g.curiga = cl(g.curiga + 35); g.licin = cl(g.licin + 6); g.kru.forEach(p => { p.rel = cl(p.rel + 8); KS.mem(p, 'Berhasil bersama di ' + b[1].toLowerCase()) }); KS.fx({ karma: -18, fame: 2 }); g.riw.unshift({ a: S().age, t: `Berhasil: ${b[1]}` }); return res('mask', '#bbf7d0', `Lampu padam, pintu terbuka, dan kami menghilang sebelum alarm berbunyi. Bagianku ${rp(d)}. Kecurigaan polisi melonjak.`) }
+        const lolos = S().cv.r >= 2 || g.org.polisi.rel >= 75; if (lolos) { g.curiga = cl(g.curiga + 40); return res('bolt', '#fde68a', 'Alarm berbunyi! Aku nyaris tertangkap dan pulang dengan tangan kosong.') } const th = M.hukuman(b[5]); penjara(th, 'merampok ' + b[1].toLowerCase()); res('bars', '#fecaca', `Alarm berbunyi terlalu cepat. ${g.org.polisi.name} memborgolku. Dipenjara ${th} tahun.`) } });
+    },
+    rekrut(r) { const g = G(), x = D().peran.find(z => z[0] === r); if (g.nama < 10 || g.kru.some(p => p.peran === r) || !INTI.bayar(hrg(15e6), 'Rekrut ' + x[1], 'gelap')) return; const p = k.npc('Kru', x[1], R(45, 60), R(22, 48), { peran: r, ah: Math.round(cl(35 + g.nama / 2 + R(0, 15), 0, 95)) }); g.kru.push(p); res(KS.av(p), '#fed7aa', `${p.name}, ${x[1].toLowerCase()}, mengangguk pelan. "Asal bagiannya jelas."`) },
+    latihkru(id) { const p = G().kru.find(z => z.id === id); if (!p || sudah('lk' + id)) return; tandai('lk' + id); p.ah = cl(p.ah + 6, 0, 100); p.rel = cl(p.rel + 5); G().licin = cl(G().licin + 1); res(KS.av(p), '#bfdbfe', `Kami berlatih sampai gerakannya jadi kebiasaan. Keahlian ${p.name} ${p.ah}.`) },
+    bonus(id) { const p = G().kru.find(z => z.id === id); if (!p || sudah('bk' + id) || !INTI.bayar(hrg(1e7), 'Bonus kru', 'gelap')) return; tandai('bk' + id); p.rel = cl(p.rel + 15); KS.mem(p, 'Kuberi bagian lebih'); res(KS.av(p), '#bbf7d0', `${p.name} menghitungnya dua kali, lalu tersenyum.`) },
+    lepas(id) { const g = G(), p = g.kru.find(z => z.id === id); if (!p) return; g.kru = g.kru.filter(z => z !== p); if (p.rel < 40) g.curiga = cl(g.curiga + 15); KS.setLast(() => M.v('kru')); res(KS.av(p), '#e5e7eb', p.rel < 40 ? `${p.name} pergi sambil membanting pintu. Semoga dia tidak bicara.` : `${p.name} menjabat tanganku dan pergi.`) },
+    sogok() { const g = G(), p = g.org.polisi; if (S().jail || sudah('sogok') || !INTI.bayar(hrg(4e7), 'Amplop', 'gelap')) return; tandai('sogok'); KS.fx({ karma: -5 }); if (p.rel >= 40) { g.curiga = cl(g.curiga - 35); res(KS.av(p), '#fde68a', `${p.name} memasukkannya ke laci tanpa melihatku. Berkasku hilang entah ke mana.`) } else { g.curiga = cl(g.curiga + 20); p.rel = cl(p.rel - 5); res(KS.av(p), '#fecaca', `${p.name} mencatat nomor serinya. "Terima kasih, ini bukti yang bagus."`) } },
+    info() { const g = G(), p = g.org.polisi; if (S().jail || sudah('info') || g.nama < 15) return; tandai('info'); p.rel = cl(p.rel + 12); g.nama = cl(g.nama - 15); g.curiga = cl(g.curiga - 15); g.kru.forEach(z => { z.rel = cl(z.rel - 15) }); KS.fx({ karma: 4 }); KS.mem(p, 'Kubantu dengan informasi'); res(KS.av(p), '#bbf7d0', `Informasiku membuat satu jaringan besar tertangkap. ${p.name} mulai mempercayaiku. Kruku tidak senang.`) },
+    tobat() { const g = G(); if (S().jail) return; g.kru = []; g.nama = 0; g.target = null; g.siap = { intai: 0, alat: 0, rute: 0 }; g.curiga = cl(g.curiga - 40); if (!g.tobat) KS.fx({ karma: 15, hap: 6 }); g.tobat = 1; g.riw.unshift({ a: S().age, t: 'Meninggalkan dunia gelap' }); res('temple', '#fff', 'Aku membakar semua catatan dan membuang nomor-nomor lama. Malam ini aku tidur tanpa menoleh ke belakang.') },
+    sel(id) { const g = G(), s = g.sel, x = D().sel.find(z => z[0] === id); if (!s || !x || !INTI.kuota('sel', SEL)) return; if (id === 'kerja') { s.baik += 8; INTI.terima(hrg(5e5), 'Upah bengkel penjara', 'gaji') } else if (id === 'baca') { s.baik += 5; KS.fx({ sma: 2 }) } else if (id === 'fit') { KS.fx({ hea: 4, hap: 2 }); if (window.SHT && S().sehat) S().sehat.bugar.kuat = cl(S().sehat.bugar.kuat + 4) } else { s.baik += 4; KS.fx({ karma: 4, hap: 4 }) } s.teman.rel = cl(s.teman.rel + 1); res(x[2], '#bbf7d0', x[4]) },
+    ajaksel() { const g = G(), p = g.sel && g.sel.teman; if (!p || p.rel < 60 || g.kru.some(z => z.peran === p.peran)) return; p.ikut = 1; p.kerja = D().peran.find(z => z[0] === p.peran)[1]; g.kru.push(p); res(KS.av(p), '#fde68a', `"Cari aku kalau kita sudah di luar," kata ${p.name}. Dia masuk kruku sebagai ${p.kerja.toLowerCase()}.`) },
+    banding() { const g = G(); if (!g.sel || sudah('banding') || !INTI.bayar(hrg(6e7), 'Biaya banding', 'gelap')) return; tandai('banding'); const n = M.banding(); if (n >= 50) { S().jail = Math.floor(S().jail / 2); const bebas = S().jail <= 0; if (bebas) { S().jail = 0; M.fix(); KS.setLast(null) } res('scroll', '#bbf7d0', bebas ? 'Hakim mengabulkan banding. Aku bebas hari ini juga!' : `Hakim mengabulkan banding. Sisa hukumanku ${S().jail} tahun.`) } else res('scroll', '#fecaca', `Hakim menolak. Berkasku kurang kuat (${n} dari 50).`) },
+    kabur() {
+      const g = G(), s = g.sel; if (!s || sudah('kabur')) return; if (s.kabur < 3) { tandai('kabur'); const x = D().kabur[s.kabur++]; s.baik = Math.max(0, s.baik - 10); return res('bars', '#fde68a', x[1] + (s.kabur >= 3 ? ' Semuanya siap.' : '')) }
+      INTI.tepat({ judul: 'Kabur dari penjara', n: 3, lebar: 14 + g.licin / 5 + Math.min(20, S().cv.r * 6), kec: 1.2, akhir: n => { tandai('kabur'); if (n >= 2) { S().jail = 0; S().record++; g.nama = cl(g.nama + 15); g.curiga = 60; KS.fx({ fame: 5, hap: 10 }); M.fix(); KS.setLast(null); res('bars', '#bbf7d0', 'Angin malam di luar tembok terasa seperti kehidupan baru. Aku bebas, tapi polisi masih mencariku.') } else { S().jail += 2; s.kabur = 1; s.baik = 0; res('bars', '#fecaca', 'Lampu sorot menemukanku di atas tembok. Hukuman ditambah 2 tahun.') } } });
+    },
+    sapa(x) { k.sapa(x, G().org[x] || M.cari(x)) }, jamu(x) { k.jamu(x, G().org[x] || M.cari(x), hrg(3e5)) }
+  };
+  return M;
+})();
+INTI.daftar({
+  id: 'kriminal', norm() { KRM.fix() }, tahun(t) { KRM.tahun(t) },
+  gelap() { KRM.fix(); const g = KS.S.krim; return KS.item('krm', 'hub', 'mask', '#9ca3af', 'Dunia gelap', `${KRM.gelar()} · kecurigaan ${Math.round(g.curiga)}${g.target ? ' · ada rencana berjalan' : ''}`) },
+  penjara() { KRM.fix(); return KS.item('krm', 'sel', 'bars', '#d1d5db', 'Kehidupan di penjara', `Sisa ${KS.S.jail} tahun · kegiatan, banding, rencana kabur`, null, false, true) },
+  cari(id) { return KRM.cari(id) }, bukaOrang(id) { const g = KS.S.krim; if (!KRM.cari(id)) return false; const x = Object.keys(g.org).find(z => g.org[z].id === id) || id; KS.open(() => KRM.v('org:' + x)); return true },
+  act: { krm: r => KS.open(() => KRM.v(r)), km: v => { const [a, ...x] = v.split('|'); KRM.a[a] && KRM.a[a](...x) } }
+});

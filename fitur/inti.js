@@ -213,6 +213,25 @@ window.INTI = (function () {
   };
 
   /* ---------- tampilan bersama ---------- */
+  /* ---------- alat bantu modul: tombol, jatah tahunan, harga, NPC, dan halaman orang ----------
+     r = nama rute (data-a untuk pindah menu), a = nama aksi, px = awalan catatan tahunan di S.done */
+  I.kit = (r, a, px) => {
+    const k = {}, S = () => K().S;
+    k.nav = (x, ic, bg, t, s, rr, dis, hl) => K().item(r, x, ic, bg, t, s, rr, dis, hl);
+    k.act = (x, ic, bg, t, s, rr, dis) => K().item(a, x, ic, bg, t, s, rr, dis);
+    k.res = (ic, bg, t) => { K().save(); K().done(ic, bg, t) };
+    k.sudah = x => !!S().done[px + x]; k.tandai = x => { S().done[px + x] = 1 };
+    k.bulat = n => { const s = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1)); return Math.round(n / s) * s };
+    k.hrg = n => n ? k.bulat(n * K().eco().price) : 0;
+    k.npc = (type, kerja, rel, um, extra) => { const x = Math.random() < .5 ? 'm' : 'f', p = I.npcBaru(type, x, um, Object.assign({ rel }, extra || {})); p.name = K().ch(K().NM[x]) + ' ' + K().ch(K().SUR); p.kerja = kerja; return p };
+    k.kepala = (p, s) => { const md = K().relMood(p.rel); return `<div class="pv"><div class="pva">${K().av(p)}</div><div><b>${K().esc(p.name)}</b><p class="sub">${s}</p>${K().wbar(`<span style="color:${md[1]}">${md[0]}</span>`, p.rel, md[1])}</div></div>` };
+    k.kenangan = p => p.mem && p.mem.length ? `<div class="sec">Kenangan</div>` + p.mem.map(m => `<p class="story"><b>Umur ${m.a}</b> · ${K().esc(m.t)}</p>`).join('') : '';
+    k.dekat = (key, p, harga) => `<div class="sec">Hubungan</div>` + k.act('sapa|' + key, 'phone', '#bfdbfe', 'Mengobrol', 'Hubungan +4', null, k.sudah('sp' + key)) + (harga ? k.act('jamu|' + key, 'cauldron', '#fed7aa', 'Traktir makan', 'Hubungan +6', K().rp(harga), k.sudah('jm' + key) || S().money < harga) : '') + K().item('hdhPilih', p.id, 'heart', '#fbcfe8', 'Beri hadiah', 'Pilih sesuai seleranya');
+    k.sapa = (key, p) => { if (!p || k.sudah('sp' + key)) return; k.tandai('sp' + key); p.rel = K().cl(p.rel + 4); k.res(K().av(p), '#bfdbfe', `Aku mengobrol dengan ${p.name}.` + I.pelajari(p)) };
+    k.jamu = (key, p, harga) => { if (!p || k.sudah('jm' + key) || !I.bayar(harga, 'Traktir ' + p.name, 'makan')) return; k.tandai('jm' + key); p.rel = K().cl(p.rel + 6); K().mem(p, 'Kutraktir makan'); k.res(K().av(p), '#fed7aa', `Makan bersama ${p.name} membuat obrolan mengalir.`) };
+    k.rute = (V, fix) => x => { fix(); const s = String(x), n = s.indexOf(':'); (V[n < 0 ? s : s.slice(0, n)] || V.hub)(n < 0 ? '' : s.slice(n + 1)) };
+    return k;
+  };
   I.baris = (label, nilai) => `<div class="kz-row"><span>${label}</span><b>${nilai}</b></div>`;
   I.chip = t => `<span class="kz-chip">${t}</span>`;
 

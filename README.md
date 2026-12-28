@@ -41,6 +41,10 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   hubungan.js       Tempat kencan, obrolan, lamaran & pernikahan, pengasuhan, minat anak, acara, janji
   sehat.js          Latihan, pola makan & tidur, penyakit & faktor risiko, terapi, asuransi
   hobi.js           11 hobi, alat, karya, lomba
+  politik.js        Partai fiktif, kampanye, debat, rapat, janji
+  kriminal.js       Kerja kecil, aksi besar, kru, kegiatan penjara
+  sekte.js          Orang sekte, aula, kegiatan, sidang, misi murid
+  istana.js         Pejabat langit, titah, syarat jabatan, berkah
 fitur/            Modul fitur yang dimuat sebelum skrip utama
   inti.js           Fondasi: registri modul, migrasi save, mesin NPC, mesin kuis, mini-game, kuota, buku kas
   sekolah.js        Sekolah & kuliah
@@ -54,6 +58,10 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   hubungan.js       Hubungan & keluarga: pasangan, anak, keluarga besar, teman, janji, jejak tindakan
   sehat.js          Kesehatan: kebugaran, pola hidup, dokter, pengobatan bertahap, asuransi
   hobi.js           Hobi: latihan, alat, karya, royalti, lomba, komunitas
+  politik.js        Politik: elektabilitas, pemilihan, masa jabatan, skandal
+  kriminal.js       Dunia gelap & penjara: persiapan aksi, kru, kecurigaan, banding, kabur
+  sekte.js          Kehidupan sekte: kegiatan, wibawa, duel, murid andalan
+  istana.js         Istana Langit: titah, restu Kaisar, jabatan, murid, berkah dunia fana
 ```
 
 ### Menambah fitur baru
@@ -94,4 +102,4 @@ Pendalaman fitur bertahap (setiap fitur punya menu, NPC, progres, dan aksi sendi
 - [x] Tahap 8 — Media sosial
 - [x] Tahap 9 — Hubungan & keluarga
 - [x] Tahap 10 — Kesehatan & hobi
-- [ ] Tahap 11 — Politik, kriminal, sekte, Alam Abadi
+- [x] Tahap 11 — Politik, kriminal, sekte, Alam Abadi
