@@ -247,14 +247,14 @@ const TECH={
  kayuHidup:{n:'Sutra Kayu Kehidupan',g:'Langit',q:.45,cp:.2,price:2500,el:'Kayu'},
  langkahAngin:{n:'Langkah Angin Sembilan Langit',g:'Langit',q:.2,cp:.8,price:3500,el:'Angin'},
  iblisDarah:{n:'Seni Iblis Darah',g:'Langit',q:.9,cp:.7,demon:1,price:2000},
- kekacauan:{n:'Kitab Dao Kekacauan Primordial',g:'Dewa',q:1.5,cp:1.5,price:60000},
- bintang:{n:'Sutra Dao Agung Bintang',g:'Abadi',q:2.2,cp:2,price:3e9},
- tubuhAbadi:{n:'Seni Tubuh Abadi Tak Termusnahkan',g:'Abadi',q:1,cp:3,price:5e9},
- pembelah:{n:'Kitab Pedang Pembelah Langit',g:'Abadi',q:1.2,cp:4,price:8e9},
- sungaiWaktu:{n:'Sutra Sungai Waktu',g:'Abadi',q:3.5,cp:2.5,price:5e11},
- hampa:{n:'Kitab Kehampaan Agung',g:'Abadi',q:5,cp:6,price:2e13}
+ kekacauan:{n:'Kitab Dao Kekacauan Primordial',g:'Dewa',q:1.5,cp:1.5,price:30000},
+ bintang:{n:'Sutra Dao Agung Bintang',g:'Abadi',q:2.2,cp:2,price:25e4},
+ tubuhAbadi:{n:'Seni Tubuh Abadi Tak Termusnahkan',g:'Abadi',q:1,cp:3,price:35e4},
+ pembelah:{n:'Kitab Pedang Pembelah Langit',g:'Abadi',q:1.2,cp:4,price:5e5},
+ sungaiWaktu:{n:'Sutra Sungai Waktu',g:'Abadi',q:3.5,cp:2.5,price:4e6},
+ hampa:{n:'Kitab Kehampaan Agung',g:'Abadi',q:5,cp:6,price:2e7}
 };
-const ARTS=[['Pedang Besi Roh',.15,100],['Jubah Sutra Awan',.15,150],['Pedang Terbang Giok Hijau',.35,1200],['Perisai Kura-kura Hitam',.3,1500],['Cermin Taiyi',.6,8000],['Pagoda Penekan Iblis',.9,25000],['Pedang Naga Langit',1.3,80000],['Lonceng Kekacauan Timur',2.5,300000],['Pedang Pembelah Langit',3,5e9],['Jubah Bintang Abadi',3,2e10],['Pagoda Sungai Waktu',5,2e11],['Lonceng Kaisar Langit',8,2e12],['Cakram Kekacauan Purba',12,3e13],['Tahta Dao Agung',20,5e14]];
+const ARTS=[['Pedang Besi Roh',.15,100],['Jubah Sutra Awan',.15,150],['Pedang Terbang Giok Hijau',.35,1200],['Perisai Kura-kura Hitam',.3,1500],['Cermin Taiyi',.6,6000],['Pagoda Penekan Iblis',.9,15000],['Pedang Naga Langit',1.3,35000],['Lonceng Kekacauan Timur',2.5,80000],['Pedang Pembelah Langit',3,4e5],['Jubah Bintang Abadi',3,8e5],['Pagoda Sungai Waktu',5,25e5],['Lonceng Kaisar Langit',8,7e6],['Cakram Kekacauan Purba',12,18e6],['Tahta Dao Agung',20,5e7]];
 const PILL={
  qi:{n:'Pil Pengumpul Qi',d:'Qi +50% kebutuhan tahap',price:50,h:2,a:0},
  heal:{n:'Pil Penyembuh Giok',d:'Sehat +40, sembuhkan penyakit',price:40,h:2,a:0},
@@ -263,8 +263,8 @@ const PILL={
  tembus:{n:'Pil Terobosan',d:'+20% peluang terobosan ranah',price:400,h:8,a:3},
  umur:{n:'Pil Umur Panjang',d:'Batas umur bertambah',price:1500,h:15,a:5},
  akar:{n:'Pil Pemurni Akar',d:'Naikkan akar roh 1 tingkat',price:8000,h:40,a:8},
- dewa9:{n:'Pil Dewa Sembilan Putaran',d:'Qi +300% kebutuhan tahap',price:5e8,h:200,a:12},
- persik:{n:'Persik Abadi',d:'Batas umur +10.000 tahun',price:3e9,h:500,a:14}
+ dewa9:{n:'Pil Dewa Sembilan Putaran',d:'Qi +300% kebutuhan tahap',price:6e4,h:200,a:12},
+ persik:{n:'Persik Abadi',d:'Batas umur +10.000 tahun',price:25e4,h:500,a:14}
 };
 const SECTS=[
  {n:'Sekte Pedang Azure',path:'lurus',root:3,q:1.3,cp:.3,c:'#3b82f6',d:'Sekte pedang aliran lurus terkuat'},
@@ -283,8 +283,8 @@ const SRANK=[['Murid Luar',1,0,10],['Murid Dalam',2,100,40],['Murid Inti',3,500,
 const SECRET=[['Gua Binatang Roh',3,1],['Hutan Kabut Ilusi',8,1],['Makam Kaisar Kuno',14,2],['Reruntuhan Istana Langit',23,3],['Jurang Iblis Sembilan',32,4],['Laut Bintang Mati',41,5],['Celah Dunia Abadi',50,6],['Reruntuhan Dewa Purba',70,8],['Kebun Persik Liar',80,9],['Lautan Kekacauan',90,10],['Makam Kaisar Abadi',100,11],['Hulu Sungai Waktu',110,12],['Batas Kehampaan',122,13],['Asal Mula Dao',132,14]];
 const LEG=[['Raja Binatang Gunung Merapi',12],['Tetua Iblis Darah',20],['Naga Banjir Laut Selatan',29],['Kaisar Iblis Kuno',38],['Penjaga Gerbang Surga',47],['Dewa Kehancuran',56],['Raja Iblis Langit',76],['Naga Leluhur Sembilan Kepala',88],['Kaisar Abadi Gelap',100],['Dewa Pemakan Bintang',112],['Penguasa Kehampaan',124],['Kehendak Langit',138]];
 const BEAST=['Rubah Ekor Sembilan','Harimau Petir Ungu','Phoenix Api Kecil','Kura-kura Hitam Purba','Ular Giok Hijau','Bangau Awan Putih'];
-const POSTS=[['Penjaga Gerbang Selatan',8,1e8],['Jenderal Langit',9,1e9],['Penjaga Kebun Persik',10,8e9],['Menteri Istana Langit',11,6e10],['Raja Bintang Utara',12,5e11],['Penguasa Alam Barat',13,4e12],['Kaisar Langit',14,3e13]];
-const CAVES=[['Gua Abadi Sederhana',5e8,1.2,'mount'],['Istana Awan Melayang',2e10,1.5,'temple'],['Pulau Bintang Pribadi',5e11,2,'island'],['Dunia Kecil Milik Sendiri',2e13,3,'mount'],['Alam Semesta Saku',1e15,5,'gate']];
+const POSTS=[['Penjaga Gerbang Selatan',8,4e4],['Jenderal Langit',9,9e4],['Penjaga Kebun Persik',10,2e5],['Menteri Istana Langit',11,45e4],['Raja Bintang Utara',12,1e6],['Penguasa Alam Barat',13,24e5],['Kaisar Langit',14,6e6]];
+const CAVES=[['Gua Abadi Sederhana',3e5,1.2,'mount'],['Istana Awan Melayang',15e5,1.5,'temple'],['Pulau Bintang Pribadi',6e6,2,'island'],['Dunia Kecil Milik Sendiri',25e6,3,'mount'],['Alam Semesta Saku',1e8,5,'gate']];
 const BIZ=[['Warung Kopi',50e6],['Toko Online',200e6],['Restoran',1e9],['Startup Teknologi',5e9],['Konglomerasi',100e9]];
 const POL=[['Kepala Desa',20,100e6,60e6],['Anggota DPR',45,2e9,800e6],['Gubernur',65,10e9,1.5e9],['Presiden',85,50e9,3e9]];
 const CTRY=[['Indonesia',1,1],['Malaysia',1.3,1.2],['Jepang',3,2.5],['Korea Selatan',2.8,2.3],['Amerika Serikat',4,3],['Jerman',3.5,2.6],['Arab Saudi',3.2,2.2],['Swiss',5,4]];
@@ -506,7 +506,9 @@ function newLife(o){
   S.log.push({a:0,t:[`Aku lahir sebagai ${S.g==='m'?'laki-laki':'perempuan'} bernama ${S.name} ${S.sur}, dalam keluarga ${['miskin','sederhana','kaya raya','klan kultivator tersembunyi'][fam]}.`,`Ayahku ${dad.name}, ibuku ${mom.name}.`].concat(o.root>=5?['Langit bergemuruh saat aku lahir. Para tetua menyebutnya pertanda bakat luar biasa.']:[])});
   norm();save();render();
 }
-function norm(){const d={world:'fana',sk:{music:0,write:0,game:0},biz:null,pol:null,post:null,caves:[],disc:[],ms:null,lad:21,lad2:21,rival:null,club:null,grade:0,country:0};for(const k in d)if(S[k]===undefined)S[k]=d[k];if(!S.cv.alv)S.cv.alv={};if(S.cv.form==null){S.cv.form=0;S.cv.fxp=0}if(S.cv.body==null){S.cv.body=0;S.cv.bxp=0}if(!S.cv.dao)S.cv.dao={k:null,lv:0,xp:0};if(!S.cv.tal)S.cv.tal={petir:0,perisai:0,kabur:0};if(!S.st)S.st={win:0,lose:0,flee:0,brk:0};if(!S.bio)S.bio=[];if(S.bioP==null)S.bioP=0;S.people.forEach(p=>{if(!p.tr)p.tr=ch(TRAITS)});MODS.forEach(m=>m.norm&&m.norm(S))}
+/* Penyesuaian sekali untuk save lama: batu roh dihitung ulang supaya daya belinya tetap sama dengan harga baru. */
+function ekoBaru(){if(S.eko===2)return;S.eko=2;const c=S.cv,n=c.stones||0;if(n<=5e4)return;const u=n/base(L());c.stones=Math.round(Math.min(1e9,Math.max(5e4,u*hasil(L()))));if(c.stones!==n&&S.log.length)S.log[S.log.length-1].t.push(`Harga di dunia kultivasi kini lebih murah. Batu rohku dihitung ulang: ${big(n)} menjadi ${big(c.stones)}, daya belinya tetap.`)}
+function norm(){const d={world:'fana',sk:{music:0,write:0,game:0},biz:null,pol:null,post:null,caves:[],disc:[],ms:null,lad:21,lad2:21,rival:null,club:null,grade:0,country:0};for(const k in d)if(S[k]===undefined)S[k]=d[k];if(!S.cv.alv)S.cv.alv={};if(S.cv.form==null){S.cv.form=0;S.cv.fxp=0}if(S.cv.body==null){S.cv.body=0;S.cv.bxp=0}if(!S.cv.dao)S.cv.dao={k:null,lv:0,xp:0};if(!S.cv.tal)S.cv.tal={petir:0,perisai:0,kabur:0};if(!S.st)S.st={win:0,lose:0,flee:0,brk:0};if(!S.bio)S.bio=[];if(S.bioP==null)S.bioP=0;S.people.forEach(p=>{if(!p.tr)p.tr=ch(TRAITS)});ekoBaru();MODS.forEach(m=>m.norm&&m.norm(S))}
 const abd=()=>S.world==='abadi';
 const AUTOK='kehidupan-kultivasi-auto',SNDK='kehidupan-kultivasi-snd';
 const sndOn=()=>{try{return localStorage.getItem(SNDK)!=='0'}catch(e){return true}};
@@ -580,9 +582,9 @@ const daoLv=k=>{const d=S.cv.dao;return d&&d.k===k?d.lv:0};
 const bodyM=()=>1+(S.cv.body||0)*.03;
 const daoCp=()=>1+daoLv(0)*.06+daoLv(1)*.03+daoLv(2)*.03+daoLv(7)*.08;
 const daoQi=()=>1+daoLv(3)*.04+daoLv(6)*.03+daoLv(5)*.02;
-const talC=()=>Math.round(base(L())/4)+10;
+const talC=()=>Math.round(biaya(L())/4)+10;
 const talP=()=>Math.min(.95,.6+cv().form*.035);
-const bodyC=()=>Math.round(base(L())/5)+5;
+const bodyC=()=>Math.round(biaya(L())/5)+5;
 const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
 function scanBio(){if(!S.bio)S.bio=[];let i=Math.max(0,S.bioP||0);for(;i<S.log.length;i++){const l=S.log[i],f=l.sb||0;for(let j=f;j<l.t.length;j++)if(BIORX.test(l.t[j])){const x=l.t[j];if(!S.bio.some(b=>b.a===l.a&&(b.t.includes(x)||x.includes(b.t))))S.bio.push({a:l.a,t:x})};l.sb=l.t.length}S.bioP=Math.max(0,S.log.length-1);if(S.bio.length>150)S.bio=S.bio.slice(-150)}
 function snap(){const c=S.cv;return {m:S.money,s:c.stones,lv:L(),hap:S.hap,hea:S.hea,sma:S.sma,loo:S.loo,karma:S.karma,fame:S.fame}}
@@ -689,7 +691,7 @@ function fight(n,e,win,lose,ic,bg){
       snd();draw()})};
   draw();
 }
-const msU=()=>Math.max(300,Math.round(base(L())*1.5));
+const msU=()=>Math.max(300,Math.round(biaya(L())*1.5));
 const ladK=()=>abd()?'lad2':'lad';
 const ladL=i=>abd()?Math.round(135-i*3.4):Math.round(62-i*2.6);
 const ladCp=i=>Math.round(base(ladL(i))*2.2);
@@ -700,7 +702,7 @@ function recordLife(why){if(S.rec)return;S.rec=1;let h=[];try{h=JSON.parse(local
 const caveMult=()=>S.caves.reduce((m,i)=>Math.max(m,CAVES[i][2]),1);
 const legCount=()=>cv().legends.filter(i=>abd()===(i>=6)).length;
 const sreq=i=>sect()&&sect().a?8+i:SRANK[i][1];
-const stip=i=>SRANK[i][3]*(sect()&&sect().a?1e6:1);
+const stip=i=>SRANK[i][3]*(sect()&&sect().a?300:1);
 function setRoot(t){const c=S.cv;c.root=t;const n=ROOT[t][3];const pool=EL.slice().sort(()=>Math.random()-.5);c.els=t===6?EL.slice():pool.slice(0,n)}
 function beginCult(){const c=S.cv;if(c.root>0&&c.r===0&&S.age>=6){c.r=1;c.s=1;c.qi=0;if(!c.techs.includes('dasar'))c.techs.push('dasar');S.life+=REALM[1].life;if(S.fam===3)c.stones+=100;return true}return false}
 
@@ -708,6 +710,10 @@ const cv=()=>S.cv;
 const L=()=>S.cv.r>=1?(S.cv.r-1)*9+S.cv.s:0;
 const need=l=>Math.round(50*1.35**l);
 const base=l=>Math.round(10*1.35**l);
+/* Ekonomi batu roh terpisah dari kekuatan tempur. base(l) hanya untuk tempur.
+   hasil(l): penghasilan, naik sekitar 10% per tahap. biaya(l): ongkos, naik 7% per tahap. ns(e): ubah kekuatan musuh menjadi nilai rampasan. */
+const hasil=l=>Math.round(10*1.1**l+2*l*l),biaya=l=>Math.round(10*1.07**l),ns=e=>hasil(Math.max(0,Math.log(Math.max(e,10)/10)/Math.log(1.35)));
+const msI=()=>Math.max(300,Math.round(hasil(L())*1.5));
 const lname=l=>{if(l<=0)return 'Manusia Fana';const r=Math.min(MAXR,Math.floor((l-1)/9)+1),s=(l-1)%9+1;return REALM[r].n+' '+s};
 const winP=(a,b)=>cl(.5+.3*Math.log2(Math.max(a,1)/Math.max(b,1)),.03,.97);
 const techQ=()=>cv().techs.reduce((t,k)=>{const x=TECH[k];return t+x.q*(x.el&&cv().els.includes(x.el)?1.5:1)},0);
@@ -790,7 +796,7 @@ function ageUp(quiet){
     if(daoLv(6))fx({karma:Math.ceil(daoLv(6)/3)});if(daoLv(7))fx({hap:-1});if(c.body>=5)fx({hea:1});
     if(S.life-S.age<=5&&S.life-S.age>0&&!S.cheat.imm)t.push(`Batas umurku tinggal ${S.life-S.age} tahun. Aku harus menembus ranah!`);
   }
-  if(S.ms){const m=S.ms,cap=10+m.lv[0]*20,g=Math.max(0,Math.min(cap-m.mem,R(0,2)+Math.floor(m.rep/20)));m.mem+=g;const inc=Math.round(m.mem*msU()/40);c.stones+=inc;m.rep=cl(m.rep+R(-1,2));t.push(`${m.n}: ${m.mem} murid, pemasukan ${bs(inc)}.`)}
+  if(S.ms){const m=S.ms,cap=10+m.lv[0]*20,g=Math.max(0,Math.min(cap-m.mem,R(0,2)+Math.floor(m.rep/20)));m.mem+=g;const inc=Math.round(m.mem*msI()/40);c.stones+=inc;m.rep=cl(m.rep+R(-1,2));t.push(`${m.n}: ${m.mem} murid, pemasukan ${bs(inc)}.`)}
   if(S.rival)S.rival.L=Math.max(L()-2,Math.min(S.rival.L+R(0,1),L()+2));
   if(c.r>=2&&c.fz==null)c.fz=Math.max(18,Math.min(S.age,40));
   if(!S.jail&&!quiet){const pool=EV.filter(e=>(M?e.w!=='a':(e.w==='a'||e.w==='b'))&&e.c());for(let i=0,n=S.age<4?0:R(1,2);i<n&&pool.length;i++)Q.push(pool.splice(R(0,pool.length-1),1)[0])}
@@ -802,9 +808,9 @@ function ageUp(quiet){
   if(!quiet){lastSheet=null;render();nextQ();if(L0.c&&L0.c.length)setTimeout(()=>sfx('msg'),380)}
 }
 function promo(){const c=cv();let out='';while(sect()&&c.srank<5){const n=SRANK[c.srank+1];if(c.r>=sreq(c.srank+1)&&c.contrib>=n[2]){c.srank++;out=` Aku diangkat menjadi ${n[0]} ${sect().n}!`;addLog(out.trim())}else break}return out}
-function rivalFight(w){const r=S.rival;if(!r)return '';const e=base(r.L);if(w===undefined?fightE(e):w){r.b++;const v=Math.round(base(r.L)/2)+20;fx({stones:v,fame:5});if(r.b>=3){const n=r.n;S.rival=null;S.rivalDone=1;fx({fame:15,hap:15});return `Aku mengalahkan ${n} untuk ketiga kalinya. Dia berlutut dan permusuhan kami berakhir. +${bs(v)}.`}return `Aku mengalahkan ${r.n} (${r.b}/3). +${bs(v)}.`}fx({hea:-R(15,35),hap:-6});checkDeath();return `${r.n} mengalahkanku dan tertawa puas.`}
+function rivalFight(w){const r=S.rival;if(!r)return '';const e=base(r.L);if(w===undefined?fightE(e):w){r.b++;const v=Math.round(hasil(r.L)/2)+20;fx({stones:v,fame:5});if(r.b>=3){const n=r.n;S.rival=null;S.rivalDone=1;fx({fame:15,hap:15});return `Aku mengalahkan ${n} untuk ketiga kalinya. Dia berlutut dan permusuhan kami berakhir. +${bs(v)}.`}return `Aku mengalahkan ${r.n} (${r.b}/3). +${bs(v)}.`}fx({hea:-R(15,35),hap:-6});checkDeath();return `${r.n} mengalahkanku dan tertawa puas.`}
 function immYear(t){const c=cv();if(S.post!=null){const p=POSTS[S.post];c.stones+=p[2];t.push(`Gaji ${p[0]}: ${bs(p[2])}.`)}
-  if(S.disc.length){const v=Math.round(base(L())*.02*S.disc.length);c.stones+=v;fx({fame:1});t.push(`${S.disc.length} muridku mempersembahkan ${bs(v)}.`)}
+  if(S.disc.length){const v=Math.round(hasil(L())*.3*S.disc.length);c.stones+=v;fx({fame:1});t.push(`${S.disc.length} muridku mempersembahkan ${bs(v)}.`)}
   if(S.fame>=60&&P(.25))t.push('Di dunia fana, kuil-kuil untuk memujaku terus bertambah.');fx({hea:3})}
 function checkDeath(cause){
   if(!S.alive)return true;
@@ -833,7 +839,7 @@ const EV=[
    {l:'Sentuh batunya',f:()=>{if(P(.4)){setRoot(R(1,4));beginCult();return `Energi purba membuka meridianku! Aku kini punya ${ROOT[cv().root][0]}.`}fx({hea:-15});checkDeath();return 'Batu itu membakar tanganku.'}},
    {l:'Lapor ke pihak berwenang',f:()=>{fx({money:1e6});return 'Aku mendapat hadiah Rp 1 jt.'}}]},
  {c:()=>isC()&&S.age>=13,h:'Kultivator iblis!',i:'mask',b:'#fecaca',t:()=>`${ch(DEMON)} menyerap darah warga di pinggiran kota!`,o:[
-   {l:'Lawan dia',f:()=>{const e=base(Math.max(1,L()+R(-3,3)));if(fightE(e)){fx({fame:6,karma:8,stones:Math.round(e/3)+10});cv().kills++;return `Aku membunuhnya dan merampas cincin penyimpanannya.`+addQi(qiGain(1))}fx({hea:-R(15,35)});checkDeath();return 'Dia terlalu kuat. Aku kabur dengan luka parah.'}},
+   {l:'Lawan dia',f:()=>{const e=base(Math.max(1,L()+R(-3,3)));if(fightE(e)){fx({fame:6,karma:8,stones:Math.round(ns(e)/3)+10});cv().kills++;return `Aku membunuhnya dan merampas cincin penyimpanannya.`+addQi(qiGain(1))}fx({hea:-R(15,35)});checkDeath();return 'Dia terlalu kuat. Aku kabur dengan luka parah.'}},
    {l:'Laporkan ke sekte',c:()=>!!sect(),f:()=>{cv().contrib+=30;return 'Sekte mengirim tetua. Aku dapat 30 poin kontribusi.'}},
    {l:'Pura-pura tidak tahu',f:()=>{fx({karma:-4});return 'Aku menutup mata. Hatiku gelisah.'}}]},
  {c:()=>S.age>=3,h:'Jatuh sakit',i:'cross',b:'#fecaca',t:()=>`Aku terkena ${ch(['demam berdarah','tifus','flu berat','radang paru-paru'])}.`,o:[
@@ -922,7 +928,7 @@ const EV=[
  {w:'a',c:()=>true,h:'Undangan Ratu Langit',i:'heart',b:'#fbcfe8',t:'Ratu Langit mengundangku ke Perjamuan Persik Seribu Tahun.',o:[
    {l:'Hadiri',f:()=>{fx({hap:15,fame:5});if(P(.4)){cv().pills.persik=(cv().pills.persik||0)+1;return 'Aku mendapat satu Persik Abadi!'}return 'Perjamuan yang megah.'}},{l:'Tolak dengan sopan',f:()=>'Aku memilih bertapa.'}]},
  {w:'a',c:()=>true,h:'Pemberontakan iblis langit',i:'mask',b:'#fecaca',t:'Pasukan iblis dari Jurang Kehampaan menyerbu gerbang Istana Langit!',o:[
-   {l:'Maju bertempur',f:()=>{const e=base(L()+R(-2,3));if(fightE(e)){const v=Math.round(e/2);fx({fame:10,karma:8,stones:v});if(S.post==null&&P(.4)){S.post=0;return `Aku memukul mundur pasukan iblis. +${bs(v)}. Kaisar Langit mengangkatku sebagai ${POSTS[0][0]}!`}return `Aku memukul mundur pasukan iblis. +${bs(v)}.`}fx({hea:-R(20,45)});checkDeath();return 'Aku terluka parah di medan perang.'}},
+   {l:'Maju bertempur',f:()=>{const e=base(L()+R(-2,3));if(fightE(e)){const v=Math.round(ns(e)/2);fx({fame:10,karma:8,stones:v});if(S.post==null&&P(.4)){S.post=0;return `Aku memukul mundur pasukan iblis. +${bs(v)}. Kaisar Langit mengangkatku sebagai ${POSTS[0][0]}!`}return `Aku memukul mundur pasukan iblis. +${bs(v)}.`}fx({hea:-R(20,45)});checkDeath();return 'Aku terluka parah di medan perang.'}},
    {l:'Lindungi para abadi lemah',f:()=>{fx({karma:6});return 'Aku melindungi ribuan abadi lemah.'}}]},
  {w:'a',c:()=>!partner(),h:'Abadi yang menawan',i:'lotus',b:'#fbcfe8',t:'Seorang abadi menawan memainkan kecapi di tepi Sungai Bintang.',o:[
    {l:'Hampiri',f:()=>{if(P(S.loo/120+.2)){const p=person('Pacar',S.g==='m'?'f':'m',R(300,9000),{cul:1,imm:1,root:R(3,6),robe:'#fde68a'});S.people.push(p);fx({hap:15});return `${p.name} (${p.age} tahun) menjadi kekasih Dao-ku.`}return 'Dia tersenyum lalu menghilang menjadi kelopak bunga.'}},
@@ -943,7 +949,7 @@ const EV=[
  {w:'b',c:()=>!!S.rival&&P(.4),h:'Rival menantang!',i:'sword',b:'#fecaca',t:()=>`${S.rival.n} muncul dan menantangku bertarung di depan umum.`,o:[
    {l:'Hadapi dia',f:()=>rivalFight()},{l:'Hindari',f:()=>{fx({hap:-4,fame:-2});return 'Orang-orang menyebutku pengecut.'}}]},
  {w:'b',c:()=>!!S.ms&&P(.35),h:'Sekte musuh menyerang!',i:'temple',b:'#fecaca',t:()=>`Sekte saingan mengepung ${S.ms.n}!`,o:[
-   {l:'Pimpin pertahanan',f:()=>{const e=base(L()+R(0,3));if(P(winP(cp()*(1+S.ms.lv[3]*.1),e))){S.ms.rep=cl(S.ms.rep+12);fx({fame:6,stones:msU()*10});return 'Formasi pelindung menyala dan musuh dipukul mundur. Reputasi sekteku naik.'}S.ms.mem=Math.max(1,S.ms.mem-R(3,12));fx({hea:-R(15,35)});checkDeath();return 'Pertahanan jebol. Banyak muridku gugur.'}},
+   {l:'Pimpin pertahanan',f:()=>{const e=base(L()+R(0,3));if(P(winP(cp()*(1+S.ms.lv[3]*.1),e))){S.ms.rep=cl(S.ms.rep+12);fx({fame:6,stones:msI()*10});return 'Formasi pelindung menyala dan musuh dipukul mundur. Reputasi sekteku naik.'}S.ms.mem=Math.max(1,S.ms.mem-R(3,12));fx({hea:-R(15,35)});checkDeath();return 'Pertahanan jebol. Banyak muridku gugur.'}},
    {l:'Serahkan upeti',f:()=>{const u=Math.min(cv().stones,msU()*8);fx({stones:-u});S.ms.rep=cl(S.ms.rep-8);return `Aku menyerahkan ${bs(u)}. Musuh mundur, tapi reputasi turun.`}}]},
  {w:'b',c:()=>cv().r>=3&&P(.3),h:'Iblis hati',i:'yin',b:'#ddd6fe',t:'Saat bermeditasi, bayangan diriku sendiri muncul dan membisikkan semua penyesalanku.',o:[
    {l:'Hadapi iblis hati',f:()=>{if(P(.4+S.sma/250+(S.karma>70?.15:0))){fx({hap:10});return 'Aku menebas bayanganku sendiri. Hatiku jernih seperti cermin.'+addQi(qiGain(3))}fx({hap:-15,hea:-10});cv().qi=Math.floor(cv().qi*.7);return 'Iblis hati menggoyahkan Dao-ku. Qi-ku kacau.'}},
@@ -967,7 +973,7 @@ const EV=[
    {l:'Berlindung di gua',f:()=>'Aku menunggu badai reda.'}]},
  {c:()=>cv().r>=1&&S.age>=12&&P(.3),h:'Kultivator tua sekarat',i:'scroll',b:'#e5e7eb',t:'Di tepi jalan, seorang kultivator tua terbaring sekarat dengan kantong penyimpanan di pinggangnya.',o:[
    {l:'Rawat dia sampai akhir',f:()=>{fx({karma:8});const k=ch(['petir','perisai','kabur']);cv().tal[k]+=2;return `Sebelum wafat, dia memberiku 2 ${TAL.find(x=>x[0]===k)[1]} sebagai tanda terima kasih.`}},
-   {l:'Ambil kantongnya',f:()=>{fx({karma:-10,stones:Math.round(base(L())/2)+30});return 'Aku mengambil kantongnya dan pergi. Hatiku sedikit berat.'}}]},
+   {l:'Ambil kantongnya',f:()=>{fx({karma:-10,stones:Math.round(hasil(L())/2)+30});return 'Aku mengambil kantongnya dan pergi. Hatiku sedikit berat.'}}]},
  {c:()=>S.age>=10&&!S.jail&&P(.25),h:'Banjir',i:'house',b:'#bfdbfe',t:'Hujan deras berhari-hari. Air sungai meluap ke permukiman.',o:[
    {l:'Bantu evakuasi warga',f:()=>{fx({karma:8,hea:-R(0,6),fame:2});return 'Aku menggendong lansia dan anak-anak ke tempat aman.'}},
    {l:'Selamatkan barang sendiri',f:()=>{fx({money:-R(1,10)*1e6});return 'Sebagian barangku tetap rusak terendam.'}}]},
@@ -1039,7 +1045,13 @@ function card(html,bind,modal){
 function say(icon,bg,h,t,extra){card(`<div class="pic">${String(icon).startsWith('<')?icon:ico(icon,bg)}</div><h2>${esc(h)}</h2><p>${esc(t)}</p>${extra||''}<button class="btn">Oke</button>`,ov=>ov.querySelector('.btn').onclick=()=>{close(ov);render();if(Q.length)nextQ();else if(lastSheet&&S.alive)lastSheet()},true)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.dataset.m)return;sfx(b.id==='ageBtn'?'year':'tap')},true);
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
-const item=(a,i,ic,bg,t,s,r,dis,hl)=>`<button class="item${hl?' hl':''}" data-a="${a}" data-i="${i??''}" ${dis?'disabled':''}><span class="ic">${ic.startsWith('<')?ic:ico(ic,bg)}</span><span class="tx"><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span>${r!=null&&r!==''?`<span class="r">${esc(r)}</span>`:''}</button>`;
+/* tombol yang jatah tahunannya sudah terpakai otomatis redup: aksi -> kunci di S.done */
+const SEKALI={escape:'esc',dateFind:'date',disciple:'disc',freelance:'free',msRecruit:'msr',msMission:'msm',msTour:'mst',dPick:'dapp'};
+['study','skip','work','raise','gym','silat','lib','pray','charity','post','trip','club','pick','rob','friend','join','cpost','dharma','peach','garden','stars','wf','wander','descend','music','write','game','fish','cook','karaoke','yoga','diet','checkup','olshop','hack','adopt','arena'].forEach(k=>SEKALI[k]=k);
+const DOSP={time:'t',deep:'d',joke:'j',comp:'c',advice:'a',hug:'h',talk:'k',lend:'l',money:'m',teach:'teach',kid:'kid'};
+function habis(a,i){if(!S||!S.done)return'';if(SEKALI[a]&&S.done[SEKALI[a]])return'Sudah tahun ini';if(a==='dosp'){const [id,k]=String(i).split('|');if(S.done[(k.startsWith('out:')?'o':DOSP[k]||'-')+id])return'Sudah tahun ini';if(S.jail&&/^(time|out:|hug|gift:|teach|bring|inw)/.test(k))return'Tidak bisa dari penjara'}return''}
+const item=(a,i,ic,bg,t,s,r,dis,hl)=>{const x=habis(a,i);return tombol(a,i,ic,bg,t,x||s,r,dis||!!x,hl&&!x)};
+const tombol=(a,i,ic,bg,t,s,r,dis,hl)=>`<button class="item${hl?' hl':''}" data-a="${a}" data-i="${i??''}" ${dis?'disabled':''}><span class="ic">${ic.startsWith('<')?ic:ico(ic,bg)}</span><span class="tx"><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span>${r!=null&&r!==''?`<span class="r">${esc(r)}</span>`:''}</button>`;
 const meOut=()=>{const a=appAge();if(S.jail)return 'jail';if(abd())return 'imm';if(cv().r>=1)return 'robe';if(a<3)return 'baby';const e=S.edu.cur;if(e>=1&&e<=3)return ['','sd','smp','sma'][e];if(e>=4)return 'uni';if(S.job)return 'work';return a>=60?'old':'casual'};
 const meAv=()=>av({g:S.g,age:appAge(),skin:S.skin,hair:S.hair,hap:S.hap,sd:S.hs??0,out:meOut(),robe:cv().r>=1?(sect()?sect().c:abd()?'#fde68a':'#f5f5f4'):null,mk:cv().r>=3?REALM[cv().r].c:null},pwc());
 
@@ -1091,7 +1103,7 @@ const ACT={
  quit:()=>{const n=S.job.n;S.job=null;done('house','#fde68a',`Aku mengundurkan diri sebagai ${n}.`)},
  retire:()=>{S.retired=Math.round(S.job.s*.4);const n=S.job.n;S.job=null;done('island','#fde68a',`Aku pensiun dari ${n}. Dana pensiun ${rp(S.retired)}/tahun.`)},
  buy:i=>{const s=SHOP[+i];if(S.money<s[1])return toast('Uang tidak cukup');S.money-=s[1];S.assets.push({n:s[0],val:s[1],cost:s[1],k:s[3]});fx({hap:s[2]});done(s[3],'#bbf7d0',`Aku membeli ${s[0]} seharga ${rp(s[1])}.`+(s[3]==='mount'?' Urat roh di sana mempercepat kultivasi 20%.':''))},
- sell:i=>{const a=S.assets.splice(+i,1)[0];S.money+=a.val;done(a.k,'#fde68a',`Aku menjual ${a.n} seharga ${rp(a.val)}.`)},
+ sell:i=>{const a=S.assets.splice(+i,1)[0];if(!a)return;S.money+=a.val;if(a.kpr&&S.uang){const p=S.uang.pin.find(x=>x.id===a.kpr);if(p){S.money-=p.sisa;INTI.catat(-p.sisa,'Pelunasan '+p.n,'utang');S.uang.pin=S.uang.pin.filter(x=>x!==p)}}INTI.catat(a.val,'Jual '+a.n,'aset');done(a.k,'#fde68a',`Aku menjual ${a.n} seharga ${rp(a.val)}.`)},
  invest:i=>{const v=+i;if(S.money<v)return toast('Uang tidak cukup');S.money-=v;S.inv+=v;save();render();toast('Investasi '+rp(v)+' ditanam')},
  withdraw:()=>{S.money+=S.inv;const v=S.inv;S.inv=0;done('chart','#bbf7d0',`Aku mencairkan investasi ${rp(v)}.`)},
  world:()=>worldSheet(),
@@ -1190,15 +1202,15 @@ const ACT={
  herb:()=>{if(!spend(10))return;const ec=eco(),n=Math.max(1,Math.round((R(1,3)+Math.floor(L()/6))*(.4+ec.herb/80)));ec.herb=cl(ec.herb-4);cv().herbs+=n;done('herb','#bbf7d0',`Aku mencari herba di pegunungan dan mendapat ${n} herba roh.`)},
  craft:k=>{const p=PILL[k],c=cv();if(c.herbs<p.h)return toast(`Butuh ${p.h} herba`);if(!spend(10))return;c.herbs-=p.h;const ab=c.alch+(sect()&&sect().alch||0)+(S.ms?Math.floor(S.ms.lv[1]/2):0)+Math.floor(daoLv(1)/3);c.ax+=5+p.h;let up='';while(c.ax>=c.alch*25+20){c.ax-=c.alch*25+20;c.alch++;up+=` Alkimia naik ke tingkat ${c.alch}!`}
    if(P(cl(.45+ab*.07,0,.97))){const n=ab>=p.a+3?2:1;c.pills[k]=(c.pills[k]||0)+n;done('cauldron','#fde68a',`Tungku bergetar... Berhasil meracik ${n} ${p.n}!`+up)}else done('cauldron','#e5e7eb','Tungku meledak. Herba terbuang.'+up)},
- explore:i=>{const s=SECRET[+i];if(!spend(30))return;const e=base(s[1]);fight('Penjaga '+s[0],e,()=>{const c=cv();const st=Math.round(20*1.25**s[1]*R(5,15)/10),hb=R(1,4)+Math.floor(s[1]/5);c.stones+=st;c.herbs+=hb;let t=`Aku menjelajah ${s[0]} dan selamat. +${big(st)} batu roh, +${hb} herba.`;
+ explore:i=>{const s=SECRET[+i];if(!spend(30))return;const e=base(s[1]);fight('Penjaga '+s[0],e,()=>{const c=cv();const st=Math.round(25*1.1**s[1]*R(5,15)/10),hb=R(1,4)+Math.floor(s[1]/5);c.stones+=st;c.herbs+=hb;let t=`Aku menjelajah ${s[0]} dan selamat. +${big(st)} batu roh, +${hb} herba.`;
    if(P(.4)){const pk=s[1]>=60?ch(['dewa9','tembus','persik','qi']):s[1]<10?ch(['qi','heal','nrg']):s[1]<25?ch(['qi','tembus','cantik','heal']):ch(['tembus','umur','qi','akar']);c.pills[pk]=(c.pills[pk]||0)+1;t+=` Menemukan ${PILL[pk].n}!`}
    if(P(.12)){const g=s[1]<12?'Bumi':s[1]<40?'Langit':s[1]<60?'Dewa':'Abadi';const ks=Object.keys(TECH).filter(k=>TECH[k].g===g&&!c.techs.includes(k));if(ks.length){const k=ch(ks);c.techs.push(k);t+=` Mendapat kitab ${TECH[k].n}!`}}
    if(P(.1)){const ai=Math.min(ARTS.length-1,Math.floor(s[1]/8)+R(0,1));if(!c.arts.includes(ai)){c.arts.push(ai);t+=` Mendapat pusaka ${ARTS[ai][0]}!`}}
    if(!c.beast&&P(.1)){const n=ch(BEAST);c.beast={n,L:s[1]};t+=` Menjinakkan ${n}!`}
    fx({fame:1});done('gate','#fde68a',t+addQi(qiGain(.5)))},()=>{fx({hea:-R(15,40)});if(!checkDeath())done('skull','#fecaca',`${s[0]} terlalu berbahaya. Aku kabur dengan luka berat.`)},'beast','#fde68a')},
- legend:i=>{const l=LEG[+i];if(!spend(40))return;const e=base(l[1])*1.5;fight(l[0],e,()=>{cv().legends.push(+i);const st=Math.round(20*1.3**l[1]);fx({stones:st,fame:20,karma:10,hap:15});done('crown','#fde68a',`${l[0]} TUMBANG! +${big(st)} batu roh. Namaku terukir di Batu Prasasti Langit.`+addQi(qiGain(3)))},()=>{fx({hea:-R(30,60)});if(!checkDeath())done('skull','#fecaca',`${l[0]} terlalu kuat. Aku nyaris mati.`)},'beast','#fecaca')},
- hunt:()=>{if(!spend(20))return;eco().beast=cl(eco().beast-5);const e=base(Math.max(1,L()+R(-2,2)));const v=ch(DEMON);fight(v,e,()=>{const st=Math.round(e/4)+10;cv().kills++;fx({stones:st,karma:5,fame:3});done('sword','#bbf7d0',`Aku membasmi ${v}. +${big(st)} batu roh.`+addQi(qiGain(.5)))},()=>{fx({hea:-R(10,30)});if(!checkDeath())done('skull','#fecaca',`${v} mengalahkanku.`)},'skull','#fecaca')},
- plunder:()=>{if(!spend(20))return;const e=base(Math.max(1,L()+R(-3,1)));fight('Kultivator pengembara',e,()=>{const st=Math.round(e/2)+20;fx({stones:st,karma:-12});done('mask','#fca5a5',`Aku merampok kultivator yang lewat. +${big(st)} batu roh.`)},()=>{fx({hea:-R(10,30)});if(!checkDeath())done('skull','#fecaca','Korbanku ternyata lebih kuat.')},'mask','#e5e7eb')},
+ legend:i=>{const l=LEG[+i];if(!spend(40))return;const e=base(l[1])*1.5;fight(l[0],e,()=>{cv().legends.push(+i);const st=Math.round(60*1.1**l[1]);fx({stones:st,fame:20,karma:10,hap:15});done('crown','#fde68a',`${l[0]} TUMBANG! +${big(st)} batu roh. Namaku terukir di Batu Prasasti Langit.`+addQi(qiGain(3)))},()=>{fx({hea:-R(30,60)});if(!checkDeath())done('skull','#fecaca',`${l[0]} terlalu kuat. Aku nyaris mati.`)},'beast','#fecaca')},
+ hunt:()=>{if(!spend(20))return;eco().beast=cl(eco().beast-5);const e=base(Math.max(1,L()+R(-2,2)));const v=ch(DEMON);fight(v,e,()=>{const st=Math.round(ns(e)/4)+10;cv().kills++;fx({stones:st,karma:5,fame:3});done('sword','#bbf7d0',`Aku membasmi ${v}. +${big(st)} batu roh.`+addQi(qiGain(.5)))},()=>{fx({hea:-R(10,30)});if(!checkDeath())done('skull','#fecaca',`${v} mengalahkanku.`)},'skull','#fecaca')},
+ plunder:()=>{if(!spend(20))return;const e=base(Math.max(1,L()+R(-3,1)));fight('Kultivator pengembara',e,()=>{const st=Math.round(ns(e)/2)+20;fx({stones:st,karma:-12});done('mask','#fca5a5',`Aku merampok kultivator yang lewat. +${big(st)} batu roh.`)},()=>{fx({hea:-R(10,30)});if(!checkDeath())done('skull','#fecaca','Korbanku ternyata lebih kuat.')},'mask','#e5e7eb')},
  feed:()=>{const c=cv();if(!c.beast)return;if((c.pills.qi||0)<1)return toast('Butuh Pil Pengumpul Qi');c.pills.qi--;c.beast.L+=2;save();render();toast(`${c.beast.n} tumbuh lebih kuat`)},
  cpost:i=>{const p=POSTS[+i];if(!once('cpost'))return;if(S.cheat.job||P(.7)){S.post=+i;fx({fame:10});done('crown','#fde68a',`Kaisar Langit mengangkatku menjadi ${p[0]}!`)}else done('skull','#e5e7eb','Para menteri menolak pengangkatanku. Coba lagi tahun depan.')},
  cresign:()=>{S.post=null;done('crown','#e5e7eb','Aku melepaskan jabatan di Istana Langit.')},
@@ -1207,15 +1219,15 @@ const ACT={
  dharma:()=>{if(!once('dharma'))return;fx({sma:R(3,8)});done('scroll','#ddd6fe','Ceramah Dao Agung membuka pikiranku.'+addQi(qiGain(1.5)))},
  peach:()=>{if(!once('peach'))return;fx({hap:R(10,18),fame:R(2,6)});let t='Aku menghadiri Perjamuan Persik Abadi bersama para dewa.';if(P(.2)){cv().pills.persik=(cv().pills.persik||0)+1;t+=' Ratu Langit menghadiahiku sebuah Persik Abadi!'}done('heart','#fbcfe8',t)},
  garden:()=>{if(!once('garden'))return;const n=R(20,80);cv().herbs+=n;done('herb','#bbf7d0',`Aku memanen ${n} herba abadi.`)},
- stars:()=>{if(!once('stars'))return;const r=R(1,4);let t;if(r===1){const v=Math.round(base(L())*R(1,3));fx({stones:v});t=`Bintang menunjuk harta tersembunyi: +${bs(v)}.`}else if(r===2){t='Bintang meramalkan keberuntungan. Pemahamanku tentang Dao bertambah.'+addQi(qiGain(1))}else if(r===3){fx({hap:-5});t='Bintang menunjukkan pertanda buruk. Aku gelisah.'}else{fx({karma:5});t='Bintang menyuruhku berbuat baik. Aku menolong para abadi yang kesulitan.'}done('star','#bfdbfe',t)},
+ stars:()=>{if(!once('stars'))return;const r=R(1,4);let t;if(r===1){const v=Math.round(hasil(L())*R(1,3));fx({stones:v});t=`Bintang menunjuk harta tersembunyi: +${bs(v)}.`}else if(r===2){t='Bintang meramalkan keberuntungan. Pemahamanku tentang Dao bertambah.'+addQi(qiGain(1))}else if(r===3){fx({hap:-5});t='Bintang menunjukkan pertanda buruk. Aku gelisah.'}else{fx({karma:5});t='Bintang menyuruhku berbuat baik. Aku menolong para abadi yang kesulitan.'}done('star','#bfdbfe',t)},
  wf:()=>{if(!once('wf'))return;fx({hap:6,hea:10});done('lotus','#bbf7d0','Air terjun bintang membasuh tubuh dan jiwaku.'+addQi(qiGain(1)))},
- arena:()=>{if(S.done.arena)return toast('Sudah dilakukan tahun ini');if(!spend(20))return;S.done.arena=1;const e=base(L()+R(-2,3));fight('Penantang Arena Langit',e,()=>{const v=Math.round(e/3);fx({stones:v,fame:6});done('sword','#bbf7d0',`Aku menang duel di Arena Langit! +${bs(v)}.`)},()=>{fx({hea:-R(15,35)});if(!checkDeath())done('skull','#fecaca','Aku kalah duel dan terluka.')},'sword','#fde68a')},
+ arena:()=>{if(S.done.arena)return toast('Sudah dilakukan tahun ini');if(!spend(20))return;S.done.arena=1;const e=base(L()+R(-2,3));fight('Penantang Arena Langit',e,()=>{const v=Math.round(ns(e)/3);fx({stones:v,fame:6});done('sword','#bbf7d0',`Aku menang duel di Arena Langit! +${bs(v)}.`)},()=>{fx({hea:-R(15,35)});if(!checkDeath())done('skull','#fecaca','Aku kalah duel dan terluka.')},'sword','#fde68a')},
  wander:()=>{if(!once('wander'))return;const r=R(1,5);let t;
    if(r===1){const ks=Object.keys(TECH).filter(k=>TECH[k].g==='Abadi'&&!cv().techs.includes(k));if(ks.length){const k=ch(ks);cv().techs.push(k);t=`Di alam yang jauh, aku menemukan ${TECH[k].n}!`}else t='Aku berkelana tanpa menemukan apa-apa.'}
    else if(r===2){const ai=R(8,10);if(!cv().arts.includes(ai)){cv().arts.push(ai);t=`Aku menemukan pusaka ${ARTS[ai][0]}!`}else t='Perjalanan yang menenangkan.'}
    else if(r===3){fx({hea:-R(20,40)});if(checkDeath())return;t='Aku tersesat di badai kehampaan dan terluka.'}
    else if(r===4){if(!partner()){const p=person('Pacar',S.g==='m'?'f':'m',R(500,5000),{cul:1,imm:1,root:R(3,6),robe:'#fde68a'});S.people.push(p);t=`Aku bertemu ${p.name}, abadi berusia ${p.age} tahun. Kami saling jatuh cinta.`}else t='Aku bertemu banyak abadi dan bertukar pemahaman Dao.'+addQi(qiGain(1))}
-   else{fx({stones:Math.round(base(L())/2),hap:8,karma:5});t='Aku menyelamatkan sebuah alam kecil dari bencana. Penduduknya memujaku sebagai dewa.'}
+   else{fx({stones:Math.round(hasil(L())/2),hap:8,karma:5});t='Aku menyelamatkan sebuah alam kecil dari bencana. Penduduknya memujaku sebagai dewa.'}
    done('plane','#bae6fd',t)},
  descend:()=>{if(!once('descend'))return;const ms=living().filter(p=>!p.imm);ms.forEach(p=>p.rel=cl(p.rel+20));fx({hap:12,karma:4});done('house','#fde68a',ms.length?`Aku turun ke dunia fana dan mengunjungi ${ms.map(p=>p.name).slice(0,4).join(', ')}. Mereka menangis bahagia.`:'Aku turun ke dunia fana. Kota kelahiranku sudah berubah total, dan orang-orang membangun kuil untukku.')},
  music:()=>{if(!once('music'))return;S.sk.music+=R(5,12);fx({hap:4});let t=`Aku berlatih musik. Keterampilan ${Math.min(100,S.sk.music)}.`;if(S.sk.music>=60&&P(.25)){fx({fame:8,money:15e6});t+=' Aku diundang tampil di konser! Bayaran Rp 15 jt.'}done('music','#fbcfe8',t)},
@@ -1241,14 +1253,14 @@ const ACT={
  move:i=>{const c=CTRY[+i];if(S.money<50e6*c[2])return toast('Uang tidak cukup');S.money-=50e6*c[2];S.country=+i;fx({hap:8});done('plane','#bae6fd',`Aku pindah ke ${c[0]}. Hidup baru dimulai!`)},
  forge:i=>{const c=cv(),lv=c.alv[i]||0;if(lv>=9)return toast('Sudah sempurna');const cost=Math.round(ARTS[i][2]*.3*(lv+1));if(c.stones<cost)return toast('Butuh '+bs(cost));if(!spend(10))return;c.stones-=cost;if(P(.75-lv*.05)){c.alv[i]=lv+1;done('sword','#e2e8f0',`Penempaan berhasil! ${ARTS[i][0]} naik ke +${lv+1}.`)}else done('skull','#e5e7eb','Api penempaan tak terkendali. Bahan terbuang.')},
  formStudy:()=>{const c=cv();if(c.form>=10)return;if(!spend(15))return;c.fxp+=10+Math.floor(S.sma/8);let t='Aku mempelajari susunan formasi kuno.';while(c.form<10&&c.fxp>=(c.form+1)*30){c.fxp-=(c.form+1)*30;c.form++;t+=` Formasi naik ke tingkat ${c.form}!`}done('gate','#ddd6fe',t)},
- formTrap:()=>{if(!spend(20))return;if(P(.45+cv().form*.05)){const v=Math.round(base(L())/3)+15;fx({stones:v});done('gate','#bbf7d0',`Formasi jebakanku menangkap binatang roh. Intinya senilai ${bs(v)}.`)}else done('gate','#e5e7eb','Jebakanku kosong. Binatang roh terlalu cerdik.')},
- lad:k=>{const [pos,i]=k.split('|').map(Number);const key=ladK();if(!spend(20))return;const e=ladCp(i);fight(ladN(i),e,()=>{S[key]=pos;const v=Math.round(base(ladL(i))/2)+20;fx({stones:v,fame:Math.max(2,22-pos)});done('crown','#fde68a',`Aku mengalahkan ${ladN(i)} dan naik ke peringkat #${pos}! +${bs(v)}.`+(pos===1?' Kini aku nomor satu di bawah langit!':''))},()=>{fx({hea:-R(15,35)});if(!checkDeath())done('skull','#fecaca',`${ladN(i)} terlalu kuat.`)},'crown','#fde68a')},
+ formTrap:()=>{if(!spend(20))return;if(P(.45+cv().form*.05)){const v=Math.round(hasil(L())/3)+15;fx({stones:v});done('gate','#bbf7d0',`Formasi jebakanku menangkap binatang roh. Intinya senilai ${bs(v)}.`)}else done('gate','#e5e7eb','Jebakanku kosong. Binatang roh terlalu cerdik.')},
+ lad:k=>{const [pos,i]=k.split('|').map(Number);const key=ladK();if(!spend(20))return;const e=ladCp(i);fight(ladN(i),e,()=>{S[key]=pos;const v=Math.round(hasil(ladL(i))/2)+20;fx({stones:v,fame:Math.max(2,22-pos)});done('crown','#fde68a',`Aku mengalahkan ${ladN(i)} dan naik ke peringkat #${pos}! +${bs(v)}.`+(pos===1?' Kini aku nomor satu di bawah langit!':''))},()=>{fx({hea:-R(15,35)});if(!checkDeath())done('skull','#fecaca',`${ladN(i)} terlalu kuat.`)},'crown','#fde68a')},
  ladx:()=>{},
  rivalAtk:()=>{if(!S.rival)return;if(!spend(30))return;fight(S.rival.n,base(S.rival.L),()=>done('sword','#fde68a',rivalFight(true)),()=>{const r=rivalFight(false);if(S.alive)done('skull','#fecaca',r)},'mask','#fecaca')},
  msRecruit:()=>{const m=S.ms;if(!once('msr'))return;const cap=10+m.lv[0]*20;const n=Math.min(cap-m.mem,R(3,10)+m.lv[0]+Math.floor(m.rep/15));m.mem+=Math.max(0,n);done('scroll','#bfdbfe',n>0?`${n} murid baru bergabung dengan ${m.n}.`:'Aula sudah penuh. Tingkatkan Aula Utama.')},
  msTour:()=>{const m=S.ms,cost=msU()*3;if(cv().stones<cost)return toast('Butuh '+bs(cost));if(!once('mst'))return;cv().stones-=cost;m.rep=cl(m.rep+R(5,12));fx({fame:3});done('sword','#fde68a',`Turnamen ${m.n} meriah. Para jenius dari jauh berdatangan.`)},
- msMission:()=>{const m=S.ms;if(!once('msm'))return;const v=Math.round(m.mem*msU()/20*R(5,15)/10);fx({stones:v});let t=`Murid-murid pulang membawa ${bs(v)}.`;if(P(.15)){const l=Math.min(m.mem-1,R(1,5));m.mem-=l;t+=` Sayangnya ${l} murid gugur.`}done('gate','#bbf7d0',t)},
- msWar:()=>{const m=S.ms;if(!spend(30))return;const e=base(L()+R(-1,3))*1.3;fight('Patriark sekte saingan',e,()=>{const v=msU()*R(20,60),g=Math.min(10+m.lv[0]*20-m.mem,R(5,20));m.mem+=Math.max(0,g);m.rep=cl(m.rep+15);fx({stones:v,fame:6,karma:-3});done('mask','#fde68a',`Sekte saingan takluk! Rampasan ${bs(v)} dan ${Math.max(0,g)} murid mereka bergabung.`)},()=>{m.mem=Math.max(1,m.mem-R(5,15));m.rep=cl(m.rep-10);fx({hea:-R(15,35)});if(!checkDeath())done('skull','#fecaca','Seranganku gagal. Banyak murid gugur.')},'temple','#fecaca')},
+ msMission:()=>{const m=S.ms;if(!once('msm'))return;const v=Math.round(m.mem*msI()/20*R(5,15)/10);fx({stones:v});let t=`Murid-murid pulang membawa ${bs(v)}.`;if(P(.15)){const l=Math.min(m.mem-1,R(1,5));m.mem-=l;t+=` Sayangnya ${l} murid gugur.`}done('gate','#bbf7d0',t)},
+ msWar:()=>{const m=S.ms;if(!spend(30))return;const e=base(L()+R(-1,3))*1.3;fight('Patriark sekte saingan',e,()=>{const v=msI()*R(20,60),g=Math.min(10+m.lv[0]*20-m.mem,R(5,20));m.mem+=Math.max(0,g);m.rep=cl(m.rep+15);fx({stones:v,fame:6,karma:-3});done('mask','#fde68a',`Sekte saingan takluk! Rampasan ${bs(v)} dan ${Math.max(0,g)} murid mereka bergabung.`)},()=>{m.mem=Math.max(1,m.mem-R(5,15));m.rep=cl(m.rep-10);fx({hea:-R(15,35)});if(!checkDeath())done('skull','#fecaca','Seranganku gagal. Banyak murid gugur.')},'temple','#fecaca')},
  msBuild:i=>{const m=S.ms,lv=m.lv[+i],cost=msU()*2*(lv+1)**2;if(lv>=10)return;if(cv().stones<cost)return toast('Butuh '+bs(cost));cv().stones-=cost;m.lv[+i]++;m.rep=cl(m.rep+2);done('temple','#ddd6fe',`${MSB[+i][0]} naik ke tingkat ${m.lv[+i]}.`)},
  msDisband:()=>{const n=S.ms.n;S.ms=null;done('skull','#e5e7eb',`Aku membubarkan ${n}.`)},
  slots:()=>open(slotSheet),
@@ -1402,12 +1414,12 @@ const iw=()=>S.iw||null;
 const iwZ=k=>{const w=iw();if(!w)return 0;const v=w.z[k]||0;return v?v+(w.laws.includes('unsur')?1:0):0};
 const iwQ=()=>{const w=iw();if(!w)return 1;return 1+iwZ('vein')*.06+iwZ('river')*.08+iwZ('star')*.05+w.faith/400+w.lv*.02};
 const iwC=()=>{const w=iw();if(!w)return 1;return 1+iwZ('mount')*.04+iwZ('star')*.05+w.lv*.02};
-const iwCost=m=>Math.max(100,Math.round(base(L())*m));
+const iwCost=m=>Math.max(100,Math.round(biaya(L())*m*10));
 const iwZMax=()=>Math.min(5,Math.ceil(iw().lv/2));
 function iwLog(t){const w=iw();w.log.unshift({a:S.age,t});w.log=w.log.slice(0,10)}
 function iwYear(t){const w=iw();if(!w)return;const c=cv();w.age++;
   const hb=iwZ('herb')*2;if(hb){c.herbs+=hb}
-  const st=iwZ('beast')?Math.round(base(L())*.02*iwZ('beast')):0;if(st)c.stones+=st;
+  const st=iwZ('beast')?Math.round(hasil(L())*.2*iwZ('beast')):0;if(st)c.stones+=st;
   if(iwZ('sea'))fx({hea:iwZ('sea')*2});
   const grow=(w.laws.includes('hidup')?2:1)*(1+iwZ('beast')*.3+iwZ('city')*.5);
   if(w.civ<CIV.length-1&&w.civ<w.lv+1&&P(cl(.12*grow+(w.civ>=4&&iwZ('city')?.1:0),0,.8))){w.civ++;const m=['Lumut dan rumput pertama tumbuh di tanah tandus duniaku.','Binatang-binatang pertama lahir dan berlarian di padang rumput.','Makhluk berakal pertama muncul. Mereka membuat api dan menyembah langit.','Suku-suku bersatu membangun desa dan sawah di tepi sungai.','Sebuah kerajaan berdiri. Rajanya bersumpah setia kepada "Sang Pencipta" — aku.','Makhluk di duniaku mulai berkultivasi! Mereka menamai jalan itu dengan namaku.','Peradaban di duniaku melahirkan abadi pertamanya.'][w.civ-1];iwLog(m);t.push('🌏 '+w.n+': '+m)}
@@ -1476,7 +1488,7 @@ function relDo(id,k){
   else if(k==='teach'){if(!once('teach'+id))return;if(p.root==null)p.root=rollRoot(0);if(p.root>0){p.cul=1;p.robe='#f5f5f4';t=`Aku membuka meridian ${p.name}. Dia mulai berkultivasi dan umurnya akan jauh lebih panjang.`}else t=`${p.name} tidak memiliki akar roh.`}
   else if(k==='pillGive'){if(!(cv().pills.umur>0))return toast('Butuh Pil Umur Panjang');cv().pills.umur--;p.age=Math.max(1,p.age-15);p.rel=cl(p.rel+20);t=`${p.name} menelan Pil Umur Panjang. Dia tampak 15 tahun lebih muda.`}
   else if(k==='kid'){if(!once('kid'+id))return;p.rel=cl(p.rel+10);fx({hap:3});t=`Aku mengajari ${p.name} pelajaran sekolah.`}
-  else if(k==='bring'){const cost=Math.round(base(L()));if(cv().stones<cost)return toast('Batu roh kurang');cv().stones-=cost;p.imm=1;p.cul=1;p.robe='#fde68a';p.rel=cl(p.rel+30);t=`Aku membuka gerbang langit untuk ${p.name}. Kini dia abadi dan tinggal bersamaku.`}
+  else if(k==='bring'){const cost=biaya(L())*5;if(cv().stones<cost)return toast('Batu roh kurang');cv().stones-=cost;p.imm=1;p.cul=1;p.robe='#fde68a';p.rel=cl(p.rel+30);t=`Aku membuka gerbang langit untuk ${p.name}. Kini dia abadi dan tinggal bersamaku.`}
   t+=INTI.html('rel',p,k);
   done(av(p),'#fbcfe8',t);
 }
@@ -1556,7 +1568,7 @@ const SUB={
    if(me>20)rows+=`<p class="sub">Aku belum masuk 20 besar. Tantang peringkat #20 untuk masuk.</p>`;
    sheet(abd()?'Peringkat Sembilan Langit':'Peringkat Langit',`<p class="sub">Tantang hingga 3 peringkat di atasmu · 20 energi</p>`+rows,null,SUB.main)},
  mysect:()=>{const c=cv(),m=S.ms;if(!m)return sheet('Dirikan Sekte',`<p class="sub">Dirikan sekte sendiri, rekrut murid, bangun gedung, dan terima pemasukan batu roh tiap tahun. Mendirikan sekte membuatmu keluar dari sekte lama.</p><label for="msn">Nama sekte</label><input id="msn" maxlength="30" placeholder="Acak jika kosong" autocomplete="off"><button class="btn" id="msgo" ${c.stones<msU()*6||c.r<3?'disabled':''}>Dirikan (${bs(msU()*6)})</button>`,ov=>{ov.querySelector('#msgo').onclick=()=>{const n=ov.querySelector('#msn').value.trim()||`${ch(['Sekte','Paviliun','Istana','Lembah','Klan'])} ${ch(['Naga','Awan','Bulan','Pedang','Phoenix','Teratai'])} ${ch(['Langit','Giok','Emas','Abadi','Ungu','Suci'])}`;if(c.stones<msU()*6)return toast('Batu roh kurang');c.stones-=msU()*6;c.sect=null;c.srank=0;c.contrib=0;S.ms={n,lv:[0,0,0,0,0],mem:5,rep:10};close(ov);done('temple','#fde68a',`Aku mendirikan ${n}! Lima murid pertama bersujud di aula.`)}},SUB.main);
-   let h=`<div class="grid2"><div>Murid<b>${m.mem}/${10+m.lv[0]*20}</b></div><div>Reputasi<b>${m.rep}</b></div><div>Pemasukan<b>${bs(Math.round(m.mem*msU()/40))}/th</b></div><div>Energi<b>${S.cheat.nrg?'∞':c.en}</b></div></div>`+INTI.html('sektemilik')+`<div class="sec">Kelola</div>`+item('msRecruit','','scroll','#bfdbfe','Rekrut murid','Sekali setahun')+item('msTour','','sword','#fde68a','Adakan turnamen',`${bs(msU()*3)} · reputasi naik`)+item('msMission','','gate','#bbf7d0','Kirim murid ke misi','Batu roh, ada risiko')+item('msWar','','mask','#fecaca','Serang sekte saingan','30 energi · harta & murid')+`<div class="sec">Bangunan</div>`+MSB.map((b,i)=>item('msBuild',i,'temple','#ddd6fe',`${b[0]} Tk ${m.lv[i]}`,b[1],m.lv[i]>=10?'Maks':bs(msU()*2*(m.lv[i]+1)**2),m.lv[i]>=10)).join('')+item('msDisband','','skull','#e5e7eb','Bubarkan sekte','');
+   let h=`<div class="grid2"><div>Murid<b>${m.mem}/${10+m.lv[0]*20}</b></div><div>Reputasi<b>${m.rep}</b></div><div>Pemasukan<b>${bs(Math.round(m.mem*msI()/40))}/th</b></div><div>Energi<b>${S.cheat.nrg?'∞':c.en}</b></div></div>`+INTI.html('sektemilik')+`<div class="sec">Kelola</div>`+item('msRecruit','','scroll','#bfdbfe','Rekrut murid','Sekali setahun')+item('msTour','','sword','#fde68a','Adakan turnamen',`${bs(msU()*3)} · reputasi naik`)+item('msMission','','gate','#bbf7d0','Kirim murid ke misi','Batu roh, ada risiko')+item('msWar','','mask','#fecaca','Serang sekte saingan','30 energi · harta & murid')+`<div class="sec">Bangunan</div>`+MSB.map((b,i)=>item('msBuild',i,'temple','#ddd6fe',`${b[0]} Tk ${m.lv[i]}`,b[1],m.lv[i]>=10?'Maks':bs(msU()*2*(m.lv[i]+1)**2),m.lv[i]>=10)).join('')+item('msDisband','','skull','#e5e7eb','Bubarkan sekte','');
    sheet(m.n,h,null,SUB.main)},
  sect:()=>sectSheet(),
  sshop:()=>sshopSheet(),
@@ -1614,7 +1626,7 @@ function personSheet(id){
   if(isC())h+=o('pillGive','pill','#fecaca','Beri Pil Umur Panjang',`Punya ${cv().pills.umur||0}`);
   if(!window.HUB&&p.type==='Anak'&&p.age<18&&!abd())h+=o('kid','book','#bfdbfe','Ajari belajar','Hubungan naik');
   if(iw()&&iw().laws.includes('hidup'))h+=o('inw','gate','#ddd6fe',p.inw?'Keluarkan dari Dunia Kecil':'Lindungi di Dunia Kecil',p.inw?'Dia akan menua lagi':'Dia tidak menua selama di dalam');
-  if(abd()&&!p.imm)h+=o('bring','gate','#fff7ae','Angkat ke Alam Abadi',`${bs(Math.round(base(L())))} · dia menjadi abadi`);
+  if(abd()&&!p.imm)h+=o('bring','gate','#fff7ae','Angkat ke Alam Abadi',`${bs(biaya(L())*5)} · dia menjadi abadi`);
   h+=o('fight','fist','#fecaca','Bertengkar','')+o('insult','skull','#e5e7eb','Hina','Hubungan turun drastis');
   if(p.type==='Pacar'||sp)h+=o('leave','skull','#e5e7eb',sp?'Cerai':'Putus',sp?'Kehilangan 40% harta':'');
   sheet(p.name,h,null,()=>tab('relasi'));
@@ -1650,7 +1662,7 @@ const CHEATS={
  AWETMUDA:['Umur kembali ke 18',()=>{if(S.age>18){S.life+=S.age-18;S.age=18}}],
  HIDUPLAGI:['Hidup kembali setelah mati',()=>{if(!S.alive&&!S.asc){ovs.querySelectorAll('.ov.c').forEach(o=>o.remove());revive()}}],
  AKARLANGIT:['Akar roh jadi Tubuh Kekacauan Primordial',()=>{setRoot(6);beginCult()}],
- BATUROH:["Batu roh melimpah (menyesuaikan ranah)",()=>cv().stones+=Math.max(1e5,Math.round(base(L())*60))],
+ BATUROH:["Batu roh melimpah (menyesuaikan ranah)",()=>cv().stones+=Math.max(1e5,Math.round(hasil(L())*200))],
  QIPENUH:['Qi langsung penuh sampai tahap 9',()=>{const c=cv();if(c.r<1){if(!c.root)setRoot(4);S.age=Math.max(S.age,6);beginCult()}c.s=9;c.qi=need(L())}],
  NAIKRANAH:['Naik 1 ranah besar tanpa gagal',()=>{const c=cv();if(c.r<1){if(!c.root)setRoot(4);S.age=Math.max(S.age,6);beginCult();return}if(c.r<MAXR){c.r++;c.s=1;c.qi=0;S.life+=REALM[c.r].life;if(c.fz==null&&c.r>=2)c.fz=Math.max(18,Math.min(S.age,40));if(c.r===8&&!abd())ascend()}}],
  PUNCAKDAO:['Langsung Kesengsaraan Surgawi tahap 9',()=>{const c=cv();if(!c.root)setRoot(6);S.age=Math.max(S.age,6);if(c.r<1)beginCult();for(let r=c.r+1;r<=7;r++)S.life+=REALM[r].life;c.r=Math.max(c.r,7);c.s=9;c.qi=need(L());if(c.fz==null)c.fz=Math.max(18,Math.min(S.age,40))}],
@@ -1752,7 +1764,7 @@ $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();

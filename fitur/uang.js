@@ -94,7 +94,7 @@ window.UANG = (function () {
   U.dana = () => Math.max(0, S().money) + Math.max(0, G().tab);
   /* ---------- akhir tahun ---------- */
   U.tahun = t => {
-    U.fix(); const st = S(), g = G(), skor0 = g.skor, abadi = st.world === 'abadi';
+    U.fix(); const st = S(), g = G(), skor0 = g.skor, abadi = st.world === 'abadi'; if (abadi) { if (g.pin.length || g.kk.tagihan) { g.pin = []; g.kk.tagihan = 0; g.kk.aktif = 0; t.push('Semua urusan utang di dunia fana kutinggalkan.') } return }
     // pajak penghasilan
     if (!abadi && st.age >= 18) {
       const dasar = g.cur.dasar != null ? g.cur.dasar : U.kenaPajak(), pj = U.pajak(dasar);

@@ -249,7 +249,7 @@ INTI.daftar({
   norm() { BLJ.fix() },
   tahun(t) { BLJ.tahun(t) },
   aset() {
-    if (KS.S.world === 'abadi') return ''; BLJ.fix(); const g = KS.S.belanja;
+    if (KS.S.world === 'abadi' || KS.S.jail) return ''; BLJ.fix(); const g = KS.S.belanja;
     return `<div class="sec">Belanja</div>` + KS.item('blj', 'hub', 'gate', '#bbf7d0', 'Pusat belanja & barangku', `8 toko · ${g.inv.length} barang · ${KS.S.assets.filter(a => a.vk).length} kendaraan${g.krj.length ? ` · keranjang ${g.krj.length}` : ''}`, null, false, true);
   },
   cari(id) { return BLJ.cari(id) },

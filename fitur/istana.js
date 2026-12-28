@@ -6,7 +6,7 @@
 window.IST = (function () {
   const M = {}, D = () => DATA.istana, k = INTI.kit('ist', 'is', 'i:'), { nav, act, res, sudah, tandai } = k;
   const S = () => KS.S, G = () => KS.S.istana, C = () => KS.S.cv, cl = (v, a, b) => KS.cl(v, a, b), esc = t => KS.esc(t), R = (a, b) => KS.R(a, b), big = n => KS.big(n), P = () => KS.POSTS;
-  const TT = 4, biaya = m => Math.round(KS.base(KS.L()) * m);
+  const TT = 4, biaya = m => Math.round(KS.biaya(KS.L()) * m * 10);
   M.fix = () => {
     const st = S(); if (!st) return; if (!st.istana) st.istana = {}; const g = st.istana; if (g.jasa == null) g.jasa = st.post != null ? D().jasa[st.post] : 0; if (g.restu == null) g.restu = st.post != null ? Math.max(35, D().restu[st.post]) : 20; if (g.dupa == null) g.dupa = 0; if (!g.mur) g.mur = {}; if (!g.riw) g.riw = [];
     if (st.world === 'abadi' && !g.org) { g.org = {}; Object.entries(D().org).forEach(([x, o]) => { g.org[x] = k.npc(o[0], o[1], o[2], R(800, 9000), { cul: 1, imm: 1, robe: '#fde68a' }) }) }
@@ -17,7 +17,7 @@ window.IST = (function () {
   M.iblis = () => Math.round(KS.base(KS.L()) * 1.5);
   M.murid = () => (S().disc || []).map((n, i) => [i + n, G().mur[i + n]]).filter(x => x[1]);
   M.tahun = t => {
-    M.fix(); const st = S(), g = G(); if (st.world !== 'abadi') return; g.restu = cl(g.restu - 3); if (g.dupa) { const n = Math.round(biaya(.02) * g.dupa); C().stones += n; t.push(`Dupa dari kuil-kuil di dunia fana menjadi ${KS.bs(n)}.`) }
+    M.fix(); const st = S(), g = G(); if (st.world !== 'abadi') return; g.restu = cl(g.restu - 3); if (g.dupa) { const n = Math.round(KS.hasil(KS.L()) * .05 * Math.min(200, g.dupa)); C().stones += n; t.push(`Dupa dari kuil-kuil di dunia fana menjadi ${KS.bs(n)}.`) }
     Object.values(g.org).forEach(p => { p.age++; if (p.rel > 50) p.rel-- }); if (g.org.saing.rel < 15) { g.restu = cl(g.restu - 4); t.push(`${g.org.saing.name} berbisik di telinga Kaisar. Restu Kaisar padaku berkurang.`) }
     if (st.post != null && g.restu < Math.max(0, D().restu[st.post] - 25)) { const a = P()[st.post][0]; st.post = st.post > 0 ? st.post - 1 : null; g.riw.unshift({ a: st.age, t: 'Diturunkan dari ' + a }); t.push(`Kaisar Langit kecewa. Aku diturunkan dari jabatan ${a}${st.post != null ? ' menjadi ' + P()[st.post][0] : ''}.`) }
     M.murid().forEach(([, m]) => { m.rel = cl(m.rel - 3) });

@@ -298,7 +298,7 @@ INTI.daftar({
   norm() { RMH.fix() },
   tahun(t) { RMH.tahun(t) },
   aset() {
-    if (KS.S.world === 'abadi') return ''; RMH.fix(); const i = RMH.info(), n = RMH.nyaman(), u = RMH.unit();
+    if (KS.S.world === 'abadi' || KS.S.jail) return ''; RMH.fix(); const i = RMH.info(), n = RMH.nyaman(), u = RMH.unit();
     return `<div class="sec">Tempat tinggal</div>` + KS.item('rmh', 'hub', i.ic, '#fde68a', i.n, `Kenyamanan ${n} (${RMH.gelar(n)[0].toLowerCase()}) · kondisi ${Math.round(u.kond)} · bersih ${Math.round(u.keb)}`, null, false, true);
   },
   cari(id) { return RMH.cari(id) },

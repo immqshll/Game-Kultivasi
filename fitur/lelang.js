@@ -249,7 +249,7 @@ INTI.daftar({
   norm() { LLG.fix() },
   tahun(t) { LLG.tahun(t) },
   aset() {
-    if (KS.S.world === 'abadi') return ''; LLG.fix(); const g = KS.S.lelang;
+    if (KS.S.world === 'abadi' || KS.S.jail) return ''; LLG.fix(); const g = KS.S.lelang;
     return `<div class="sec">Lelang & koleksi</div>` + KS.item('llg', 'hub', 'crown', '#ddd6fe', 'Balai lelang', `${LLG.gelar()} · ${g.kol.length} koleksi${g.kol.length ? ' senilai ' + KS.rp(LLG.nilai()) : ''}`, null, false, true);
   },
   cari(id) { return LLG.cari(id) },
