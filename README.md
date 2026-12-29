@@ -148,3 +148,18 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Tombol di menu utama otomatis ikut terindeks oleh pencarian. Submenu yang ingin bisa dicari langsung perlu satu baris di `indeks` pada `data/navigasi.js`.
 - Bagian baru di menu bertab masuk ke tab `lain` sampai polanya ditambahkan di `tab`.
 - Teks penting minimal 14px. Warna judul memakai `--judul`, supaya terbaca di mode terang dan gelap.
+
+## Gaya baru (dalam pengerjaan)
+
+Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap dipakai.
+
+- `gaya/tema.css`: semua warna, ukuran huruf, jarak, dan sudut sebagai variabel. `html.baru` untuk dunia bawah, `html.baru body.abadi` untuk Dunia Atas.
+- `fitur/gaya.js`: ikon satu keluarga, pemandangan berlapis, sakelar tampilan dan animasi.
+
+- [x] Layar contoh: layar utama
+- [ ] Fondasi untuk semua menu
+- [ ] Ikon dan bingkai kelangkaan
+- [ ] Karakter
+- [ ] Latar wilayah dan peta
+- [ ] Layar khusus
+- [ ] Animasi

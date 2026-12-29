@@ -153,6 +153,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 .teks1{--z:1.1}.teks2{--z:1.2}.teks1 :is(#app,.sheet,.card,.toast),.teks2 :is(#app,.sheet,.card,.toast){zoom:var(--z)}.teks1 .sheet,.teks2 .sheet{max-height:calc(88vh/var(--z))}.teks1 .card,.teks2 .card{max-height:calc(90vh/var(--z))}
 @media(prefers-reduced-motion:reduce){.sorot{animation:none}}
 </style>
+<link rel="stylesheet" href="gaya/tema.css">
 </head>
 <body>
 <div id="app">
@@ -235,6 +236,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/jalan.js"></script>
 <script src="data/navigasi.js"></script>
 <script src="fitur/navigasi.js"></script>
+<script src="fitur/gaya.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -638,6 +640,7 @@ const chips=d=>{if(!d)return '';const h=CHP.filter(x=>d[x[0]]).map(([k,n,f])=>`<
 function sosok(fy,bebas){const c=S.cv,a=abd(),fly=c.r>=3&&bebas,st='stroke="#111" stroke-width="1.4" stroke-linejoin="round"',col=REALM[c.r].c,robe=c.r>=1?(sect()?sect().c:a?'#fde68a':'#f5f5f4'):(S.g==='m'?'#3b82f6':'#ec4899'),sk0=SKIN[S.skin||0]||SKIN[0],hc0=S.age>=60?'#d6d3d1':HAIR[S.hair||0]||HAIR[0];
   return `<ellipse cx="60" cy="${fy+1}" rx="${fly?10:8}" ry="2" fill="#000" opacity="${fly?.12:.25}"/><g class="me">${c.r>=1?`<ellipse class="au" cx="60" cy="${fy-14}" rx="15" ry="22" fill="${col}" opacity=".4"/>`:''}${fly?`<path d="M42 ${fy+3} L80 ${fy-1} L84 ${fy+1}Z" fill="#e2e8f0" ${st}/><path d="M44 ${fy+2.5} L80 ${fy-.5}" stroke="#fff" stroke-width="1"/>`:''}<path d="M51 ${fy} Q52 ${fy-14} 60 ${fy-19} Q68 ${fy-14} 69 ${fy}Z" fill="${robe}" ${st}/><path d="M60 ${fy-19} Q68 ${fy-14} 69 ${fy} H63 Q64 ${fy-10} 60 ${fy-19}Z" fill="#000" opacity=".2"/>${c.r>=1?`<path d="M54 ${fy-8} H66" stroke="${dk(robe,.35)}" stroke-width="2"/>`:''}<circle cx="60" cy="${fy-23.5}" r="5.5" fill="${sk0}" ${st}/><path d="M54.4 ${fy-23} Q54 ${fy-30} 60 ${fy-30} Q66 ${fy-30} 65.6 ${fy-23} Q60 ${fy-27} 54.4 ${fy-23}Z" fill="${hc0}" ${st} stroke-width="1"/>${c.r>=1&&S.age>=13?`<circle cx="60" cy="${fy-31}" r="2.4" fill="${hc0}" ${st} stroke-width="1"/>`:''}</g>`}
 function scene(){const c=S.cv,a=abd(),tod=(S.age*7+S.gen*3)%4,night=tod===3,rain=!a&&!S.jail&&(S.age*5+S.gen)%3===0;
+  if(GYA.on())return GYA.latar(tod);
   if(a&&!S.jail){const n=NAV.latar(tod,k=>sosok(k,true));if(n)return n}
   const SK=(a?[['#fff7d6','#f6c56b'],['#fffbe8','#fcd581'],['#ffd3a1','#d38cd0'],['#2a1f5c','#6b4aa0']]:[['#ffe2b3','#9fd3f2'],['#7cc6f2','#d6efff'],['#f59e6b','#6d4c9f'],['#0a1633','#233766']])[tod];
   let kind,place;
@@ -1060,20 +1063,22 @@ function render(){
   $('#av').innerHTML=meAv();
   $('#nm').textContent=S.name+' '+S.sur;
   const st=abd()?(S.post!=null?POSTS[S.post][0]:'Abadi pengembara'):S.jail?'Di penjara':S.pol!=null?POL[S.pol][0]:S.edu.cur?'Pelajar '+EDU[S.edu.cur]:S.job?S.job.n:S.retired?'Pensiunan':S.ms?'Patriark '+S.ms.n:sect()?SRANK[c.srank][0]+' '+sect().n:S.age<6?'Balita':isC()&&S.age>=18?'Kultivator pengembara':S.age>=18?'Pengangguran':'Anak-anak';
-  $('#sb').innerHTML=`Umur ${S.age}${appAge()<S.age?` (tampak ${appAge()})`:''} · ${esc(st)}${abd()?' <span class="tag" style="background:#d4a017;color:#111">ALAM ABADI</span>':''}${S.cheat.used?' <span class="tag">CHEAT</span>':''}`;
-  $('#mn').textContent=rp(S.money)+(c.r>=1||c.stones?` · ◆ ${big(c.stones)}`:'');
+  $('#sb').innerHTML=`Umur ${S.age}${appAge()<S.age?` (tampak ${appAge()})`:''} · ${esc(st)}${abd()&&!GYA.on()?' <span class="tag" style="background:#d4a017;color:#111">ALAM ABADI</span>':''}${S.cheat.used?' <span class="tag">CHEAT</span>':''}`;
+  if(GYA.on())$('#mn').innerHTML=GYA.dompet();else $('#mn').textContent=rp(S.money)+(c.r>=1||c.stones?` · ◆ ${big(c.stones)}`:'');
   const bars=[['Bahagia','hap','#f59e0b'],['Sehat','hea','#ef4444'],['Cerdas','sma','#3b82f6'],['Rupawan','loo','#ec4899'],['Karma','karma','#0f8a6b'],['Ketenaran','fame','#a855f7']];
   const who=S.name+S.sur+'|'+S.gen,pb=PB&&PB.w===who?PB:null;
-  $('#st').innerHTML=bars.map(([l,k,col])=>`<div class="bar"><span>${l}</span><span class="t"><span class="f" style="width:${S[k]}%;background:${col}"></span></span><span class="n">${pb&&S[k]!==pb[k]?`<em class="dl ${S[k]>pb[k]?'up':'dn'}">${S[k]>pb[k]?'+':''}${S[k]-pb[k]}</em>`:''}${S[k]}%</span></div>`).join('');
+  $('#st').innerHTML=bars.map(([l,k,col])=>GYA.on()?GYA.stat(l,k,S[k],pb?S[k]-pb[k]:0):`<div class="bar"><span>${l}</span><span class="t"><span class="f" style="width:${S[k]}%;background:${col}"></span></span><span class="n">${pb&&S[k]!==pb[k]?`<em class="dl ${S[k]>pb[k]?'up':'dn'}">${S[k]>pb[k]?'+':''}${S[k]-pb[k]}</em>`:''}${S[k]}%</span></div>`).join('');
   PB={w:who};bars.forEach(([,k])=>PB[k]=S[k]);
-  $('#th').textContent='💭 '+thought();
-  const b=$('#cvBtn');
-  if(c.r>=1){const pct=Math.min(100,Math.round(c.qi/need(L())*100));
+  $('#th').textContent=(GYA.on()?'':'💭 ')+thought();
+  const b=$('#cvBtn');b.classList.toggle('siap',c.r>=1&&ready());
+  const pc0=c.r>=1?Math.min(100,Math.round(c.qi/need(L())*100)):0;
+  if(GYA.on())b.innerHTML=GYA.ranah(pc0,c.r>=1&&ready());
+  else if(c.r>=1){const pct=pc0;
     b.innerHTML=`<span style="width:42px;height:42px;flex:none">${ico('yin',REALM[c.r].c)}</span><span style="flex:1"><b>${esc(lname(L()))}</b><small>${esc(ROOT[c.root][0])} · Qi ${pct}%${ready()?' · SIAP TEROBOSAN':''}</small><span class="qb"><i style="width:${pct}%;background:${REALM[c.r].c}"></i></span></span><span class="st">Tempur<br>${big(cp())}</span>`}
   else b.innerHTML=`<span style="width:42px;height:42px;flex:none">${ico('yin','#6b7280')}</span><span><b>${c.root===0?'Tanpa akar roh':'Belum berkultivasi'}</b><small>${c.root===0?'Cari Pil Pemurni Akar atau keajaiban':'Akar roh diuji di umur 6'}</small></span>`;
   const sc=scene();if(sc!==SCN){SCN=sc;$('#scn').innerHTML=sc}
   const ny=LA!==null&&LA!==S.age;LA=S.age;
-  $('#log').innerHTML=S.log.slice(-60).reverse().map((l,i)=>`<div class="yr${i===0&&ny?' nyr':''}"><h3>Umur ${l.a}</h3>${l.t.map(x=>`<p>${esc(x)}</p>`).join('')}${chatH(l)}${l.nw?`<div class="news">📰 ${esc(l.nw)}</div>`:''}${chips(l.d)}</div>`).join('');
+  $('#log').innerHTML=S.log.slice(-60).reverse().map((l,i)=>`<div class="yr${i===0&&ny?' nyr':''}"><h3>Umur ${l.a}</h3>${l.t.map(x=>`<p>${esc(x)}</p>`).join('')}${chatH(l)}${l.nw?`<div class="news">${GYA.on()?'<b>Kabar</b> ':'📰 '}${esc(l.nw)}</div>`:''}${chips(l.d)}</div>`).join('');
   checkAch();
 }
 
@@ -1761,17 +1766,18 @@ function histSheet(){let h=[];try{h=JSON.parse(localStorage.getItem(HKEY))||[]}c
 const HELPK='kehidupan-kultivasi-help';
 function helpSheet(k){const P=DATA.panduan,x=P.find(p=>p[0]===k);if(x)return sheet(x[1],`<div class="help">${x[4]}</div>`,null,()=>open(()=>helpSheet()));sheet('Cara Bermain','<p class="sub">Pilih bab yang ingin dibaca.</p>'+P.map(p=>item('help',p[0],p[2],p[3],p[1],'')).join(''),null,()=>open(menu))}
 function menu(){
-  sheet('Menu',item('nav','cari','star','#fef3c7','Cari','Temukan menu, kegiatan, atau orang')+item('prof','','star','#bfdbfe','Profil','Semua statistik hidupku')+item('world','','mount','#bbf7d0','Keadaan Dunia','Ekonomi, ekosistem roh, kekuatan sekte')+item('goals','','star','#fde68a','Impian Hidup',`${GOALS.filter(g=>(S.goals||{})[g[0]]!=null).length}/${GOALS.length} tercapai`)+item('ach','','crown','#fde68a','Pencapaian',`${ACH.filter(a=>ACH0[a[0]]).length}/${ACH.length} terbuka`)+item('help','','book','#bfdbfe','Cara bermain','Panduan singkat')+item('sndT','','music','#bbf7d0','Suara: '+(sndOn()?'Nyala':'Mati'),'Efek suara sederhana')+item('autoB','','sword','#fecaca','Mode pertarungan: '+(autoB()?'Otomatis':'Interaktif'),'Ketuk untuk mengganti')+item('nav','teks','book','#bfdbfe','Ukuran teks: '+DATA.navigasi.teks[NAV.teks()][0],'Normal, besar, atau sangat besar')+(abd()?item('nav','latar','mount','#bbf7d0','Pemandangan','Pilih gambar layar utama'):'')+item('slots','','scroll','#bfdbfe','Slot simpanan','Simpan & muat 3 kehidupan')+item('hist','','temple','#ddd6fe','Aula Leluhur','Silsilah kehidupan sebelumnya')+item('cheat','','yin','#bbf7d0','Cheat','Masukkan kode rahasia')+item('newGame','','skull','#fecaca','Hidup baru','Kehidupan sekarang akan hilang')+`<p class="sub">Progres tersimpan otomatis di perangkat ini.</p>`);
+  sheet('Menu',GYA.menu()+item('nav','cari','star','#fef3c7','Cari','Temukan menu, kegiatan, atau orang')+item('prof','','star','#bfdbfe','Profil','Semua statistik hidupku')+item('world','','mount','#bbf7d0','Keadaan Dunia','Ekonomi, ekosistem roh, kekuatan sekte')+item('goals','','star','#fde68a','Impian Hidup',`${GOALS.filter(g=>(S.goals||{})[g[0]]!=null).length}/${GOALS.length} tercapai`)+item('ach','','crown','#fde68a','Pencapaian',`${ACH.filter(a=>ACH0[a[0]]).length}/${ACH.length} terbuka`)+item('help','','book','#bfdbfe','Cara bermain','Panduan singkat')+item('sndT','','music','#bbf7d0','Suara: '+(sndOn()?'Nyala':'Mati'),'Efek suara sederhana')+item('autoB','','sword','#fecaca','Mode pertarungan: '+(autoB()?'Otomatis':'Interaktif'),'Ketuk untuk mengganti')+item('nav','teks','book','#bfdbfe','Ukuran teks: '+DATA.navigasi.teks[NAV.teks()][0],'Normal, besar, atau sangat besar')+(abd()?item('nav','latar','mount','#bbf7d0','Pemandangan','Pilih gambar layar utama'):'')+item('slots','','scroll','#bfdbfe','Slot simpanan','Simpan & muat 3 kehidupan')+item('hist','','temple','#ddd6fe','Aula Leluhur','Silsilah kehidupan sebelumnya')+item('cheat','','yin','#bbf7d0','Cheat','Masukkan kode rahasia')+item('newGame','','skull','#fecaca','Hidup baru','Kehidupan sekarang akan hilang')+`<p class="sub">Progres tersimpan otomatis di perangkat ini.</p>`);
 }
 
 /* ---------- mulai ---------- */
+GYA.pasang();
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(S&&!ovs.children.length)open(()=>tab(b.dataset.tab))});
 $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#scn').onclick=()=>{if(S&&S.alive&&abd()&&!ovs.children.length)NAV.a&&open(()=>NAV.v('latar'))};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},fight,menu,cvSheet,autoB,daoLv,meAv,foe,checkDeath,daoTambah,SECRET,BEAST,spend,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},fight,menu,HAIR,SKIN,ROOT,umurTampak:()=>appAge(),cvSheet,autoB,daoLv,meAv,foe,checkDeath,daoTambah,SECRET,BEAST,spend,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();
