@@ -37,15 +37,16 @@ window.RHS = (function () {
     const cv = C(), s = AL(r.i)[1]; let t = ''; const T = KS.TECH;
     if (P(a)) { const g = s < 12 ? 'Bumi' : s < 40 ? 'Langit' : s < 60 ? 'Dewa' : 'Abadi', L = Object.keys(T).filter(x => T[x].g === g && !cv.techs.includes(x)); if (L.length) { const x = ambil(L); cv.techs.push(x); r.tetap.push(T[x].n); t += ` Mendapat kitab ${T[x].n}!` } }
     if (P(b)) { const x = Math.min(KS.ARTS.length - 1, Math.floor(s / 8) + R(0, 1)); if (!cv.arts.includes(x)) { cv.arts.push(x); r.tetap.push(KS.ARTS[x][0]); t += ` Mendapat pusaka ${KS.ARTS[x][0]}!` } }
-    if (c && !cv.beast && P(c)) { const n = ambil(KS.BEAST); cv.beast = { n, L: s }; r.tetap.push(n); t += ` Menjinakkan ${n}!` } return t;
+    if (c && !cv.beast && P(c)) { const n = ambil(KS.BEAST); cv.beast = { n, L: s }; BNT.fix(); r.tetap.push(n); t += ` Menjinakkan ${n}!` } return t;
   };
+  const telur = () => { if (!P(.18)) return ''; const e = BNT.telurBaru(); return e ? ` Di sarangnya ada sebutir telur berelemen ${e}!` : '' };
   const potong = (r, f) => { const q = r.kantong; q.st = Math.floor(q.st * (1 - f)); q.hb = Math.floor(q.hb * (1 - f)); Object.keys(q.p).forEach(p => { q.p[p] = Array.from({ length: q.p[p] }).filter(() => !P(f)).length; if (!q.p[p]) delete q.p[p] }) };
   const maju = (r, t) => { const d = r.pintu[r.masuk] || {}; r.masuk = null; r.cerita = t; r.n++; if (r.n < r.m) buat(r, d.t) };
   // mengembalikan 'lanjut', 'kalah', 'kabur', atau 'tamat'
   M.usai = (r, B) => {
-    const d = r.pintu[r.masuk]; if (B.akhir === 'lose') { potong(r, D().rugi); return 'kalah' } r.hp = cl(B.a.hp / B.a.mx, .01, 1); r.racun = Math.min(3, B.a.racun);
+    const d = r.pintu[r.masuk]; if (B.akhir === 'lose') { potong(r, D().rugi - BNT.penjaga() * .05); return 'kalah' } r.hp = cl(B.a.hp / B.a.mx, .01, 1); r.racun = Math.min(3, B.a.racun);
     if (B.akhir === 'flee') { potong(r, D().kabur); r.masuk = null; r.cerita = 'Aku kabur ke persimpangan. Sebagian isi kantong tercecer.'; return 'kabur' }
-    const pn = d.t === 'penjaga'; let t = `${B.n} tumbang. ` + jarah(r, D().batu[d.t], pn ? .3 : d.t === 'pilihan' ? .15 : .04) + (pn ? langka(r, .12, .1, .1) : ''); maju(r, t); return pn ? 'tamat' : 'lanjut';
+    const pn = d.t === 'penjaga'; let t = `${B.n} tumbang. ` + jarah(r, D().batu[d.t], pn ? .3 : d.t === 'pilihan' ? .15 : .04) + (pn ? langka(r, .12, .1, .1) + telur() : ''); maju(r, t); return pn ? 'tamat' : 'lanjut';
   };
   const luka = (r, x) => { r.hp = Math.max(.05, r.hp - x) };
   const tetes = r => { if (r.racun) luka(r, .02 * r.racun) };
@@ -84,7 +85,7 @@ window.RHS = (function () {
   };
   V.alam = i => {
     const s = AL(i), a = DA(i); if (G().run || !s || C().r < s[2] || KS.abd() !== (s[2] >= 8)) return V.hub(); const T = DATA.tarung.jenis;
-    KS.sheet(s[0], `<p class="story">${esc(a.c[0])}</p><div class="wcard">` + INTI.baris('Panjang', '5–7 ruang') + INTI.baris('Penghuni', a.j.map(x => T[x].n).join(', ')) + INTI.baris('Penjaga akhir', esc(a.p[0])) + `</div><p class="sub">HP terbawa dari ruang ke ruang. Hasil masuk kantong dan baru jadi milikku saat pulang. Kalau kalah, ${D().rugi * 100}% isi kantong hilang.</p>` + act('mulai|' + i, 'gate', '#fde68a', 'Masuk', `${D().energi} energi`) + act('otomatis|' + i, 'hourglass', '#e5e7eb', 'Jelajah otomatis', `${D().energi} energi · hati-hati, pulang saat HP di bawah ${D().otomatis * 100}%`), null, back('hub'));
+    KS.sheet(s[0], `<p class="story">${esc(a.c[0])}</p><div class="wcard">` + INTI.baris('Panjang', '5–7 ruang') + INTI.baris('Penghuni', a.j.map(x => T[x].n).join(', ')) + INTI.baris('Penjaga akhir', esc(a.p[0])) + `</div><p class="sub">HP terbawa dari ruang ke ruang. Hasil masuk kantong dan baru jadi milikku saat pulang. ${Math.round((D().rugi - BNT.penjaga() * .05) * 100)}% isi kantong hilang.</p>` + act('mulai|' + i, 'gate', '#fde68a', 'Masuk', `${D().energi} energi`) + act('otomatis|' + i, 'hourglass', '#e5e7eb', 'Jelajah otomatis', `${D().energi} energi · hati-hati, pulang saat HP di bawah ${D().otomatis * 100}%`), null, back('hub'));
   };
   V.run = () => {
     const r = G().run; if (!r) return V.daftar();

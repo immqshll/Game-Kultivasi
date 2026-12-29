@@ -49,6 +49,8 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   tarung.js         Elemen, jurus tiap kitab, dan 8 jenis musuh
   rahasia.js        Ruang, tanda peti, penjaga, dan cerita 14 alam rahasia
   menara.js         20 aturan lantai dan 10 bos
+  kediaman.js       6 ruang, benih, mutu pil, bahan pusaka roh
+  binatang.js       12 jenis binatang, sifat, tugas, syarat evolusi
   panduan.js        Isi halaman Cara Bermain
   simpanan.js       Batas dan bagian wajib untuk memeriksa file impor
 fitur/            Modul fitur yang dimuat sebelum skrip utama
@@ -72,6 +74,8 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   tarung.js         Mesin pertarungan, susunan jurus, latihan, buku musuh
   rahasia.js        Alam rahasia: persimpangan, kantong jarahan, jelajah otomatis
   menara.js         Menara Seratus Lantai: lantai, bos, progres
+  kediaman.js       Kediaman: ruang, kebun, alkimia, tempa, pajangan
+  binatang.js       Binatang roh: gambar, telur, latihan, tugas, evolusi
   simpanan.js       Ekspor & impor simpanan: pemeriksaan, pembersihan, cadangan
 ```
 
@@ -127,6 +131,6 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - [x] Tahap 2: Peta Alam Abadi
 - [x] Tahap 3: Pertarungan
 - [x] Tahap 4: Alam rahasia
-- [ ] Tahap 5: Kediaman dan binatang roh
+- [x] Tahap 5: Kediaman dan binatang roh
 - [ ] Tahap 6: Ekonomi, hubungan, tujuan akhir
 - [ ] Tahap 7: Tampilan

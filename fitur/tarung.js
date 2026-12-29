@@ -33,13 +33,13 @@ window.TRG = (function () {
   const pihak = hp => ({ hp, mx: hp, per: 0, bakar: 0, racun: 0, rt: 0, beku: 0, kbl: 0, lemah: 0, hindar: 0, goyah: 0 });
   M.baru = (n, e, o) => {
     o = o || {}; const c = C(), id = o.jenis ? { jenis: o.jenis, el: o.el } : M.kenali(n), cp = KS.cp(), rasio = (a, b) => Math.pow(cl(a / Math.max(1, b), .02, 50), .55);
-    const B = { n, e, cp, jenis: id.jenis, el: id.el, k: rasio(cp, e), a: pihak(100 + (c.body || 0) * 20), m: pihak(100), J: (o.jurus || M.susunan()).slice(), at: o.at || {}, pk: {}, kuat: o.kuat || 1, cd: {}, els: c.els.slice(), elA: null, akhir: '', rd: 0, i: 0, pil: o.latih ? 0 : c.pills.heal || 0, tal: o.latih ? {} : Object.assign({}, c.tal), kebal: 0, jaga: 0, balas: 0, last: ['Pukulan', 1], dao: KS.daoLv(5), beast: c.beast ? { n: c.beast.n, k: rasio(KS.base(c.beast.L), e) } : null, sakti: S().cheat.menang ? 1 : 0, latih: o.latih ? 1 : 0, lg: [] };
-    const at = B.at; if (at.elAkar && B.els.length) B.el = elAtasi(B.els[0]) || B.el; if (at.tanpaPil) { B.pil = 0; B.tal = {} } if (at.tanpaBeast) B.beast = null; if (at.perM) B.m.per = at.perM; if (at.perA) B.a.per = Math.round(B.a.mx * at.perA); if (at.racunA || o.racun) { B.a.racun = Math.min(5, (at.racunA || 0) + (o.racun || 0)); B.a.rt = 4 } B.a.hp = Math.max(1, Math.round(B.a.mx * (o.hp == null ? 1 : o.hp) * (at.hpAwal || 1)));
+    const B = { n, e, cp, jenis: id.jenis, el: id.el, k: rasio(cp, e), a: pihak(100 + (c.body || 0) * 20), m: pihak(100), J: (o.jurus || M.susunan()).slice(), at: o.at || {}, pk: {}, kuat: o.kuat || 1, cd: {}, els: c.els.slice(), elA: null, akhir: '', rd: 0, i: 0, pil: o.latih ? 0 : c.pills.heal || 0, tal: o.latih ? {} : Object.assign({}, c.tal), kebal: 0, jaga: 0, balas: 0, last: ['Pukulan', 1], dao: KS.daoLv(5), beast: null, sakti: S().cheat.menang ? 1 : 0, latih: o.latih ? 1 : 0, lg: [] };
+    const bt = BNT.ikut(); if (bt) B.beast = { n: bt.n, k: rasio(KS.base(bt.L), e), el: bt.el, e: bt.e, f: bt.f, th: bt.th }; const at = B.at; if (at.elAkar && B.els.length) B.el = elAtasi(B.els[0]) || B.el; if (at.tanpaPil) { B.pil = 0; B.tal = {} } if (at.tanpaBeast) B.beast = null; if (at.perM) B.m.per = at.perM; if (at.perA) B.a.per = Math.round(B.a.mx * at.perA); if (at.racunA || o.racun) { B.a.racun = Math.min(5, (at.racunA || 0) + (o.racun || 0)); B.a.rt = 4 } B.a.hp = Math.max(1, Math.round(B.a.mx * (o.hp == null ? 1 : o.hp) * (at.hpAwal || 1)));
     B.lg.push(`${n} menghadangku! Kekuatan tempurnya ${big(e)}, milikku ${big(cp)}.`); niat(B); return B;
   };
   const LUKA = 13, LUKAKU = 9, acak = () => .75 + Math.random() * .5;
   M.elJ = (B, id) => J(id).lawan ? elAtasi(B.el) : tek(id).el || null;
-  M.kali = (B, id) => { const e = M.elJ(B, id), w = M.lawanEl(e, B.el); return (w > 0 ? B.at.elKuat ? 1.8 : 1.4 : w < 0 ? B.at.elKuat ? .5 : .7 : 1) * (tek(id).el && B.els.includes(tek(id).el) ? 1.2 : 1) };
+  M.kali = (B, id) => { const e = M.elJ(B, id), w = M.lawanEl(e, B.el); return (w > 0 ? B.at.elKuat ? 1.8 : 1.4 : w < 0 ? B.at.elKuat ? .5 : .7 : 1) * (tek(id).el && B.els.includes(tek(id).el) ? 1.2 : 1) * (tek(id).el && KDM.elRoh().includes(tek(id).el) ? 1.1 : 1) };
   // jurus siap: tidak sedang jeda, elemennya tidak disegel, dan jatahnya masih ada
   const segel = (B, id) => (B.at.segel && B.at.segel.includes(M.elJ(B, id))) || (B.at.jatah && (B.pk[id] || 0) >= B.at.jatah);
   M.bisa = (B, id) => !(B.cd[id] > 0) && !segel(B, id);
@@ -66,7 +66,7 @@ window.TRG = (function () {
     if (N.per) { m.per = Math.min(40, m.per + N.per); B.lg.push(`${B.n}: ${N.n}. Perisai +${N.per}.`) } if (N.siap) B.lg.push(`${B.n}: ${N.n}...`); if (N.hindar) m.hindar = 1;
     if (N.d) {
       if (a.hindar) { a.hindar = 0; B.lg.push(`Aku lenyap sebelum ${N.n.toLowerCase()} mengenaiku.`); return } if (P(.05 + B.dao * .02)) { B.lg.push(`Aku menghindari ${N.n.toLowerCase()}.`); return } if (B.kebal) { B.kebal = 0; B.lg.push(`Jimat Perisai Emas menahan ${N.n.toLowerCase()} sepenuhnya!`); return }
-      let d = Math.max(1, Math.round(M.taksir(B) * acak() * (B.jaga ? .35 : 1))); const [z, s] = kenaPer(a, d); a.hp = Math.max(B.sakti ? 1 : 0, a.hp - z); if (z) B.ak = 1; B.lg.push(`${B.n}: ${N.n}! −${z} HP${s ? ` (${s} ditahan perisai)` : ''}.`);
+      let d = Math.max(1, Math.round(M.taksir(B) * acak() * (B.jaga ? .35 : 1) * (B.beast && P(B.beast.th / 900) ? .5 : 1))); const [z, s] = kenaPer(a, d); a.hp = Math.max(B.sakti ? 1 : 0, a.hp - z); if (z) B.ak = 1; B.lg.push(`${B.n}: ${N.n}! −${z} HP${s ? ` (${s} ditahan perisai)` : ''}.`);
       if (el2(B)) a.bakar = 0; if (N.serap && z) { const h = Math.round(z * B.k * N.serap); m.hp = Math.min(m.mx, m.hp + h); B.lg.push(`${B.n} memulihkan ${h} HP.`) }
       if (N.tunda && !B.jaga) { B.J.forEach(x => B.cd[x] = (B.cd[x] || 0) + (B.cd[x] ? 1 : 2)); B.lg.push('Hawa dingin memperlama jeda jurusku.') }
       kasih(a, { racun: N.racun, lemah: N.lemah, beku: B.jaga ? 0 : N.beku }, 'Aku', B); if (N.besar && B.jaga) { m.goyah = 1; B.lg.push(`Pertahananku membuat ${B.n} goyah!`) }
@@ -74,6 +74,15 @@ window.TRG = (function () {
   };
   const el2 = B => B.el === 'Air' || B.el === 'Es';
   const detak = (B, x, siapa, f) => { let t = 0; if (x.bakar) { const [z] = kenaPer(x, Math.max(1, Math.round(4 * f))); x.hp -= z; t += z; x.bakar-- } if (x.racun) { const z = Math.max(1, Math.round(1.7 * x.racun * f)); x.hp -= z; t += z; if (--x.rt <= 0) x.racun = 0 } if (x.lemah) x.lemah--; if (x.kbl) x.kbl--; x.hp = Math.max(0, x.hp); if (t) B.lg.push(`${siapa} kehilangan ${t} HP karena efek.`) };
+  // kemampuan elemen binatang roh setelah evolusi
+  const bantu = B => {
+    const a = B.a, m = B.m, q = B.beast.e, n = B.beast.n; switch (B.beast.el) {
+      case 'Api': m.bakar = Math.max(m.bakar, 1 + q); B.lg.push(`${n} membakar musuh.`); break; case 'Kayu': m.racun = Math.min(5, m.racun + q); m.rt = 3; B.lg.push(`${n} meracuni musuh.`); break;
+      case 'Air': if (!B.at.tanpaPulih) { a.hp = Math.min(a.mx, a.hp + 3 * q); B.lg.push(`${n} memulihkan ${3 * q} HP-ku.`) } break; case 'Tanah': a.per = Math.min(Math.round(a.mx * .4), a.per + 4 * q); B.lg.push(`${n} melindungiku dengan perisai.`); break;
+      case 'Logam': { const d = Math.max(1, Math.round(3 * q * B.k)); m.per = 0; m.hp = Math.max(1, m.hp - d); B.lg.push(`${n} merobek pertahanan musuh: −${d}.`); break } case 'Petir': { const d = Math.max(1, Math.round(4 * q * B.k)); m.hp = Math.max(1, m.hp - d); B.lg.push(`${n} menyambar lagi: −${d}.`); break }
+      case 'Angin': if (P(.4)) { a.hindar = 1; B.lg.push(`${n} membawaku menjauh. Aku siap menghindar.`) } break; case 'Es': if (!m.kbl && P(.2 + q * .1)) { m.beku = 1; m.bakar = 0; B.lg.push(`${n} membekukan musuh!`) }
+    }
+  };
   M.langkah = (B, mv) => {
     if (B.akhir) return B; const a = B.a, m = B.m; B.rd++; B.ak = B.mk = 0; B.jaga = 0;
     if (a.beku) { a.beku = 0; a.kbl = 4; B.lg.push('Tubuhku membeku. Aku kehilangan giliran.') }
@@ -89,7 +98,7 @@ window.TRG = (function () {
     else if (mv === 'tk' && B.tal.kabur > 0) { B.tal.kabur--; B.akhir = 'flee'; B.lg.push('Jimat Teleportasi membawaku pergi!'); return B }
     else if (mv === 'run') { if (B.dao >= 3 || P(cl(.45 + .15 * Math.log2(B.k), .1, .9))) { B.akhir = 'flee'; B.lg.push('Aku berhasil melarikan diri!'); return B } B.lg.push('Aku gagal kabur!') }
     else { pukul(B, B.at.serangLemah ? .5 : 1, null, 'Seranganku'); B.last = ['Pukulan', 1] }
-    if (B.beast && m.hp > 0 && P(.5)) { const [z] = kenaPer(m, Math.max(1, Math.round(6 * B.beast.k * acak()))); m.hp = Math.max(0, m.hp - z); B.lg.push(`${B.beast.n} ikut menerkam: −${z}.`) }
+    if (B.beast && m.hp > 0 && P(.5)) { const [z] = kenaPer(m, Math.max(1, Math.round(6 * B.beast.k * B.beast.f * (M.lawanEl(B.beast.el, B.el) > 0 ? 1.3 : M.lawanEl(B.beast.el, B.el) < 0 ? .8 : 1) * acak()))); m.hp = Math.max(0, m.hp - z); B.lg.push(`${B.beast.n} ikut menerkam: −${z}.`); if (B.beast.e && m.hp > 0 && P(.08 + B.beast.e * .03)) bantu(B) }
     if (m.hp > 0) giliranMusuh(B); if (m.hp > 0 && a.hp > 0) { if (B.at.apiDua) { a.bakar = Math.max(1, a.bakar); m.bakar = Math.max(1, m.bakar) } if (B.at.pulihM) m.hp = Math.min(m.mx, m.hp + B.at.pulihM); detak(B, m, B.n, B.k); if (m.hp > 0) detak(B, a, 'Aku', 1 / B.k); if (B.sakti) a.hp = Math.max(1, a.hp) }
     if (m.hp <= 0) { B.akhir = 'win'; B.lg.push(`${B.n} TUMBANG!`); return B } if (a.hp <= 0) { B.akhir = 'lose'; B.lg.push('Aku roboh tak berdaya...'); return B }
     if (B.at.batas && B.rd >= B.at.batas) { B.akhir = 'lose'; B.lg.push('Pasir waktu habis. Lantai ini mendorongku keluar.'); return B }
@@ -109,7 +118,7 @@ window.TRG = (function () {
   // perkiraan peluang menang (persen) dengan mode otomatis tanpa pil, dihitung dari 60 pertarungan contoh lalu diingat
   let ingatP = {};
   M.peluang = (n, e, o) => {
-    if (S().cheat.menang) return 100; const c = C(), s = M.susunan(), id = [n, e, KS.cp(), s, c.els, c.body, c.beast && c.beast.L, JSON.stringify(o || 0)].join('|'); if (ingatP[id] != null) return ingatP[id]; if (Object.keys(ingatP).length > 200) ingatP = {};
+    if (S().cheat.menang) return 100; const c = C(), s = M.susunan(), id = [n, e, KS.cp(), s, c.els, c.body, JSON.stringify([BNT.ikut(), KDM.elRoh(), o || 0])].join('|'); if (ingatP[id] != null) return ingatP[id]; if (Object.keys(ingatP).length > 200) ingatP = {};
     let w = 0; for (let i = 0; i < 60; i++) { const B = M.baru(n, e, o); B.pil = 0; if (M.jalan(B).akhir === 'win') w++ } return ingatP[id] = Math.round(w / 60 * 20) * 5;
   };
   /* ============================================================
