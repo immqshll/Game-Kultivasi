@@ -49,20 +49,20 @@ window.HUB = (function () {
 
   /* ---------- akhir tahun ---------- */
   H.tahun = t => {
-    H.fix(); const st = S(), g = G(), abadi = st.world === 'abadi';
+    H.fix(); const st = S(), g = G(), abadi = st.world === 'abadi', sekali = INTI.sunyi <= 1;
     // janji yang tidak ditepati
     g.janji.forEach(j => { const p = O(j.id); p.rel = cl(p.rel - 10); H.jejak(p, -3); KS.mem(p, 'Aku ingkar janji: ' + D().janji.find(x => x[0] === j.k)[1].toLowerCase()); t.push(`Aku ingkar janji pada ${p.name}. Dia kecewa.`) }); g.janji = [];
     // orang yang mengingat kebaikanku tidak mudah menjauh, dan sebaliknya
     hidup().forEach(p => { const n = H.nilaiKesan(p); if (n >= 8) p.rel = cl(p.rel + 3); else if (n >= 3) p.rel = cl(p.rel + 2); else if (n < -7) p.rel = cl(p.rel - 3); if (p.jj.x > 0) p.jj.x = Math.max(0, p.jj.x - .5) });
     const p = H.pas();
     if (p) {
-      const q = p.ps, tg = D().tugas[g.tugas]; q.lama = (q.lama || 0) + 1; q.hgt = cl(q.hgt - 7 + (nikah(p) ? tg[2] : 0)); if (q.kon != null) { q.per = cl(q.per - 8); p.rel = cl(p.rel - 4); t.push(`Masalahku dengan ${p.name} belum juga dibicarakan.`) }
+      const q = p.ps, tg = D().tugas[g.tugas]; q.lama = (q.lama || 0) + 1; if (sekali) q.hgt = cl(q.hgt - 7 + (nikah(p) ? tg[2] : 0)); if (!sekali) { /* dalam pengasingan hubungan tidak terus merosot */ } else if (q.kon != null) { q.per = cl(q.per - 8); p.rel = cl(p.rel - 4); t.push(`Masalahku dengan ${p.name} belum juga dibicarakan.`) }
       else if (q.hgt < 35 || q.per < 35) { q.kon = q.hgt < 35 ? (nikah(p) && g.tugas === 2 ? 3 : 0) : 2; t.push(`${p.name} terlihat memendam sesuatu. Mungkin kami perlu bicara.`) }
       if (nikah(p)) {
         KS.fx({ hap: Math.round((q.hgt - 45) / 12) + tg[1] }); q.th = (q.th || 0) + 1;
         if (p.job && !abadi && p.age < 65) { const n = hrg(18e6); INTI.terima(n, 'Penghasilan ' + p.name, 'keluarga') }
         if (q.th % 10 === 0) t.push(`Pernikahanku dengan ${p.name} sudah ${q.th} tahun.`);
-        if (p.rel < 15 && q.hgt < 25 && q.per < 25) { p.alive = false; p.gone = 1; const n = Math.round(Math.max(0, st.money) * .3); st.money -= n; INTI.catat(-n, 'Perceraian', 'keluarga'); KS.fx({ hap: -18 }); t.push(`${p.name} menggugat cerai setelah lama merasa diabaikan. Aku kehilangan ${rp(n)}.`) }
+        if (!INTI.sunyi && p.rel < 15 && q.hgt < 25 && q.per < 25) { p.alive = false; p.gone = 1; const n = abadi ? 0 : Math.round(Math.max(0, st.money) * .3); st.money -= n; INTI.catat(-n, 'Perceraian', 'keluarga'); KS.fx({ hap: -18 }); t.push(`${p.name} menggugat cerai setelah lama merasa diabaikan. ${n ? `Aku kehilangan ${rp(n)}.` : ''}`) }
       }
     }
     // anak
@@ -70,7 +70,7 @@ window.HUB = (function () {
       const k = a.ank;
       if (a.age < 18 && !a.inw) {
         const b = D().biaya[g.biaya]; if (!abadi) { const n = hrg(b[1]); st.money -= n; INTI.catat(-n, 'Kebutuhan ' + a.name, 'keluarga'); ubah(a, b[2]) }
-        ubah(a, k.asuh ? { cer: 1, man: 2, hap: a.rel >= 60 ? 1 : -3 } : { cer: -1, man: 1, hap: -7, rel: -2 }); k.asuh = 0; if (k.les) { ubah(a, { cer: k.les === k.mnt ? 7 : 3, hap: k.les === k.mnt ? 3 : -3 }); k.les = null }
+        ubah(a, k.asuh ? { cer: 1, man: 2, hap: a.rel >= 60 ? 1 : -3 } : sekali ? { cer: -1, man: 1, hap: -7, rel: -2 } : { man: 1, hap: -1 }); k.asuh = 0; if (k.les) { ubah(a, { cer: k.les === k.mnt ? 7 : 3, hap: k.les === k.mnt ? 3 : -3 }); k.les = null }
         if (k.hap < 30) { a.rel = cl(a.rel - 5); t.push(`${a.name} jadi pendiam akhir-akhir ini. Dia butuh perhatianku.`) }
       } else if (a.age >= 18 && !k.l18) {
         k.l18 = 1; if (k.cer >= 55) { a.kul = 4; a.job = 'Mahasiswa'; t.push(`${a.name} diterima kuliah! Nilainya bagus dan dia siap merantau.`) } else kerjaAnak(a, t);
@@ -245,7 +245,7 @@ window.HUB = (function () {
 })();
 
 INTI.daftar({
-  id: 'hubungan',
+  id: 'hubungan', dunia: 'keduanya',
   norm() { HUB.fix() },
   tahun(t) { HUB.tahun(t) },
   relasi() {

@@ -524,7 +524,7 @@ window.KRJ = (function () {
 })();
 
 INTI.daftar({
-  id: 'kerja',
+  id: 'kerja', dunia: 'fana',
   norm(S) {
     if (!S.sertif) S.sertif = []; if (!S.ref) S.ref = []; if (S.kerjaTh == null) S.kerjaTh = S.job ? S.job.y || 0 : 0;
     if (!S.kanal) S.kanal = { subs: 0, vid: 0, views: 0, top: null, cb: 0 };

@@ -102,7 +102,7 @@ window.HBI = (function () {
 })();
 
 INTI.daftar({
-  id: 'hobi', norm() { HBI.fix() }, tahun(t) { HBI.tahun(t) },
+  id: 'hobi', dunia: 'fana', norm() { HBI.fix() }, tahun(t) { HBI.tahun(t) },
   aktivitas(a) { if (a < 6) return ''; HBI.fix(); const k = Object.keys(DATA.hobi.hobi).sort((x, y) => HBI.lv(y) - HBI.lv(x))[0]; return `<div class="sec">Hobi</div>` + KS.item('hbi', 'hub', 'dice', '#fde68a', 'Hobi & karya', HBI.lv(k) ? `${DATA.hobi.hobi[k][0]}: ${HBI.gelar(HBI.lv(k)).toLowerCase()} · ${KS.S.hobi.karya.length} karya` : '11 hobi, komunitas, dan lomba', null, false, true) },
   cari(id) { return HBI.cari(id) },
   bukaOrang(id) { if (!HBI.cari(id) || KS.S.people.some(p => p.id === id)) return false; KS.open(() => HBI.v('org:' + id)); return true },

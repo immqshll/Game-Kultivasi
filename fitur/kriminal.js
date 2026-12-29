@@ -90,7 +90,7 @@ window.KRM = (function () {
   return M;
 })();
 INTI.daftar({
-  id: 'kriminal', norm() { KRM.fix() }, tahun(t) { KRM.tahun(t) },
+  id: 'kriminal', dunia: 'fana', norm() { KRM.fix() }, tahun(t) { KRM.tahun(t) },
   gelap() { KRM.fix(); const g = KS.S.krim; return KS.item('krm', 'hub', 'mask', '#9ca3af', 'Dunia gelap', `${KRM.gelar()} · kecurigaan ${Math.round(g.curiga)}${g.target ? ' · ada rencana berjalan' : ''}`) },
   penjara() { KRM.fix(); return KS.item('krm', 'sel', 'bars', '#d1d5db', 'Kehidupan di penjara', `Sisa ${KS.S.jail} tahun · kegiatan, banding, rencana kabur`, null, false, true) },
   cari(id) { return KRM.cari(id) }, bukaOrang(id) { const g = KS.S.krim; if (!KRM.cari(id)) return false; const x = Object.keys(g.org).find(z => g.org[z].id === id) || id; KS.open(() => KRM.v('org:' + x)); return true },

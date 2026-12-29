@@ -194,6 +194,9 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/sekte.js"></script>
 <script src="data/istana.js"></script>
 <script src="fitur/istana.js"></script>
+<script src="data/panduan.js"></script>
+<script src="data/simpanan.js"></script>
+<script src="fitur/simpanan.js"></script>
 
 <script>
 (function(){try{if(window.CSS&&CSS.supports('color','light-dark(#000, #fff)'))return;const dk=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -769,11 +772,12 @@ function ageUp(quiet){
   if(S.money<0&&S.age>=18){fx({hap:-6});if(S.money<-500e6)t.push('Utangku menumpuk, aku stres berat.')}
   S.assets.forEach(a=>{a.val=Math.round(a.val*(1+R(-6,8)/100));S.money-=a.cost*.02});
   if(S.assets.length)fx({hap:Math.min(6,S.assets.length*2)});
-  petYear(t);iwYear(t);MODS.forEach(m=>m.tahun&&m.tahun(t));goalYear(t);
+  petYear(t);
   if(S.pol!=null&&!S.jail){const p=POL[S.pol];S.money+=p[3];INTI.catat(p[3],'Gaji '+p[0],'gaji');fx({fame:1});t.push(`Gaji sebagai ${p[0]}: ${rp(p[3])}.`)}
   if(E.cur&&E.cur<=3){S.grade=cl(Math.round(S.sma*.7+R(5,30)));if(S.club!=null)fx(CLUBS[S.club][1])}else if(S.club!=null&&!E.cur){t.push(`Masa ekskul ${CLUBS[S.club][0]} berakhir.`);S.club=null}
   if(S.biz&&!window.USH){const r=R(-10,30),pr=Math.round(S.biz.val*r/200);S.money+=pr;S.biz.val=Math.max(1e6,Math.round(S.biz.val*(1+R(-5,12)/100)));t.push(`${S.biz.n} ${pr>=0?'untung':'rugi'} ${rp(Math.abs(pr))}. Nilai usaha ${rp(S.biz.val)}.`)}
   }else immYear(t);
+  iwYear(t);INTI.sunyi=quiet?INTI.sunyi+1:0;INTI.tahun(t);goalYear(t);
   S.hap=cl(S.hap+Math.sign(55-S.hap)*R(0,4));
   if(c.r<2){if(S.age>45)S.hea=cl(S.hea-R(0,S.age>70?7:3));if(S.age>35)S.loo=cl(S.loo-R(0,2))}
   if(S.age<20)S.hea=cl(S.hea+R(0,2));
@@ -910,8 +914,6 @@ const EV=[
  {c:()=>S.pol!=null,h:'Skandal korupsi',i:'money',b:'#fecaca',t:'Seorang pengusaha menyodorkan koper berisi Rp 5 miliar agar proyeknya disetujui.',o:[
    {l:'Terima suap',f:()=>{if(P(.35)){const n=POL[S.pol][0];S.pol=null;S.jail=R(3,8);S.record++;fx({fame:-20,karma:-20});return `KPK menangkapku! Aku kehilangan jabatan ${n} dan dipenjara ${S.jail} tahun.`}fx({money:5e9,karma:-15});return 'Uangnya kuterima diam-diam.'}},
    {l:'Tolak dan laporkan',f:()=>{fx({karma:12,fame:8});return 'Media memujiku sebagai pejabat bersih.'}}]},
- {c:()=>S.age>=25,h:'Reuni sekolah',i:'star',b:'#bfdbfe',t:'Teman-teman lama mengadakan reuni.',o:[
-   {l:'Datang',f:()=>{fx({hap:8});if(P(.3)){const p=person('Teman',P(.5)?'m':'f',S.age);S.people.push(p);return `Aku akrab lagi dengan ${p.name}.`}return 'Kami tertawa mengenang masa lalu.'}},{l:'Tidak datang',f:()=>'Aku sedang sibuk.'}]},
  {c:()=>S.assets.some(a=>a.k==='house'),h:'Kebakaran!',i:'house',b:'#fecaca',t:'Korsleting listrik membakar rumahku.',o:[
    {l:'Padamkan sendiri',f:()=>{if(cv().r>=2||P(.4))return 'Api berhasil dipadamkan.';const i=S.assets.findIndex(a=>a.k==='house');const a=S.assets.splice(i,1)[0];fx({hap:-20});return `${a.n} hangus terbakar.`+(window.RMH?RMH.terbakar(a):'')}},
    {l:'Panggil pemadam',f:()=>{fx({money:-10e6});return 'Pemadam datang cepat. Kerugian Rp 10 jt.'}}]},
@@ -921,8 +923,6 @@ const EV=[
    {l:'Transfer',f:()=>{fx({money:-10e6,hap:-10});return 'Ternyata penipuan.'}},{l:'Tutup telepon',f:()=>'Aku tidak tertipu.'}]},
  {c:()=>S.age>=18&&living().some(p=>p.type==='Teman'),h:'Teman pinjam uang',i:'money',b:'#fde68a',t:'Seorang teman meminjam Rp 20 jt untuk biaya rumah sakit ibunya.',o:[
    {l:'Pinjamkan',f:()=>{fx({money:-20e6,karma:6});if(P(.6)){fx({money:20e6});return 'Dia mengembalikannya tepat waktu dan sangat berterima kasih.'}return 'Dia menghilang tanpa kabar.'}},{l:'Tolak',f:()=>'Aku menolak dengan berat hati.'}]},
- {c:()=>S.age>=6&&S.age<=60,h:'Banjir',i:'house',b:'#bae6fd',t:'Hujan deras semalaman membuat kampungku banjir.',o:[
-   {l:'Bantu evakuasi',f:()=>{fx({karma:8,hea:-3});return 'Aku membantu tetangga mengungsi.'}},{l:'Selamatkan barang sendiri',f:()=>'Barang-barangku aman.'}]},
  {c:()=>S.age>=15&&S.age<=22&&S.sma>=80,h:'Olimpiade sains',i:'book',b:'#bfdbfe',t:'Aku terpilih mewakili Indonesia di olimpiade sains internasional.',o:[
    {l:'Berangkat',f:()=>{if(P(S.sma/130)){fx({fame:10,hap:12});return 'Aku meraih medali emas!'}fx({fame:3});return 'Aku meraih medali perunggu.'}}]},
  {w:'a',c:()=>true,h:'Undangan Ratu Langit',i:'heart',b:'#fbcfe8',t:'Ratu Langit mengundangku ke Perjamuan Persik Seribu Tahun.',o:[
@@ -974,18 +974,15 @@ const EV=[
  {c:()=>cv().r>=1&&S.age>=12&&P(.3),h:'Kultivator tua sekarat',i:'scroll',b:'#e5e7eb',t:'Di tepi jalan, seorang kultivator tua terbaring sekarat dengan kantong penyimpanan di pinggangnya.',o:[
    {l:'Rawat dia sampai akhir',f:()=>{fx({karma:8});const k=ch(['petir','perisai','kabur']);cv().tal[k]+=2;return `Sebelum wafat, dia memberiku 2 ${TAL.find(x=>x[0]===k)[1]} sebagai tanda terima kasih.`}},
    {l:'Ambil kantongnya',f:()=>{fx({karma:-10,stones:Math.round(hasil(L())/2)+30});return 'Aku mengambil kantongnya dan pergi. Hatiku sedikit berat.'}}]},
- {c:()=>S.age>=10&&!S.jail&&P(.25),h:'Banjir',i:'house',b:'#bfdbfe',t:'Hujan deras berhari-hari. Air sungai meluap ke permukiman.',o:[
+ {c:()=>S.age>=6&&!S.jail&&P(.7),h:'Banjir',i:'house',b:'#bfdbfe',t:'Hujan deras berhari-hari. Air sungai meluap ke permukiman.',o:[
    {l:'Bantu evakuasi warga',f:()=>{fx({karma:8,hea:-R(0,6),fame:2});return 'Aku menggendong lansia dan anak-anak ke tempat aman.'}},
-   {l:'Selamatkan barang sendiri',f:()=>{fx({money:-R(1,10)*1e6});return 'Sebagian barangku tetap rusak terendam.'}}]},
+   {l:'Selamatkan barang sendiri',f:()=>{if(S.age<18)return 'Barang-barangku aman di lantai atas.';fx({money:-R(1,10)*1e6});return 'Sebagian barangku tetap rusak terendam.'}}]},
  {c:()=>S.age>=20&&!S.jail&&P(.4),h:'Arisan',i:'money',b:'#bbf7d0',t:'Tetangga mengajakku ikut arisan bulanan.',o:[
    {l:'Ikut (Rp 5 jt)',f:()=>{fx({money:-5e6});if(P(.3)){fx({money:20e6,hap:8});return 'Namaku keluar! Aku menerima Rp 20 jt.'}fx({hap:2});return 'Belum dapat giliran, tapi dapat gosip terbaru.'}},
    {l:'Tidak ikut',f:()=>'Aku memilih menabung sendiri.'}]},
  {c:()=>S.edu.cur===3&&P(.5),h:'Ujian akhir SMA',i:'book',b:'#bfdbfe',t:'Ujian akhir tinggal sebulan lagi.',o:[
    {l:'Belajar mati-matian',f:()=>{fx({sma:R(4,8),hap:-4});return 'Mataku seperti panda, tapi aku siap.'}},
    {l:'Beli bocoran soal',f:()=>{if(P(.5)){fx({sma:1,karma:-6});return 'Bocorannya asli. Nilaiku bagus, tapi aku merasa bersalah.'}fx({karma:-6,hap:-8});return 'Bocorannya palsu! Nilaiku hancur.'}}]},
- {c:()=>S.age>=6&&S.age<=16&&P(.4),h:'Pasar malam',i:'star',b:'#fbcfe8',t:'Pasar malam datang ke kampung, lengkap dengan bianglala dan tong setan.',o:[
-   {l:'Naik bianglala',f:()=>{fx({hap:8});return 'Dari atas, lampu kampung terlihat seperti bintang.'}},
-   {l:'Main lempar gelang',f:()=>{if(P(.3)){fx({hap:10});return 'Aku memenangkan boneka besar!'}fx({hap:3});return 'Tidak dapat apa-apa, tapi seru.'}}]},
  {w:'a',c:()=>P(.3),h:'Hujan bintang jatuh',i:'meteor',b:'#ddd6fe',t:'Ribuan bintang jatuh melintasi Alam Abadi. Konon, intinya bisa menempa tubuh.',o:[
    {l:'Kejar inti bintang',f:()=>{const c=cv();if(P(.5)){c.bxp+=40;let t='Aku menangkap inti bintang dan menyerapnya.';while(c.body<9&&c.bxp>=(c.body+1)*30){c.bxp-=(c.body+1)*30;c.body++;S.life+=10;t+=` Tubuh naik ke ${BODY[c.body]}!`}return t}fx({hea:-R(10,25)});checkDeath();return 'Inti bintang meledak di tanganku.'}},
    {l:'Nikmati pemandangan',f:()=>{fx({hap:10});return 'Langit malam abadi begitu indah.'}}]}, {c:()=>{EP.par=living().find(p=>(p.type==='Ayah'||p.type==='Ibu')&&p.age>=50&&!p.imm);return !!EP.par&&S.age>=20&&!S.jail&&!abd()&&P(.22)},h:'Telepon dari rumah',pp:()=>EP.par,i:'phone',b:'#bfdbfe',t:()=>`${EP.par.name} menelepon dengan suara bergetar: "Nak, ${EP.par.type==='Ayah'?'Ayah':'Ibu'} harus dioperasi. Biayanya Rp 30 jt..."`,o:[
@@ -998,7 +995,7 @@ const EV=[
  {w:'b',c:()=>S.age>=6&&!S.jail&&P(.5),h:'Hujan meteor',i:'meteor',b:'#ddd6fe',t:'Malam ini langit dipenuhi bintang jatuh. Semua orang keluar rumah menengadah.',o:[{l:'Buat permohonan',f:()=>{const k=ch(['hap','hea','loo','sma']);fx({[k]:R(3,6)});return 'Aku memejamkan mata dan berdoa. Entah kenapa hatiku terasa ringan.'}},{l:'Rekam & unggah',f:()=>{fx({fame:R(1,4)});return 'Videoku ditonton ribuan orang.'}},{l:'Serap energi bintang',f:()=>{if(!isC())return 'Aku mencoba "menyerap energi" seperti di komik... tidak terjadi apa-apa.';const g=Math.round(qiGain(1.2));cv().qi+=g;return `Cahaya bintang mengalir ke meridianku. Qi +${big(g)}.`}}]},
  {c:()=>!S.pet&&S.age>=6&&!S.jail&&!abd(),h:'Anak kucing di depan pintu',i:'cat',b:'#fed7aa',t:'Seekor anak kucing kurus mengeong di depan pintu saat hujan deras.',o:[{l:'Pungut dan rawat',f:()=>{const n=ch(PETN);S.pet=n;S.petO={n,k:'kucing',age:0,bond:80,hp:60};fx({hap:8,karma:4});return `Aku menamainya ${n}. Dia langsung tertidur di pangkuanku.`}},{l:'Beri makan saja',f:()=>{fx({karma:2});return 'Aku memberinya ikan. Besoknya dia sudah pergi.'}}]},
  {w:'b',c:()=>{const o=petO();return !!o&&o.hp<60},h:'Hewanku sakit',i:'cross',b:'#fff',t:()=>`${petO().n} lemas dan tidak mau makan sejak kemarin.`,o:[{l:'Bawa ke dokter hewan',f:()=>{const o=petO();if(!o)return 'Hmm.';S.money-=2e6;o.hp=cl(o.hp+40);o.bond=cl(o.bond+10);return `${o.n} disuntik vitamin dan kembali lincah. Biaya Rp 2 jt.`}},{l:'Rawat sendiri',f:()=>{const o=petO();if(!o)return 'Hmm.';if(P(.5)){o.hp=cl(o.hp+15);o.bond=cl(o.bond+8);return `Aku menjaganya semalaman. ${o.n} perlahan membaik.`}o.hp=cl(o.hp-20);fx({hap:-5});return `Kondisi ${o.n} memburuk...`}}]},
- {c:()=>S.age>=5&&S.age<=65&&!S.jail&&!abd()&&P(.6),h:'Pasar malam',i:'star',b:'#fde68a',t:'Ada pasar malam di lapangan dekat rumah. Lampunya berkelap-kelip dan musik dangdut menggema.',o:[{l:'Naik bianglala',f:()=>{fx({hap:6});return 'Dari puncak bianglala, kota terlihat seperti lautan bintang.'}},{l:'Main lempar gelang',f:()=>{if(P(.3)){fx({hap:8});return 'Aku menang boneka beruang raksasa!'}fx({hap:2});return 'Gagal terus, tapi seru.'}},{l:'Jajan sepuasnya',f:()=>{fx({hap:5,hea:-2});return 'Arum manis, sosis bakar, es kelapa... perutku penuh.'}}]},
+ {c:()=>S.age>=5&&S.age<=65&&!S.jail&&P(.7),h:'Pasar malam',i:'star',b:'#fde68a',t:'Ada pasar malam di lapangan dekat rumah. Lampunya berkelap-kelip dan musik dangdut menggema.',o:[{l:'Naik bianglala',f:()=>{fx({hap:6});return 'Dari puncak bianglala, kota terlihat seperti lautan bintang.'}},{l:'Main lempar gelang',f:()=>{if(P(.3)){fx({hap:8});return 'Aku menang boneka beruang raksasa!'}fx({hap:2});return 'Gagal terus, tapi seru.'}},{l:'Jajan sepuasnya',f:()=>{fx({hap:5,hea:-2});return 'Arum manis, sosis bakar, es kelapa... perutku penuh.'}}]},
  {c:()=>S.age>=12&&!S.jail&&!abd()&&P(.5),h:'HP jatuh!',i:'phone',b:'#bfdbfe',t:'HP-ku meluncur dari saku dan layarnya retak seribu.',o:[{l:'Beli HP baru',f:()=>{if(S.age>=18)S.money-=5e6;fx({hap:3});return 'HP baru, semangat baru.'+(S.age>=18?' (Rp 5 jt)':' Orang tuaku yang membelikan.')}},{l:'Pakai saja yang retak',f:()=>{fx({hap:-2});return 'Jempolku sedikit tergores setiap kali mengetik.'}}]},
  {w:'b',c:()=>isC()&&P(.5),h:'Mimpi aneh',i:'yin',b:'#ddd6fe',t:'Dalam mimpi, seorang tua berjubah putih menulis satu huruf kuno di udara lalu lenyap.',o:[{l:'Renungkan hurufnya',f:()=>{const g=Math.round(qiGain(1.5));cv().qi+=g;return `Saat bangun, aku memahami sesuatu. Qi +${big(g)}.`}},{l:'Abaikan',f:()=>'Hanya mimpi... mungkin.'}]},
  {c:()=>S.age>=10&&living().length>=3&&!S.jail&&P(.4),h:'Pesta kejutan',i:'star',b:'#fbcfe8',t:'Saat pulang, lampu rumah mati... lalu "SELAMAT ULANG TAHUN!" Semua orang terdekat berkumpul.',o:[{l:'Terharu, peluk semua',f:()=>{living().forEach(p=>p.rel=cl(p.rel+3));fx({hap:12});return 'Aku meniup lilin dengan mata berkaca-kaca.'}},{l:'Pura-pura biasa saja',f:()=>{fx({hap:6});return 'Aku bilang "ah, repot-repot", padahal senang sekali.'}}]},
@@ -1014,9 +1011,9 @@ const EV=[
  {c:()=>{EP.inv=ch(living().filter(p=>p.type==='Teman'&&p.age>=20&&!p.mar))||null;return !!EP.inv&&!S.jail&&P(.2)},h:'Undangan pernikahan',pp:()=>EP.inv,i:'ring',b:'#fde68a',t:()=>`${EP.inv.name} mengirim undangan pernikahan digital: "Datang ya! Kalau tidak datang, kita putus teman 😤"`,o:[
    {l:'Datang + amplop Rp 1 jt',f:()=>{EP.inv.mar=ch(NM[EP.inv.g==='m'?'f':'m']);EP.inv.rel=cl(EP.inv.rel+10);fx({money:-1e6,hap:6});return `Aku menyanyikan lagu di pelaminan untuk ${EP.inv.name} dan ${EP.inv.mar}. Suaraku fals, semua tertawa.`}},
    {l:'Kirim ucapan saja',f:()=>{EP.inv.mar=ch(NM[EP.inv.g==='m'?'f':'m']);EP.inv.rel=cl(EP.inv.rel-5);return 'Aku mengirim stiker "Selamat menempuh hidup baru".'}}]},
- {c:()=>S.age>=25&&S.age<=70&&!abd()&&!S.jail&&P(.15),h:'Reuni sekolah',i:'star',b:'#bfdbfe',t:'Grup WhatsApp alumni ramai: "REUNI 10 TAHUN! Wajib datang!"',o:[
+ {c:()=>S.age>=25&&S.age<=70&&!S.jail&&P(.7),h:'Reuni sekolah',i:'star',b:'#bfdbfe',t:'Grup WhatsApp alumni ramai: "REUNI 10 TAHUN! Wajib datang!"',o:[
    {l:'Datang',f:()=>{fx({hap:7});if(P(.45)){const p=person('Teman',P(.5)?'m':'f',S.age,{rel:R(45,70)});S.people.push(p);return `Aku bertemu kembali dengan ${p.name}, teman sebangku dulu. Kami bertukar nomor.`}return 'Semua sudah berubah. Ada yang botak, ada yang sukses, ada yang tetap sama.'}},
-   {l:'Malas, pasti cuma pamer',f:()=>'Aku melihat foto-fotonya saja di grup.'}]},
+   {l:'Malas, pasti cuma pamer',f:()=>'Aku melihat foto-fotonya saja di grup.'},{l:'Tidak datang, sedang sibuk',f:()=>'Aku mengirim salam lewat grup dan kembali bekerja.'}]},
  {c:()=>{EP.bd=living().find(p=>(p.type==='Ayah'||p.type==='Ibu')&&!p.imm);return !!EP.bd&&S.age>=12&&!S.jail&&!abd()&&P(.2)},h:'Ulang tahun orang tua',pp:()=>EP.bd,i:'heart',b:'#fbcfe8',t:()=>`Hari ini ${EP.bd.name} berulang tahun ke-${EP.bd.age}.`,o:[
    {l:'Kejutan kue dan makan bersama (Rp 3 jt)',f:()=>{fx({money:-3e6,hap:6});EP.bd.rel=cl(EP.bd.rel+12);return `${EP.bd.name} meniup lilin dengan mata berkaca-kaca. "Kamu ingat juga..."`}},
    {l:'Kirim pesan saja',f:()=>{EP.bd.rel=cl(EP.bd.rel+2);return '"Selamat ulang tahun 🎂" terkirim. Dibalas: "Makasih, Nak. Kapan pulang?"'}}]},
@@ -1121,6 +1118,8 @@ const ACT={
  iwVisit:()=>{const w=iw();if(!w)return;if(!once('iwv'))return;const c=cv();const g=Math.round(qiGain(.6));c.qi+=g;fx({hap:R(5,10)});
    const t=w.civ<1?'Aku berjalan di tanah tandus yang sunyi. Hanya angin dan batu. Suatu hari tempat ini akan hidup.':w.civ<3?ch(['Aku duduk di padang rumput, melihat kawanan binatang roh merumput.','Bunga-bunga liar tumbuh di jejak kakiku.']):ch([`Aku menyamar sebagai pengembara dan makan di kedai kecil. Pemiliknya bercerita tentang "Sang Pencipta" tanpa tahu sedang bicara denganku.`,`Anak-anak menunjuk langit dan berkata langit sedang tersenyum hari ini.`,`Di kuil, kulihat patung diriku — hidungnya terlalu besar.`,`Seorang tua bijak menatapku lama, lalu bersujud tanpa berkata apa-apa.`,`Aku menyaksikan pernikahan dua makhluk kecil. Mereka memohon restu langit, dan aku memberikannya.`]);
    if(w.civ>=3)w.faith=cl(w.faith+3);done('lotus','#bbf7d0',`${t} Qi +${big(g)}.`)},
+ iwMohon:()=>open(iwMohonSheet),
+ iwJawab:i=>{const w=iw();if(!w||w.civ<3||S.done.iwm)return;const e=evIW(iwMohonK()),o=e.o[+i];if(!o)return;S.done.iwm=1;const t=o.f();lastSheet=iwSheet;done(e.i,e.b,t)},
  iwBless:()=>{const w=iw(),c=cv(),cost=iwCost(.1);if(!w||c.stones<cost)return toast('Batu roh kurang');c.stones-=cost;w.faith=cl(w.faith+R(8,15));w.pop=Math.round(w.pop*1.1);iwLog('Sang Pencipta menurunkan hujan cahaya. Panen melimpah di seluruh negeri.');done('star','#fde68a',`Hujan cahaya turun di ${w.n}. Panen melimpah, makhluk bersujud penuh syukur.`)},
 
  pets:()=>petSheet(),
@@ -1272,7 +1271,7 @@ const ACT={
  daoMed:()=>{const d=cv().dao;if(d.k==null||d.lv>=9)return;if(!spend(15))return;d.xp+=6+Math.floor(S.sma/12)+R(0,6);let t=`Aku merenungkan ${DAO[d.k][0]} di puncak gunung.`;while(d.lv<9&&d.xp>=(d.lv+1)*25){d.xp-=(d.lv+1)*25;d.lv++;if(d.k===4)S.life+=20;t+=` Pemahamanku naik: ${DLV[d.lv]}!`}done('yin','#ddd6fe',t)},
  daoReset:()=>{cv().dao={k:null,lv:0,xp:0};done('yin','#e5e7eb','Aku melepaskan pemahaman Dao lamaku dan memulai dari awal.')},
  talMake:k=>{const c=cv(),cost=talC();if(c.stones<cost)return toast('Butuh '+bs(cost));if(!spend(10))return;c.stones-=cost;const nm=TAL.find(x=>x[0]===k)[1];if(P(talP())){const n=c.form>=6?2:1;c.tal[k]+=n;done('scroll','#fde68a',`Kuas rohku menari di atas kertas kuning... ${n} ${nm} jadi!`)}else done('scroll','#e5e7eb','Tinta qi meledak. Jimat gagal dibuat.')},
- help:()=>open(helpSheet),
+ help:k=>open(()=>helpSheet(k)),
  sndT:()=>{try{localStorage.setItem(SNDK,sndOn()?'0':'1')}catch(e){}toast('Suara '+(sndOn()?'nyala':'mati'));menu()},
  autoB:()=>{try{localStorage.setItem(AUTOK,autoB()?'0':'1')}catch(e){}toast('Pertarungan: '+(autoB()?'otomatis':'interaktif'));menu()},
  newGame:()=>{lastSheet=null;creator()},cheat:()=>open(cheatSheet),ach:()=>open(achSheet),prof:()=>open(profSheet),
@@ -1295,9 +1294,9 @@ function usePill(k){const c=cv();if(!(c.pills[k]>0))return;let t='';
   c.pills[k]--;done('pill','#fecaca',t)}
 function closedDoor(){
   if(cv().r<1)return;
-  card(`<div class="pic">${ico('temple','#ddd6fe')}</div><h2>Menutup diri 10 tahun?</h2><p>Aku akan berkultivasi tanpa henti. Tidak ada kejadian acak, pekerjaan tetap berjalan. Pengasingan berhenti lebih awal jika aku siap terobosan.</p><button class="btn" id="y">Mulai pengasingan</button><button class="btn g" id="n">Batal</button>`,ov=>{
+  card(`<div class="pic">${ico('temple','#ddd6fe')}</div><h2>Menutup diri 10 tahun?</h2><p>Aku akan berkultivasi tanpa henti. ${abd()?'Gaji, dupa, dan persembahan murid tetap masuk, dan jabatanku aman. Restu Kaisar hanya berkurang sedikit.':'Tidak ada kejadian acak, pekerjaan tetap berjalan.'} Pengasingan berhenti lebih awal jika aku siap terobosan.</p><button class="btn" id="y">Mulai pengasingan</button><button class="btn g" id="n">Batal</button>`,ov=>{
     ov.querySelector('#n').onclick=()=>{close(ov);if(lastSheet)lastSheet()};
-    ov.querySelector('#y').onclick=()=>{close(ov);const a0=S.age,l0=L();for(let i=0;i<10;i++){ageUp(true);if(!S.alive||ready())break}
+    ov.querySelector('#y').onclick=()=>{close(ov);const a0=S.age,l0=L();INTI.sunyi=0;for(let i=0;i<10;i++){ageUp(true);if(!S.alive||ready())break}INTI.sunyi=0;
       render();if(S.alive){lastSheet=null;say('temple','#ddd6fe','Keluar dari pengasingan',`Setelah ${S.age-a0} tahun, aku keluar dari pengasingan. ${lname(l0)} → ${lname(L())}.`+(ready()?' Aku siap menembus ranah berikutnya!':''),diffChips())}}},true);
 }
 function breakSheet(){
@@ -1317,7 +1316,7 @@ function breakSheet(){
       if(nx===8){ascend();return}
       done('yin',REALM[nx].c,t+`Aku menembus ke ${REALM[nx].n}! Batas umur bertambah ${REALM[nx].life} tahun.`+promo())})},true);
 }
-function ascend(){const c=cv();if(S.ms){addLog(`Aku menyerahkan ${S.ms.n} kepada murid tertuaku.`);S.ms=null}S.club=null;S.world='abadi';c.sect=null;c.srank=0;c.contrib=0;S.job=null;S.edu.cur=null;S.retired=0;S.ill=null;S.jail=0;S.pol=null;c.en=100;S.life=Math.max(S.life,S.age+REALM[8].life);fx({hea:100,hap:30,fame:30});
+function ascend(){const c=cv();if(S.ms){addLog(`Aku menyerahkan ${S.ms.n} kepada murid tertuaku.`);S.ms=null}S.club=null;S.world='abadi';c.sect=null;c.srank=0;c.contrib=0;S.job=null;S.edu.cur=null;S.retired=0;S.ill=null;S.jail=0;S.pol=null;c.en=100;S.life=Math.max(S.life,S.age+REALM[8].life);fx({hea:100,hap:30,fame:30});norm();
   addLog('Langit terbelah. Gerbang Alam Abadi terbuka dan aku naik meninggalkan dunia fana. Kehidupan baruku sebagai abadi dimulai!');save();render();lastSheet=null;
   say('gate','#fff7ae','Naik ke Alam Abadi','Sembilan langit terbuka dan aku melangkah ke Alam Abadi. Dunia baru menanti: sekte abadi, jabatan di Istana Langit, kediaman abadi, murid, alam rahasia surgawi, dan tujuh ranah keabadian sampai Dewa Leluhur Dao. Keluargaku di dunia fana masih bisa kukunjungi.')}
 /* ---------- ekosistem dunia ---------- */
@@ -1417,18 +1416,26 @@ const iwC=()=>{const w=iw();if(!w)return 1;return 1+iwZ('mount')*.04+iwZ('star')
 const iwCost=m=>Math.max(100,Math.round(biaya(L())*m*10));
 const iwZMax=()=>Math.min(5,Math.ceil(iw().lv/2));
 function iwLog(t){const w=iw();w.log.unshift({a:S.age,t});w.log=w.log.slice(0,10)}
+/* daya tampung Dunia Kecil: naik 8 kali lipat tiap tingkat, supaya jumlah makhluk tidak tumbuh tanpa akhir */
+const iwMuat=()=>Math.round(1e5*8**iw().lv);
 function iwYear(t){const w=iw();if(!w)return;const c=cv();w.age++;
   const hb=iwZ('herb')*2;if(hb){c.herbs+=hb}
   const st=iwZ('beast')?Math.round(hasil(L())*.2*iwZ('beast')):0;if(st)c.stones+=st;
   if(iwZ('sea'))fx({hea:iwZ('sea')*2});
   const grow=(w.laws.includes('hidup')?2:1)*(1+iwZ('beast')*.3+iwZ('city')*.5);
   if(w.civ<CIV.length-1&&w.civ<w.lv+1&&P(cl(.12*grow+(w.civ>=4&&iwZ('city')?.1:0),0,.8))){w.civ++;const m=['Lumut dan rumput pertama tumbuh di tanah tandus duniaku.','Binatang-binatang pertama lahir dan berlarian di padang rumput.','Makhluk berakal pertama muncul. Mereka membuat api dan menyembah langit.','Suku-suku bersatu membangun desa dan sawah di tepi sungai.','Sebuah kerajaan berdiri. Rajanya bersumpah setia kepada "Sang Pencipta" — aku.','Makhluk di duniaku mulai berkultivasi! Mereka menamai jalan itu dengan namaku.','Peradaban di duniaku melahirkan abadi pertamanya.'][w.civ-1];iwLog(m);t.push('🌏 '+w.n+': '+m)}
-  if(w.civ>=1)w.pop=Math.round(Math.max(w.pop,10)*(1+.05*grow+R(0,5)/100)*(w.civ>=3?1.08:1));
+  if(w.civ>=1){const mx=iwMuat();if(!Number.isFinite(w.pop))w.pop=mx;if(w.pop<mx)w.pop=Math.min(mx,Math.round(Math.max(w.pop,10)*(1+.05*grow+R(0,5)/100)*(w.civ>=3?1.08:1)))}
   if(w.civ>=3){w.faith=cl(w.faith+(iwZ('city')?R(1,3):R(0,2))*(w.laws.includes('takdir')?2:1)-(w.neg?3:0));if(w.faith>=60)fx({karma:1})}
   w.neg=0;
   if(w.civ>=3&&P(.35))iwLog(ch([`Para makhluk mengadakan festival panen dan memanjatkan doa kepadaku.`,`Seorang penyair di duniaku menulis kitab tentang "Langit yang Bernapas".`,`Dua kerajaan kecil berdamai setelah melihat pertanda di langit.`,`Anak-anak di duniaku bermain di bawah pohon raksasa yang kutanam.`,`Para makhluk membangun kuil berbentuk wajahku di puncak gunung.`,`Seekor binatang roh di duniaku naik tingkat dan mengaum ke langit.`]));
-  if(w.civ>=3&&P(.18))Q.push(evIW())}
-function evIW(){const w=iw(),k=R(0,3);
+}
+/* Permohonan makhluk: satu per tahun, dibuka dari menu Dunia Kecil. Isinya tetap sepanjang tahun itu. */
+const iwMohonK=()=>Math.floor(INTI.acak('mohon'+iw().n+S.age)()*4);
+function iwMohonSheet(){const w=iw();if(!w)return iwSheet();const back=()=>open(iwSheet);
+  if(w.civ<3)return sheet('Permohonan makhluk','<p class="story">Belum ada makhluk yang bisa berdoa. Tunggu sampai peradaban mereka mengenal desa.</p>',null,back);
+  if(S.done.iwm)return sheet('Permohonan makhluk','<p class="story">Permohonan tahun ini sudah kujawab. Yang berikutnya datang tahun depan.</p>',null,back);
+  const e=evIW(iwMohonK());sheet('Permohonan makhluk',`<div class="wcard"><b>${esc(e.h)}</b><p class="story">${esc(e.t)}</p></div><p class="sub">Pilih satu jawaban. Tidak menjawab juga boleh, tanpa akibat.</p>`+e.o.map((o,i)=>item('iwJawab',i,e.i,e.b,o.l,'')).join(''),null,back)}
+function evIW(k){const w=iw();
   if(k===0)return{w:'b',h:'Doa dari dunia kecil',i:'lotus',b:'#bbf7d0',t:`Kemarau melanda ${w.n}. Ribuan makhluk berlutut memohon hujan kepadaku.`,o:[{l:'Turunkan hujan (qi)',f:()=>{const c=cv();c.qi=Math.max(0,c.qi-Math.round(need(L())*.05));w.faith=cl(w.faith+12);iwLog('Sang Pencipta menurunkan hujan. Para makhluk menangis bahagia.');return 'Aku mengalirkan qi menjadi hujan. Kepercayaan makhluk melonjak.'}},{l:'Biarkan mereka belajar',f:()=>{w.faith=cl(w.faith-6);w.neg=1;iwLog('Langit diam. Sebagian makhluk mulai meragukan Sang Pencipta.');return 'Aku diam saja. Sebagian makhluk mulai ragu padaku.'}}]};
   if(k===1)return{w:'b',h:'Penyusup di dunia kecil',i:'skull',b:'#fecaca',t:`Seberkas qi iblis dari luar menyusup ke ${w.n} dan menyerang desa-desa.`,o:[{l:'Hancurkan sendiri',f:()=>{fx({hea:-R(0,8)});w.faith=cl(w.faith+10);iwLog('Sang Pencipta turun tangan dan memusnahkan iblis penyusup.');return 'Satu jentikan jari, iblis itu lenyap. Para makhluk bersorak.'}},{l:'Biarkan para pahlawan mereka',f:()=>{if(P(.5+w.civ*.05)){w.faith=cl(w.faith+4);iwLog('Para pahlawan dunia kecil mengalahkan iblis penyusup!');return 'Pahlawan-pahlawan kecil itu menang. Aku bangga.'}w.pop=Math.round(w.pop*.8);iwLog('Iblis penyusup menghancurkan beberapa kota sebelum lenyap.');return 'Iblis itu menghancurkan beberapa kota sebelum lenyap. Duniaku berduka.'}}]};
   if(k===2)return{w:'b',h:'Jenius lahir',i:'star',b:'#fde68a',t:`Di ${w.n} lahir seorang anak jenius yang bisa merasakan kehadiranku.`,o:[{l:'Jadikan murid',f:()=>{const c=cv();c.qi+=Math.round(need(L())*.04);w.faith=cl(w.faith+6);iwLog('Sang Pencipta mengangkat seorang anak jenius menjadi utusannya.');return 'Aku mengajarinya lewat mimpi. Mengajar juga membuatku memahami Dao lebih dalam.'}},{l:'Berkati diam-diam',f:()=>{w.civ=Math.min(CIV.length-1,w.civ+(P(.3)?1:0));return 'Anak itu tumbuh menjadi pemimpin bijak yang memajukan peradaban.'}}]};
@@ -1456,8 +1463,9 @@ function iwSvg(){const w=iw(),u='w'+(UID++),z=k=>iwZ(k),R2=Math.min(1,.55+w.lv*.
 function iwSheet(){const c=cv(),w=iw();
   if(!w){const ok=c.r>=IWR,cost=iwCost(.4);return sheet('Dunia Kecil',`<p class="sub">Kultivator tingkat tinggi bisa membuka sebuah dunia kecil di dalam dantian, lengkap dengan langit, tanah, dan makhluk hidup. Dunia itu tumbuh bersamamu.</p><p class="sub">Syarat: ranah <b>${REALM[IWR].n}</b>${ok?' ✔':` (sekarang ${REALM[c.r].n})`} · ${big(cost)} batu roh.</p>`+item('iwMake','','gate','#ddd6fe','Ciptakan dunia kecil',ok?`${big(cost)} batu roh · peluang berhasil ${Math.round(iwMakeP()*100)}%`:'Ranah belum cukup',null,!ok||c.stones<cost,ok&&c.stones>=cost),null,SUB.main)}
   const mx=Math.min(12,c.r-IWR+2+(abd()?2:0)),gc=iwCost(.5*w.lv*(w.laws.includes('ruang')?.7:1));
-  let h=`<div class="iw scene">${iwSvg()}</div><div class="grid2"><div>Tingkat dunia<b>${w.lv}/${Math.max(mx,w.lv)}</b></div><div>Peradaban<b>${CIV[w.civ]}</b></div><div>Makhluk<b>${w.pop?big(w.pop):'-'}</b></div><div>Usia dunia<b>${w.age} th</b></div><div>Kultivasi<b>×${iwQ().toFixed(2)}</b></div><div>Tempur<b>×${iwC().toFixed(2)}</b></div></div>${wbar('Kepercayaan makhluk',w.faith,'#facc15')}`;
+  let h=`<div class="iw scene">${iwSvg()}</div><div class="grid2"><div>Tingkat dunia<b>${w.lv}/${Math.max(mx,w.lv)}</b></div><div>Peradaban<b>${CIV[w.civ]}</b></div><div>Makhluk<b>${w.pop?big(w.pop)+(w.pop>=iwMuat()?' (penuh)':''):'-'}</b></div><div>Usia dunia<b>${w.age} th</b></div><div>Kultivasi<b>×${iwQ().toFixed(2)}</b></div><div>Tempur<b>×${iwC().toFixed(2)}</b></div></div>${wbar('Kepercayaan makhluk',w.faith,'#facc15')}`;
   h+=item('iwGrow','','gate','#ddd6fe','Perluas dunia',w.lv>=mx?'Batas ranahmu saat ini':`${big(gc)} batu roh · peluang ${Math.round(cl(.7-w.lv*.03,.3,.9)*100)}%`,null,w.lv>=mx||c.stones<gc)+item('iwVisit','','lotus','#bbf7d0','Turun mengunjungi duniaku','Sekali setahun · lihat kehidupan makhluk',null,!!S.done.iwv)+item('iwBless','','star','#fde68a','Turunkan berkah',`${big(iwCost(.1))} batu roh · kepercayaan ↑`,null,w.civ<3||c.stones<iwCost(.1));
+  h+=item('iwMohon','','lotus','#bbf7d0','Permohonan makhluk',w.civ<3?'Terbuka saat peradaban mengenal desa':S.done.iwm?'Sudah dijawab tahun ini':evIW(iwMohonK()).h,null,false,w.civ>=3&&!S.done.iwm);
   h+=`<div class="sec">Zona (maks tingkat ${iwZMax()})</div>`+ZONE.map(([k,n,ic,bg,d])=>{const v=w.z[k]||0,lock=(k==='river'&&!w.laws.includes('waktu'))||(k==='star'&&w.lv<6),cost=iwCost(.15*(v+1));return item('iwZone',k,ic,bg,`${n}${v?' Tk '+v:''}`,lock?(k==='river'?'Butuh Hukum Waktu':'Butuh dunia tingkat 6'):`${d} · ${big(cost)} batu roh`,null,lock||v>=iwZMax()||c.stones<cost)}).join('');
   h+=`<div class="sec">Hukum dunia</div>`+LAWS.map(([k,n,d,need],i)=>{const has=w.laws.includes(k),cost=iwCost(.3*(i+1));return item('iwLaw',k,'yin',has?'#bbf7d0':'#ddd6fe',(has?'✅ ':'')+n,has?d:`${d} · butuh dunia tingkat ${need} · ${big(cost)} batu roh`,null,has||w.lv<need||c.stones<cost)}).join('');
   h+=`<div class="sec">Catatan sejarah dunia</div>`+(w.log.length?w.log.map(x=>`<p class="story"><b>Umur ${x.a}</b> · ${esc(x.t)}</p>`).join(''):'<p class="sub">Dunia ini masih sunyi.</p>');
@@ -1635,7 +1643,7 @@ function deathStory(){scanBio();const b=S.bio.slice(-6);return `<div class="sec"
 function deathScreen(){
   ovs.innerHTML='';lastSheet=null;
   const kids=S.people.filter(p=>p.alive&&p.type==='Anak');const A=S.asc;
-  card(`<div class="pic">${A?ico('gate','#fff7ae'):ico('skull','#d1d5db')}</div><h2>${A?'Naik ke Alam Abadi':'Beristirahat dengan tenang'}</h2><p>${esc(S.name)} ${esc(S.sur)} ${A?'mencapai keabadian':'meninggal'} di usia ${S.age}.</p><div class="mini"><span>Harta ${rp(S.money)}</span><span>${esc(lname(L()))}</span><span>Karma ${S.karma}%</span><span>Ketenaran ${S.fame}%</span><span>Legenda ${cv().legends.length}/6</span></div>${deathStory()}`+
+  card(`<div class="pic">${A?ico('gate','#fff7ae'):ico('skull','#d1d5db')}</div><h2>${A?'Naik ke Alam Abadi':'Beristirahat dengan tenang'}</h2><p>${esc(S.name)} ${esc(S.sur)} ${A?'mencapai keabadian':'meninggal'} di usia ${S.age}.</p><div class="mini"><span>Harta ${rp(S.money)}</span><span>${esc(lname(L()))}</span><span>Karma ${S.karma}%</span><span>Ketenaran ${S.fame}%</span><span>Legenda ${cv().legends.length}/12</span></div>${deathStory()}`+
    kids.map(k=>`<button class="btn" data-k="${k.id}">Lanjut sebagai ${esc(k.name)} (${k.age} th)</button>`).join('')+`<button class="btn r" data-n>Hidup baru</button>`+(S.cheat.used&&!A?`<button class="btn g" data-rv>Cheat: Hidupkan kembali</button>`:'')+`<button class="btn g" data-ch>Kode cheat</button>`,
    ov=>{ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{close(ov);ACT.inherit(b.dataset.k)});ov.querySelector('[data-n]').onclick=()=>{close(ov);creator()};const rv=ov.querySelector('[data-rv]');if(rv)rv.onclick=()=>{close(ov);revive()};ov.querySelector('[data-ch]').onclick=()=>{close(ov);open(cheatSheet)}},true);
 }
@@ -1743,17 +1751,10 @@ function profSheet(){scanBio();const c=cv(),E=S.edu;sheet('Profil',`<div style="
  <div class="sec">Kultivasi lanjutan</div><div class="grid2"><div>Tempa tubuh<b>${BODY[c.body]}</b></div><div>Dao<b>${c.dao.k!=null?DAO[c.dao.k][0]:'-'}</b></div><div>Pemahaman<b>${DLV[c.dao.lv]}</b></div><div>Formasi<b>Tk ${c.form}</b></div><div>Alkimia<b>Tk ${c.alch}</b></div><div>Jimat<b>${c.tal.petir+c.tal.perisai+c.tal.kabur}</b></div><div>Legenda tumbang<b>${c.legends.length}</b></div><div>Binatang roh<b>${c.beast?esc(c.beast.n):'-'}</b></div></div>
  <div class="sec">Statistik</div><div class="grid2"><div>Menang tarung<b>${S.st.win}</b></div><div>Kalah<b>${S.st.lose}</b></div><div>Kabur<b>${S.st.flee}</b></div><div>Terobosan ranah<b>${S.st.brk}</b></div><div>Orang terdekat<b>${living().length}</b></div><div>Peringkat Langit<b>${S.lad<=20?'#'+S.lad:'-'}</b></div><div>Negara<b>${CTRY[S.country][0]}</b></div><div>Sekte sendiri<b>${S.ms?esc(S.ms.n):'-'}</b></div></div>
  <div class="sec">Biografi · momen penting</div>${S.bio.length?S.bio.slice().reverse().slice(0,50).map(b=>`<p class="sub" style="margin:5px 0"><b style="color:var(--red)">Umur ${b.a}</b> · ${esc(b.t)}</p>`).join(''):'<p class="sub">Belum ada.</p>'}`)}
-function slotSheet(){let h='';for(let i=0;i<3;i++){let d=null;try{d=JSON.parse(localStorage.getItem(KEY+'-slot'+i))}catch(e){}const info=d?`${d.s.name} ${d.s.sur} · umur ${d.s.age} · ${lname(d.s.cv.r>=1?(d.s.cv.r-1)*9+d.s.cv.s:0)} · ${d.t}`:'Kosong';h+=`<div class="sec">Slot ${i+1}</div><p class="sub">${esc(info)}</p>`+item('slotSave',i,'scroll','#bbf7d0','Simpan di sini','Menimpa isi slot')+item('slotLoad',i,'book','#bfdbfe','Muat slot ini','Kehidupan sekarang diganti',null,!d)}sheet('Slot Simpanan',h)}
+function slotSheet(){let h='';for(let i=0;i<3;i++){let d=null;try{d=JSON.parse(localStorage.getItem(KEY+'-slot'+i))}catch(e){}const info=d?`${d.s.name} ${d.s.sur} · umur ${d.s.age} · ${lname(d.s.cv.r>=1?(d.s.cv.r-1)*9+d.s.cv.s:0)} · ${d.t}`:'Kosong';h+=`<div class="sec">Slot ${i+1}</div><p class="sub">${esc(info)}</p>`+item('slotSave',i,'scroll','#bbf7d0','Simpan di sini','Menimpa isi slot')+item('slotLoad',i,'book','#bfdbfe','Muat slot ini','Kehidupan sekarang diganti',null,!d)}sheet('Slot Simpanan',h+INTI.html('simpanan'),null,()=>open(menu))}
 function histSheet(){let h=[];try{h=JSON.parse(localStorage.getItem(HKEY))||[]}catch(e){}sheet('Aula Leluhur',h.length?h.map(x=>`<div class="yr" style="margin:8px 0"><h3>${esc(x.n)} · generasi ${x.g}</h3><p>Wafat umur ${x.a} karena ${esc(x.why||'-')} · ${esc(x.r)} · ${x.w==='abadi'?'Alam Abadi':'dunia fana'} · harta ${rp(x.m)}</p></div>`).join(''):'<p class="sub">Belum ada leluhur yang tercatat.</p>')}
 const HELPK='kehidupan-kultivasi-help';
-function helpSheet(){sheet('Cara Bermain',`<div class="help">
-<h3>Dasar</h3><p>Tekan tombol merah <b>UMUR</b> untuk menjalani satu tahun. Setiap tahun muncul kejadian acak, pesan dari orang terdekat, dan berita dunia.</p>
-<p>Tab bawah: <b>Karier</b> (sekolah, kerja, politik), <b>Aset</b> (barang, investasi, bisnis), <b>Relasi</b> (keluarga, teman, pasangan), <b>Aktivitas</b> (hobi, kesehatan, liburan, kejahatan).</p>
-<h3>Kultivasi</h3><p>Akar roh diuji di umur 6. Ketuk panel hitam berlambang yin-yang untuk bermeditasi, bergabung dengan sekte, menjelajah alam rahasia, menempa tubuh, memahami Dao, membuat pil dan jimat.</p>
-<p>Saat qi penuh di tahap 9, lakukan <b>terobosan</b> ke ranah berikutnya. Mulai Inti Emas, petir kesengsaraan turun. Capai Abadi Sejati untuk naik ke <b>Alam Abadi</b>. Permainan terus berlanjut sampai Dewa Leluhur Dao.</p>
-<h3>Pertarungan</h3><p>Pilih Serang, Jurus, Bertahan (serangan balik ×1,5), Pil, Jimat, atau Kabur. Tempa tubuh menambah HP, binatang roh ikut menyerang. Mode otomatis bisa diatur di Menu.</p>
-<h3>Tips</h3><p>Energi kultivasi terisi 100 setiap tahun, jadi pakai habis sebelum menekan UMUR. Batas umur bertambah setiap naik ranah. Jaga hubungan dengan ngobrol dan menghabiskan waktu bersama. Saat meninggal, kamu bisa lanjut sebagai anakmu.</p>
-<h3>Cheat</h3><p>Menu → Cheat. Daftar kodenya ada di sana.</p></div>`)}
+function helpSheet(k){const P=DATA.panduan,x=P.find(p=>p[0]===k);if(x)return sheet(x[1],`<div class="help">${x[4]}</div>`,null,()=>open(()=>helpSheet()));sheet('Cara Bermain','<p class="sub">Pilih bab yang ingin dibaca.</p>'+P.map(p=>item('help',p[0],p[2],p[3],p[1],'')).join(''),null,()=>open(menu))}
 function menu(){
   sheet('Menu',item('prof','','star','#bfdbfe','Profil','Semua statistik hidupku')+item('world','','mount','#bbf7d0','Keadaan Dunia','Ekonomi, ekosistem roh, kekuatan sekte')+item('goals','','star','#fde68a','Impian Hidup',`${GOALS.filter(g=>(S.goals||{})[g[0]]!=null).length}/${GOALS.length} tercapai`)+item('ach','','crown','#fde68a','Pencapaian',`${ACH.filter(a=>ACH0[a[0]]).length}/${ACH.length} terbuka`)+item('help','','book','#bfdbfe','Cara bermain','Panduan singkat')+item('sndT','','music','#bbf7d0','Suara: '+(sndOn()?'Nyala':'Mati'),'Efek suara sederhana')+item('autoB','','sword','#fecaca','Mode pertarungan: '+(autoB()?'Otomatis':'Interaktif'),'Ketuk untuk mengganti')+item('slots','','scroll','#bfdbfe','Slot simpanan','Simpan & muat 3 kehidupan')+item('hist','','temple','#ddd6fe','Aula Leluhur','Silsilah kehidupan sebelumnya')+item('cheat','','yin','#bbf7d0','Cheat','Masukkan kode rahasia')+item('newGame','','skull','#fecaca','Hidup baru','Kehidupan sekarang akan hilang')+`<p class="sub">Progres tersimpan otomatis di perangkat ini.</p>`);
 }
@@ -1764,7 +1765,7 @@ $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();

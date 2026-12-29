@@ -17,10 +17,10 @@ window.IST = (function () {
   M.iblis = () => Math.round(KS.base(KS.L()) * 1.5);
   M.murid = () => (S().disc || []).map((n, i) => [i + n, G().mur[i + n]]).filter(x => x[1]);
   M.tahun = t => {
-    M.fix(); const st = S(), g = G(); if (st.world !== 'abadi') return; g.restu = cl(g.restu - 3); if (g.dupa) { const n = Math.round(KS.hasil(KS.L()) * .05 * Math.min(200, g.dupa)); C().stones += n; t.push(`Dupa dari kuil-kuil di dunia fana menjadi ${KS.bs(n)}.`) }
-    Object.values(g.org).forEach(p => { p.age++; if (p.rel > 50) p.rel-- }); if (g.org.saing.rel < 15) { g.restu = cl(g.restu - 4); t.push(`${g.org.saing.name} berbisik di telinga Kaisar. Restu Kaisar padaku berkurang.`) }
-    if (st.post != null && g.restu < Math.max(0, D().restu[st.post] - 25)) { const a = P()[st.post][0]; st.post = st.post > 0 ? st.post - 1 : null; g.riw.unshift({ a: st.age, t: 'Diturunkan dari ' + a }); t.push(`Kaisar Langit kecewa. Aku diturunkan dari jabatan ${a}${st.post != null ? ' menjadi ' + P()[st.post][0] : ''}.`) }
-    M.murid().forEach(([, m]) => { m.rel = cl(m.rel - 3) });
+    M.fix(); const st = S(), g = G(); if (st.world !== 'abadi') return; const sekali = INTI.sunyi <= 1; if (sekali) g.restu = cl(g.restu - 3); if (g.dupa) { const n = Math.round(KS.hasil(KS.L()) * .05 * Math.min(200, g.dupa)); C().stones += n; t.push(`Dupa dari kuil-kuil di dunia fana menjadi ${KS.bs(n)}.`) }
+    Object.values(g.org).forEach(p => { p.age++; if (sekali && p.rel > 50) p.rel-- }); if (!INTI.sunyi && g.org.saing.rel < 15) { g.restu = cl(g.restu - 4); t.push(`${g.org.saing.name} berbisik di telinga Kaisar. Restu Kaisar padaku berkurang.`) }
+    if (!INTI.sunyi && st.post != null && g.restu < Math.max(0, D().restu[st.post] - 25)) { const a = P()[st.post][0]; st.post = st.post > 0 ? st.post - 1 : null; g.riw.unshift({ a: st.age, t: 'Diturunkan dari ' + a }); t.push(`Kaisar Langit kecewa. Aku diturunkan dari jabatan ${a}${st.post != null ? ' menjadi ' + P()[st.post][0] : ''}.`) }
+    if (sekali) M.murid().forEach(([, m]) => { m.rel = cl(m.rel - 3) });
   };
   M.syarat = i => { const g = G(), p = P()[i]; return [[KS.REALM[p[1]].n, C().r >= p[1]], [`Jasa ${D().jasa[i]}`, g.jasa >= D().jasa[i]], [`Restu ${D().restu[i]}`, g.restu >= D().restu[i]]] };
 
@@ -62,7 +62,7 @@ window.IST = (function () {
   return M;
 })();
 INTI.daftar({
-  id: 'istana', norm() { IST.fix() }, tahun(t) { IST.tahun(t) },
+  id: 'istana', dunia: 'abadi', norm() { IST.fix() }, tahun(t) { IST.tahun(t) },
   istana() { IST.fix(); const s = KS.S, g = s.istana; return KS.item('ist', 'hub', 'crown', '#fde68a', 'Istana Langit', `${s.post != null ? KS.POSTS[s.post][0] : 'Tanpa jabatan'} · restu ${Math.round(g.restu)} · jasa ${g.jasa}`, null, false, true) },
   cari(id) { return IST.cari(id) }, bukaOrang(id) { const o = KS.S.istana && KS.S.istana.org, x = o && Object.keys(o).find(z => o[z].id === id); if (!x) return false; KS.open(() => IST.v('org:' + x)); return true },
   act: { ist: r => KS.open(() => IST.v(r)), is: v => { const [a, ...x] = v.split('|'); IST.a[a] && IST.a[a](...x) } }

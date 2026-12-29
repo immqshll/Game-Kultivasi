@@ -658,7 +658,7 @@ window.SKL = (function () {
 })();
 
 INTI.daftar({
-  id: 'sekolah',
+  id: 'sekolah', dunia: 'fana',
   norm(S) {
     if (!S.rapor) S.rapor = []; if (!S.prestasi) S.prestasi = []; if (!S.alumni) S.alumni = []; if (S.bukuTot == null) S.bukuTot = 0;
     if (!SKL._club) { SKL._club = 1; DATA.sekolah.clubBaru.forEach(c => { if (!KS.CLUBS.some(x => x[0] === c[0])) KS.CLUBS.push(c) }) }

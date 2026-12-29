@@ -245,7 +245,7 @@ window.BLJ = (function () {
 })();
 
 INTI.daftar({
-  id: 'belanja',
+  id: 'belanja', dunia: 'fana',
   norm() { BLJ.fix() },
   tahun(t) { BLJ.tahun(t) },
   aset() {

@@ -78,7 +78,7 @@ window.PLT = (function () {
   return M;
 })();
 INTI.daftar({
-  id: 'politik', norm() { PLT.fix() }, tahun(t) { PLT.tahun(t) },
+  id: 'politik', dunia: 'fana', norm() { PLT.fix() }, tahun(t) { PLT.tahun(t) },
   kantor() { const s = KS.S; if (s.age < 17 || s.jail) return ''; PLT.fix(); const j = s.politik.jab; return `<div class="sec">Politik</div>` + KS.item('plt', 'hub', 'crown', '#fde68a', j ? KS.POL[j.p][0] : 'Politik', j ? `Kepuasan ${Math.round(j.setuju)}% · tahun ${j.th + 1}/5` : `Elektabilitas ${PLT.eks()} · partai, kampanye, pemilihan`, null, false, !!j) },
   cari(id) { return PLT.cari(id) }, bukaOrang(id) { const o = KS.S.politik && KS.S.politik.org, x = o && Object.keys(o).find(z => o[z].id === id); if (!x) return false; KS.open(() => PLT.v('org:' + x)); return true },
   act: { plt: r => KS.open(() => PLT.v(r)), pl: v => { const [a, ...x] = v.split('|'); PLT.a[a] && PLT.a[a](...x) } }

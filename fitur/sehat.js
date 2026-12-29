@@ -26,6 +26,7 @@ window.SHT = (function () {
     // penyakit dari peristiwa lama masuk ke daftar; yang sudah disembuhkan pil atau cheat dikeluarkan
     if (st.ill && !g.peny.some(p => p.n === st.ill)) { if (D().penyakit[st.ill]) g.peny.push({ n: st.ill, tkt: 1, tahu: 1, pul: 0, ter: null, a: st.age }) }
     else if (!st.ill && g.peny.some(p => p.tahu && p.sync)) g.peny = g.peny.filter(p => !(p.tahu && p.sync));
+    if (st.world === 'abadi') g.peny = [];
     H.selaras();
   };
   H.selaras = () => { const g = G(), p = g.peny.find(x => x.tahu); S().ill = p ? p.n : S().ill && D().penyakit[S().ill] ? null : S().ill; g.peny.forEach(x => { x.sync = x.tahu ? 1 : 0 }) };
@@ -134,7 +135,7 @@ window.SHT = (function () {
 })();
 
 INTI.daftar({
-  id: 'sehat', norm() { SHT.fix() }, tahun(t) { SHT.tahun(t) },
+  id: 'sehat', dunia: 'fana', norm() { SHT.fix() }, tahun(t) { SHT.tahun(t) },
   aktivitas(a) { if (a < 6) return ''; SHT.fix(); const g = KS.S.sehat; return `<div class="sec">Kesehatan</div>` + KS.item('sht', 'hub', 'cross', '#fff', 'Kesehatan', `Kebugaran ${SHT.kebugaran()} · ${KS.S.ill ? 'sakit: ' + KS.S.ill : g.peny.length ? 'ada gejala aneh' : 'latihan, pola hidup, dokter'}`, null, false, true) },
   cari(id) { return SHT.cari(id) },
   bukaOrang(id) { const g = KS.S.sehat, k = g && g.org && Object.keys(g.org).find(k => g.org[k].id === id); if (!k) return false; KS.open(() => SHT.v('org:' + k)); return true },

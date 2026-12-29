@@ -25,6 +25,7 @@ window.UANG = (function () {
     if (!st.uang) st.uang = {};
     const g = st.uang;
     if (g.tab == null) g.tab = 0; if (!g.dep) g.dep = []; if (!g.pin) g.pin = []; if (!g.kk) g.kk = { aktif: 0, limit: 0, tagihan: 0, talang: 1 };
+    if (st.world === 'abadi' && (g.pin.length || g.kk.tagihan || g.kk.aktif)) { g.pin = []; g.kk.tagihan = 0; g.kk.aktif = 0 } // utang dunia fana ditinggalkan saat naik
     if (g.skor == null) g.skor = st.money < 0 ? 520 : 600; if (!g.sh) g.sh = {}; if (!g.ps) g.ps = {};
     D().saham.forEach(s => { if (!g.ps[s[0]]) g.ps[s[0]] = { h: Math.round(s[3] * ep() / 5) * 5, hist: [], mom: (INTI.acak('mom' + s[0] + st.age)() * 2 - 1) * s[4] } });
     if (!g.emas) g.emas = { g: 0, h: Math.round(D().emas * ep()) };
@@ -94,7 +95,7 @@ window.UANG = (function () {
   U.dana = () => Math.max(0, S().money) + Math.max(0, G().tab);
   /* ---------- akhir tahun ---------- */
   U.tahun = t => {
-    U.fix(); const st = S(), g = G(), skor0 = g.skor, abadi = st.world === 'abadi'; if (abadi) { if (g.pin.length || g.kk.tagihan) { g.pin = []; g.kk.tagihan = 0; g.kk.aktif = 0; t.push('Semua urusan utang di dunia fana kutinggalkan.') } return }
+    U.fix(); const st = S(), g = G(), skor0 = g.skor, abadi = st.world === 'abadi';
     // pajak penghasilan
     if (!abadi && st.age >= 18) {
       const dasar = g.cur.dasar != null ? g.cur.dasar : U.kenaPajak(), pj = U.pajak(dasar);
@@ -386,7 +387,7 @@ window.UANG = (function () {
 })();
 
 INTI.daftar({
-  id: 'uang',
+  id: 'uang', dunia: 'fana',
   norm(S) { UANG.fix() },
   tahun(t) { UANG.tahun(t) },
   aset() {

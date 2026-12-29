@@ -294,7 +294,7 @@ window.RMH = (function () {
 })();
 
 INTI.daftar({
-  id: 'rumah',
+  id: 'rumah', dunia: 'fana',
   norm() { RMH.fix() },
   tahun(t) { RMH.tahun(t) },
   aset() {

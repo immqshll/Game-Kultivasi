@@ -13,9 +13,15 @@ window.INTI = (function () {
   const I = {};
 
   /* ---------- registri modul ----------
-     Bentuk modul: { id, norm(S), tahun(t), act:{...}, aktivitas(umur)->html,
+     Bentuk modul: { id, dunia:'fana'|'abadi'|'keduanya', norm(S), tahun(t), act:{...}, aktivitas(umur)->html,
                      profil(p)->html, aksiOrang(p)->html, rel(p,k)->teks tambahan } */
   I.daftar = m => { MODS.push(m); return m };
+  /* Pergantian tahun. Tiap modul punya penanda dunia: 'fana', 'abadi', atau 'keduanya'. Tanpa penanda dianggap 'fana'.
+     I.sunyi = tahun ke berapa dalam pengasingan (0 = tidak sedang mengasingkan diri). Modul memakainya supaya
+     penurunan tahunan dihitung sekali saja untuk seluruh pengasingan: if (INTI.sunyi <= 1) ... */
+  I.sunyi = 0;
+  I.berlaku = m => { const d = m.dunia || 'fana'; return d === 'keduanya' || (d === 'abadi') === (K().S.world === 'abadi') };
+  I.tahun = t => MODS.forEach(m => { if (m.tahun && I.berlaku(m)) m.tahun(t) });
   I.html = (hook, ...a) => MODS.map(m => (m[hook] ? m[hook](...a) || '' : '')).join('');
 
   /* ---------- angka acak berbenih (supaya data NPC tetap sama setiap dimuat) ---------- */
@@ -262,7 +268,7 @@ window.INTI = (function () {
    Modul dasar: profil NPC + hadiah sesuai selera, dan Asah Otak (memakai mesin kuis).
    ============================================================ */
 INTI.daftar({
-  id: 'inti',
+  id: 'inti', dunia: 'keduanya',
   norm(S) {
     if (!S.buku) S.buku = [];
     if (!S.asah) S.asah = { benar: 0, best: {} };

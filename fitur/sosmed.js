@@ -222,7 +222,7 @@ window.SOS = (function () {
 })();
 
 INTI.daftar({
-  id: 'sosmed',
+  id: 'sosmed', dunia: 'fana',
   norm() { SOS.fix() },
   tahun(t) { SOS.tahun(t) },
   aktivitas(a) {

@@ -245,7 +245,7 @@ window.LLG = (function () {
 })();
 
 INTI.daftar({
-  id: 'lelang',
+  id: 'lelang', dunia: 'fana',
   norm() { LLG.fix() },
   tahun(t) { LLG.tahun(t) },
   aset() {

@@ -17,8 +17,8 @@ window.SKT = (function () {
   M.kuatSaing = () => Math.round(KS.base(G().org.saing.ah) * 1.6);
   const qi = m => KS.qiGain(m);
   M.tahun = t => {
-    M.fix(); const st = S(), g = G(); if (g.org) { const s = g.org.saing; s.ah = Math.min(KS.L() + 4, s.ah + (Math.random() < .7 ? 1 : 0)); g.wib = cl(g.wib - 2); if (g.aula === 'pil') C().herbs += 15; if (g.wib >= 50) C().contrib += Math.round(g.wib * C().r); if (s.rel < 12 && g.wib > 10 && g.org.tetua.rel < 40) { C().contrib = Math.max(0, C().contrib - 40 * C().r); t.push(`${s.name} menyebar fitnah di sekte. Kontribusiku berkurang.`) } Object.values(g.org).forEach(p => { p.age++; if (p.rel > 50) p.rel-- }) }
-    g.mur.slice().forEach(p => { p.age++; p.rel = cl(p.rel - 4); if (p.rel < 15) { g.mur = g.mur.filter(x => x !== p); t.push(`Murid andalanku, ${p.name}, pergi mencari guru lain.`) } }); if (!st.ms && g.mur.length && st.world !== 'abadi') { g.mur = [] }
+    M.fix(); const st = S(), g = G(), sekali = INTI.sunyi <= 1; if (g.org) { const s = g.org.saing; s.ah = Math.min(KS.L() + 4, s.ah + (Math.random() < .7 ? 1 : 0)); if (sekali) g.wib = cl(g.wib - 2); if (g.aula === 'pil') C().herbs += 15; if (g.wib >= 50) C().contrib += Math.round(g.wib * C().r); if (!INTI.sunyi && s.rel < 12 && g.wib > 10 && g.org.tetua.rel < 40) { C().contrib = Math.max(0, C().contrib - 40 * C().r); t.push(`${s.name} menyebar fitnah di sekte. Kontribusiku berkurang.`) } Object.values(g.org).forEach(p => { p.age++; if (sekali && p.rel > 50) p.rel-- }) }
+    g.mur.slice().forEach(p => { p.age++; if (sekali) p.rel = cl(p.rel - 4); if (!INTI.sunyi && p.rel < 15) { g.mur = g.mur.filter(x => x !== p); t.push(`Murid andalanku, ${p.name}, pergi mencari guru lain.`) } }); if (!st.ms && g.mur.length && st.world !== 'abadi') { g.mur = [] }
   };
 
   const V = {}; M.v = k.rute(V, M.fix); const keSub = x => () => KS.open(() => KS.SUB[x]()), back = r => () => KS.open(() => M.v(r));
@@ -62,7 +62,7 @@ window.SKT = (function () {
   return M;
 })();
 INTI.daftar({
-  id: 'sekte', norm() { SKT.fix() }, tahun(t) { SKT.tahun(t) },
+  id: 'sekte', dunia: 'keduanya', norm() { SKT.fix() }, tahun(t) { SKT.tahun(t) },
   sekteku() { SKT.fix(); const g = KS.S.sekte; return g.org ? KS.item('skt', 'hub', 'temple', '#bbf7d0', 'Kehidupan di sekte', `Wibawa ${Math.round(g.wib)} · guru, saingan, aula, kegiatan`, null, false, true) : '' },
   sektemilik() { SKT.fix(); return KS.item('skt', 'murid', 'star', '#fde68a', 'Murid andalan', `${KS.S.sekte.mur.length}/5 murid kubimbing sendiri`, null, false, true) },
   cari(id) { return SKT.cari(id) }, bukaOrang(id) { const g = KS.S.sekte; if (!SKT.cari(id)) return false; const x = g.org && Object.keys(g.org).find(z => g.org[z].id === id); KS.open(() => SKT.v(x ? 'org:' + x : 'mr:' + id)); return true },

@@ -412,7 +412,7 @@ window.USH = (function () {
 })();
 
 INTI.daftar({
-  id: 'usaha',
+  id: 'usaha', dunia: 'fana',
   norm() { USH.fix() },
   tahun(t) { USH.tahun(t) },
   aset() {
