@@ -309,7 +309,7 @@ INTI.daftar({
     hdhBeri: v => {
       const [id, kode] = v.split('|'), p = INTI.orang(id), g = INTI.pref(kode); if (!p || !g) return;
       const harga = Math.round(g[2] * (KS.S.age < 18 ? .5 : 1));
-      if (!INTI.bayar(harga, `Hadiah ${g[3]} untuk ${p.name}`, 'hadiah')) return;
+      if (KS.abd()) { const b = INTI.hargaAbadi(g); if (KS.S.cv.stones < b) return KS.toast('Batu roh kurang'); KS.S.cv.stones -= b } else if (!INTI.bayar(harga, `Hadiah ${g[3]} untuk ${p.name}`, 'hadiah')) return;
       const dk = 'gh' + id, kali = KS.S.done[dk] = (KS.S.done[dk] || 0) + 1;
       const r = INTI.reaksiHadiah(p, kode, kali);
       p.rel = KS.cl(p.rel + r.d);
@@ -357,13 +357,15 @@ INTI.sheetAsah = () => {
   KS.sheet('Asah otak', h, null, () => KS.tab('aktivitas'));
 };
 
+// di Alam Abadi hadiah dibayar batu roh, mengikuti ranah
+INTI.hargaAbadi = g => Math.max(1, Math.round(KS.hasil(KS.L()) * .02 * Math.max(1, Math.log10(g[2] / 1e4))));
 INTI.sheetHadiah = id => {
   const p = INTI.orang(id); if (!p) return; INTI.npcIsi(p);
   const S = KS.S, esc = KS.esc, kid = S.age < 18;
   let h = `<p class="sub">Hadiah yang sesuai selera ${esc(p.name)} jauh lebih berkesan. Kesukaan yang sudah kamu ketahui diberi tanda.${kid ? ' Harga versi pelajar (lebih murah).' : ''}</p>`;
   h += window.DATA.npc.suka.map(g => {
     const tag = INTI.tahuSuka(p, g[0]) ? 'Dia suka ini!' : INTI.tahuBenci(p, g[0]) ? 'Dia tidak suka ini' : g[1];
-    return KS.item('hdhBeri', p.id + '|' + g[0], INTI.tahuBenci(p, g[0]) ? 'skull' : 'herb', INTI.tahuSuka(p, g[0]) ? '#bbf7d0' : '#fef3c7', g[3][0].toUpperCase() + g[3].slice(1), tag, KS.rp(Math.round(g[2] * (kid ? .5 : 1))), null, INTI.tahuSuka(p, g[0]));
+    return KS.item('hdhBeri', p.id + '|' + g[0], INTI.tahuBenci(p, g[0]) ? 'skull' : 'herb', INTI.tahuSuka(p, g[0]) ? '#bbf7d0' : '#fef3c7', g[3][0].toUpperCase() + g[3].slice(1), tag, KS.abd() ? KS.big(INTI.hargaAbadi(g)) + ' ◆' : KS.rp(Math.round(g[2] * (kid ? .5 : 1))), null, INTI.tahuSuka(p, g[0]));
   }).join('');
   KS.sheet('Hadiah untuk ' + p.name, h, null, () => INTI.bukaOrang(id));
 };

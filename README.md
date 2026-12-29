@@ -51,6 +51,9 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   menara.js         20 aturan lantai dan 10 bos
   kediaman.js       6 ruang, benih, mutu pil, bahan pusaka roh
   binatang.js       12 jenis binatang, sifat, tugas, syarat evolusi
+  faksi.js          6 faksi: misi, keuntungan, pasangan yang bersaing
+  lelanglangit.js   Gaya dan selera saingan Balai Lelang Langit
+  jalan.js          Tiga Jalan Agung: langkah, prinsip Dao, maklumat, perintah
   panduan.js        Isi halaman Cara Bermain
   simpanan.js       Batas dan bagian wajib untuk memeriksa file impor
 fitur/            Modul fitur yang dimuat sebelum skrip utama
@@ -76,6 +79,9 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   menara.js         Menara Seratus Lantai: lantai, bos, progres
   kediaman.js       Kediaman: ruang, kebun, alkimia, tempa, pajangan
   binatang.js       Binatang roh: gambar, telur, latihan, tugas, evolusi
+  faksi.js          Reputasi faksi (FKS.ubah dipanggil fitur lain)
+  lelanglangit.js   Balai Lelang Langit: ruang lelang, titip jual
+  jalan.js          Jalan Agung: Kaisar Langit, Pencipta Dao, Penguasa Sekte
   simpanan.js       Ekspor & impor simpanan: pemeriksaan, pembersihan, cadangan
 ```
 
@@ -132,5 +138,5 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - [x] Tahap 3: Pertarungan
 - [x] Tahap 4: Alam rahasia
 - [x] Tahap 5: Kediaman dan binatang roh
-- [ ] Tahap 6: Ekonomi, hubungan, tujuan akhir
+- [x] Tahap 6: Ekonomi, hubungan, tujuan akhir
 - [ ] Tahap 7: Tampilan

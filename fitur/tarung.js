@@ -10,8 +10,8 @@ window.TRG = (function () {
   const S = () => KS.S, C = () => KS.S.cv, P = x => Math.random() < x, cl = (v, a, b) => Math.max(a, Math.min(b, v)), esc = t => KS.esc(t), big = n => KS.big(n), J = id => D().jurus[id];
 
   /* ---------- susunan jurus ---------- */
-  const T0 = {}, tek = id => KS.TECH[id] || T0, punya = () => C().techs.filter(id => J(id) && !J(id).umum), mutuK = id => tek(id).cp + tek(id).q;
-  M.fix = () => { const s = S(); if (!s) return; if (!s.tarung || typeof s.tarung !== 'object') s.tarung = {}; if (!Array.isArray(s.tarung.jurus)) s.tarung.jurus = []; s.tarung.jurus = [0, 1, 2].map(i => { const x = s.tarung.jurus[i]; return typeof x === 'string' && J(x) && C().techs.includes(x) ? x : null }).map((x, i, a) => x && a.indexOf(x) === i ? x : null) };
+  const T0 = {}, tek = id => KS.TECH[id] || (id === 'ciptaan' ? { cp: 50, q: 0, n: 'Kitab ciptaanku' } : T0), cipta = () => window.JLN && JLN.punyaJurus() ? ['ciptaan'] : [], punya = () => C().techs.filter(id => J(id) && !J(id).umum).concat(cipta()), mutuK = id => tek(id).cp + tek(id).q;
+  M.fix = () => { const s = S(); if (!s) return; if (window.JLN) JLN.fix(); if (!s.tarung || typeof s.tarung !== 'object') s.tarung = {}; if (!Array.isArray(s.tarung.jurus)) s.tarung.jurus = []; s.tarung.jurus = [0, 1, 2].map(i => { const x = s.tarung.jurus[i]; return typeof x === 'string' && J(x) && punya().includes(x) ? x : null }).map((x, i, a) => x && a.indexOf(x) === i ? x : null) };
   // slot kosong diisi kitab terbaik yang belum dipakai
   M.susunan = () => { M.fix(); const p = S().tarung.jurus, sisa = punya().filter(x => !p.includes(x)).sort((a, b) => mutuK(b) - mutuK(a)); const u = ['beruntun', 'napas']; return p.map(x => x || sisa.shift() || u.shift()).filter(Boolean) };
 
@@ -31,14 +31,17 @@ window.TRG = (function () {
      MESIN
      ============================================================ */
   const pihak = hp => ({ hp, mx: hp, per: 0, bakar: 0, racun: 0, rt: 0, beku: 0, kbl: 0, lemah: 0, hindar: 0, goyah: 0 });
+  // mengurangi stok pil sesuai yang diminum sejak terakhir dihitung (paling banyak 3 per pertarungan)
+  M.pakaiPil = B => { const c = C(), n = B.pilA - B.pil; if (n > 0) c.pills.heal = Math.max(0, (c.pills.heal || 0) - n); B.pilA = B.pil };
   M.baru = (n, e, o) => {
     o = o || {}; const c = C(), id = o.jenis ? { jenis: o.jenis, el: o.el } : M.kenali(n), cp = KS.cp(), rasio = (a, b) => Math.pow(cl(a / Math.max(1, b), .02, 50), .55);
-    const B = { n, e, cp, jenis: id.jenis, el: id.el, k: rasio(cp, e), a: pihak(100 + (c.body || 0) * 20), m: pihak(100), J: (o.jurus || M.susunan()).slice(), at: o.at || {}, pk: {}, kuat: o.kuat || 1, cd: {}, els: c.els.slice(), elA: null, akhir: '', rd: 0, i: 0, pil: o.latih ? 0 : c.pills.heal || 0, tal: o.latih ? {} : Object.assign({}, c.tal), kebal: 0, jaga: 0, balas: 0, last: ['Pukulan', 1], dao: KS.daoLv(5), beast: null, sakti: S().cheat.menang ? 1 : 0, latih: o.latih ? 1 : 0, lg: [] };
-    const bt = BNT.ikut(); if (bt) B.beast = { n: bt.n, k: rasio(KS.base(bt.L), e), el: bt.el, e: bt.e, f: bt.f, th: bt.th }; const at = B.at; if (at.elAkar && B.els.length) B.el = elAtasi(B.els[0]) || B.el; if (at.tanpaPil) { B.pil = 0; B.tal = {} } if (at.tanpaBeast) B.beast = null; if (at.perM) B.m.per = at.perM; if (at.perA) B.a.per = Math.round(B.a.mx * at.perA); if (at.racunA || o.racun) { B.a.racun = Math.min(5, (at.racunA || 0) + (o.racun || 0)); B.a.rt = 4 } B.a.hp = Math.max(1, Math.round(B.a.mx * (o.hp == null ? 1 : o.hp) * (at.hpAwal || 1)));
+    const B = { n, e, cp, jenis: id.jenis, el: id.el, k: rasio(cp, e), a: pihak(100 + (c.body || 0) * 20), m: pihak(100), J: (o.jurus || M.susunan()).slice(), at: o.at || {}, pk: {}, kuat: o.kuat || 1, cd: {}, els: c.els.slice(), elA: null, akhir: '', rd: 0, i: 0, pil: o.latih ? 0 : Math.min(3, c.pills.heal || 0), pilA: 0, tal: o.latih ? {} : Object.assign({}, c.tal), kebal: 0, jaga: 0, balas: 0, last: ['Pukulan', 1], dao: KS.daoLv(5), beast: null, sakti: S().cheat.menang ? 1 : 0, latih: o.latih ? 1 : 0, lg: [] };
+    const bt = BNT.ikut(); if (bt) B.beast = { n: bt.n, k: rasio(KS.base(bt.L), e), el: bt.el, e: bt.e, f: bt.f * (window.FKS && FKS.tk('bnt') >= 3 ? 1.15 : 1), th: bt.th }; const at = B.at; if (at.elAkar && B.els.length) B.el = elAtasi(B.els[0]) || B.el; if (at.tanpaPil) { B.pil = 0; B.tal = {} } if (at.tanpaBeast) B.beast = null; if (at.perM) B.m.per = at.perM; if (at.perA) B.a.per = Math.round(B.a.mx * at.perA); if (at.racunA || o.racun) { B.a.racun = Math.min(5, (at.racunA || 0) + (o.racun || 0)); B.a.rt = 4 } B.a.hp = Math.max(1, Math.round(B.a.mx * (o.hp == null ? 1 : o.hp) * (at.hpAwal || 1)));
+    B.pilA = B.pil;
     B.lg.push(`${n} menghadangku! Kekuatan tempurnya ${big(e)}, milikku ${big(cp)}.`); niat(B); return B;
   };
   const LUKA = 13, LUKAKU = 9, acak = () => .75 + Math.random() * .5;
-  M.elJ = (B, id) => J(id).lawan ? elAtasi(B.el) : tek(id).el || null;
+  M.elJ = (B, id) => J(id).dua ? J(id).dua.slice().sort((a, b) => M.lawanEl(b, B.el) - M.lawanEl(a, B.el))[0] : J(id).lawan ? elAtasi(B.el) : tek(id).el || null;
   M.kali = (B, id) => { const e = M.elJ(B, id), w = M.lawanEl(e, B.el); return (w > 0 ? B.at.elKuat ? 1.8 : 1.4 : w < 0 ? B.at.elKuat ? .5 : .7 : 1) * (tek(id).el && B.els.includes(tek(id).el) ? 1.2 : 1) * (tek(id).el && KDM.elRoh().includes(tek(id).el) ? 1.1 : 1) };
   // jurus siap: tidak sedang jeda, elemennya tidak disegel, dan jatahnya masih ada
   const segel = (B, id) => (B.at.segel && B.at.segel.includes(M.elJ(B, id))) || (B.at.jatah && (B.pk[id] || 0) >= B.at.jatah);
@@ -115,6 +118,8 @@ window.TRG = (function () {
   };
   M.jalan = B => { let g = 0; while (!B.akhir && g++ < 60) M.langkah(B, M.otomatis(B)); return B };
 
+  // kekuatan lawan yang sepadan denganku (x = 1 setara), memperhitungkan HP dari Tempa Tubuh
+  M.imbang = x => Math.round(KS.cp() * x * Math.pow((100 + (C().body || 0) * 20) / 120, .9));
   // perkiraan peluang menang (persen) dengan mode otomatis tanpa pil, dihitung dari 60 pertarungan contoh lalu diingat
   let ingatP = {};
   M.peluang = (n, e, o) => {
@@ -129,8 +134,8 @@ window.TRG = (function () {
   const efek = (x, B, aku) => { const E = D().efek, o = []; if (x.per) o.push(chip(`${E.per[0]} ${x.per}`, E.per[1])); ['bakar', 'racun', 'lemah'].forEach(z => { if (x[z]) o.push(chip(`${E[z][0]} ${z === 'racun' ? '×' : ''}${x[z]}`, E[z][1])) });['beku', 'hindar', 'goyah'].forEach(z => { if (x[z]) o.push(chip(E[z][0], E[z][1])) }); if (aku && B.kebal) o.push(chip('Jimat', '#fde68a')); if (aku && B.balas) o.push(chip('Balas ×1,5', '#fbcfe8')); return `<div class="efs">${o.join('')}</div>` };
   M.mulai = (n, e, win, lose, ic, bg, o) => {
     o = o || {}; const c = C(), B = M.baru(n, e, o), T = D().jenis[B.jenis];
-    const pakai = () => { if (B.latih) return; if (B.pil < (c.pills.heal || 0)) c.pills.heal = B.pil;['petir', 'perisai', 'kabur'].forEach(x => { if (B.tal[x] < c.tal[x]) c.tal[x] = B.tal[x] }) };
-    const fin = () => { const r = B.akhir; if (o.selesai) { S().st[r]++; return o.selesai(B) } if (B.latih) return KS.open(() => M.v('latih')); if (r === 'win') { const l = Math.round((1 - B.a.hp / B.a.mx) * 12); if (l > 0) KS.fx({ hea: -Math.min(l, Math.max(0, S().hea - 1)) }) } S().st[r]++; if (r === 'win') win(); else if (r === 'lose') lose(); else { KS.fx({ hea: -KS.R(0, 6) }); KS.done('gate', '#e5e7eb', `Aku berhasil kabur dari ${n}.`) } };
+    const pakai = () => { if (B.latih) return; M.pakaiPil(B);['petir', 'perisai', 'kabur'].forEach(x => { if (B.tal[x] < c.tal[x]) c.tal[x] = B.tal[x] }) };
+    const fin = () => { const r = B.akhir; if (r === 'flee' && !B.latih && window.FKS) FKS.ubah('pdg', -2); if (o.selesai) { S().st[r]++; return o.selesai(B) } if (B.latih) return KS.open(() => M.v('latih')); if (r === 'win') { const l = Math.round((1 - B.a.hp / B.a.mx) * 12); if (l > 0) KS.fx({ hea: -Math.min(l, Math.max(0, S().hea - 1)) }) } S().st[r]++; if (r === 'win') win(); else if (r === 'lose') lose(); else { KS.fx({ hea: -KS.R(0, 6) }); KS.done('gate', '#e5e7eb', `Aku berhasil kabur dari ${n}.`) } };
     if (KS.autoB() && !B.latih) { M.jalan(B); pakai(); return fin() }
     const ov = KS.card('', null, true), cd = ov.querySelector('.card'), hb = (x, w) => `<div class="hp"><i style="width:${Math.max(0, x.hp / x.mx * 100)}%;background:${w}"></i></div><small>${Math.round(x.hp)}/${x.mx}</small>`;
     const gambar = () => {
@@ -148,17 +153,17 @@ window.TRG = (function () {
   };
 
   /* ---------- menu ---------- */
-  const V = {}; M.v = k.rute(V, M.fix); const back = r => () => KS.open(() => M.v(r)), ketJ = id => { const t = tek(id), ck = t.el && C().els.includes(t.el); return `${t.el || (J(id).lawan ? 'Menyesuaikan' : 'Netral')}${ck ? ' (cocok akarku, +20%)' : ''} · jeda ${J(id).j} · ${J(id).t}` };
+  const V = {}; M.v = k.rute(V, M.fix); const back = r => () => KS.open(() => M.v(r)), ketJ = id => { const t = tek(id), ck = t.el && C().els.includes(t.el); return `${t.el || (J(id).dua ? J(id).dua.join('/') : J(id).lawan ? 'Menyesuaikan' : 'Netral')}${ck ? ' (cocok akarku, +20%)' : ''} · jeda ${J(id).j} · ${J(id).t}` };
   V.hub = () => {
-    const p = S().tarung.jurus, s = M.susunan(); let h = `<p class="sub">Tiga jurus ini dibawa ke setiap pertarungan. Slot kosong diisi otomatis dari kitab terbaikku, atau jurus umum kalau kitabku kurang.</p>` + [0, 1, 2].map(i => { const id = s[i]; return nav('ganti:' + i, 'scroll', id && tek(id).el ? D().warna[tek(id).el] : '#fde68a', J(id).n, (J(id).umum ? 'Jurus umum · ' : '') + ketJ(id), p[i] ? '' : 'Otomatis') }).join('');
+    const p = S().tarung.jurus, s = M.susunan(); let h = `<p class="sub">Tiga jurus ini dibawa ke setiap pertarungan. Slot kosong diisi otomatis dari kitab terbaikku, atau jurus umum kalau kitabku kurang.</p>` + [0, 1, 2].map(i => { const id = s[i]; return nav('ganti:' + i, 'scroll', id && tek(id).el ? D().warna[tek(id).el] : '#fde68a', J(id).n, (J(id).umum && !J(id).dua ? 'Jurus umum · ' : '') + ketJ(id), p[i] ? '' : 'Otomatis') }).join('');
     h += act('kosong', 'hourglass', '#e5e7eb', 'Pilih otomatis', 'Kosongkan semua pilihanku', null, !p.some(Boolean)) + `<div class="sec">Belajar bertarung</div>` + nav('latih', 'fist', '#fecaca', 'Latihan', 'Lawan setara, tanpa hadiah dan tanpa luka') + nav('musuh', 'book', '#bfdbfe', 'Buku musuh', '8 jenis lawan dan polanya') + nav('elemen', 'yin', '#ddd6fe', 'Tabel elemen', 'Siapa kuat melawan siapa'); KS.sheet('Susunan jurus', h, null, () => KS.open(KS.cvSheet));
   };
-  V.ganti = i => { const p = S().tarung.jurus; KS.sheet(`Pilih jurus ${+i + 1}`, punya().sort((a, b) => mutuK(b) - mutuK(a)).map(id => { const di = p.indexOf(id); return act(`pasang|${i}|${id}`, 'scroll', KS.TECH[id].el ? D().warna[KS.TECH[id].el] : '#fde68a', J(id).n, `${KS.TECH[id].n} · ${ketJ(id)}`, di >= 0 ? `Slot ${di + 1}` : '', di === +i) }).join('') || '<p class="story">Aku belum punya kitab.</p>', null, back('hub')) };
+  V.ganti = i => { const p = S().tarung.jurus; KS.sheet(`Pilih jurus ${+i + 1}`, punya().sort((a, b) => mutuK(b) - mutuK(a)).map(id => { const di = p.indexOf(id); return act(`pasang|${i}|${id}`, 'scroll', tek(id).el ? D().warna[tek(id).el] : '#fde68a', J(id).n, `${tek(id).n} · ${ketJ(id)}`, di >= 0 ? `Slot ${di + 1}` : '', di === +i) }).join('') || '<p class="story">Aku belum punya kitab.</p>', null, back('hub')) };
   V.latih = () => KS.sheet('Latihan', `<p class="sub">Lawan meniru kekuatan tempurku (${big(KS.cp())}). Pil dan jimat tidak dipakai.</p>` + Object.keys(D().jenis).filter(x => !D().jenis[x].bos).map(x => { const T = D().jenis[x]; return act('latih|' + x, T.ic, '#fecaca', T.n, T.d) }).join(''), null, back('hub'));
   V.musuh = () => KS.sheet('Buku musuh', Object.values(D().jenis).filter(T => !T.bos).map(T => `<div class="wcard"><b>${T.n}</b><p class="sub">${T.d} ${T.tip}</p><div class="efs kiri">${T.el.map(elChip).join('')}</div></div>`).join(''), null, back('hub'));
   V.elemen = () => { const K = D().kuat; KS.sheet('Tabel elemen', `<p class="sub">Jurus kuat ×1,4. Jurus lemah ×0,7. Elemen akarku: ${C().els.join(', ') || 'tidak ada'}.</p>` + Object.keys(K).map(e => `<div class="wcard"><div class="efs kiri">${elChip(e)}<span>kuat melawan</span>${K[e].map(elChip).join('')}</div><div class="efs kiri"><span>lemah melawan</span>${Object.keys(K).filter(x => K[x].includes(e)).map(elChip).join('')}</div></div>`).join(''), null, back('hub')) };
   M.a = {
-    pasang(i, id) { M.fix(); const p = S().tarung.jurus; if (!(+i >= 0 && +i < 3) || !J(id) || !C().techs.includes(id)) return; const di = p.indexOf(id); if (di >= 0) p[di] = p[+i]; p[+i] = id; KS.save(); KS.toast(`${J(id).n} dipasang di slot ${+i + 1}`); KS.open(() => M.v('hub')) },
+    pasang(i, id) { M.fix(); const p = S().tarung.jurus; if (!(+i >= 0 && +i < 3) || !J(id) || !punya().includes(id)) return; const di = p.indexOf(id); if (di >= 0) p[di] = p[+i]; p[+i] = id; KS.save(); KS.toast(`${J(id).n} dipasang di slot ${+i + 1}`); KS.open(() => M.v('hub')) },
     kosong() { S().tarung.jurus = [null, null, null]; KS.save(); KS.open(() => M.v('hub')) },
     latih(x) { const T = D().jenis[x]; if (!T || T.bos) return; M.mulai('Lawan latihan', KS.cp(), null, null, T.ic, '#fecaca', { latih: 1, jenis: x, el: T.el[Math.floor(Math.random() * T.el.length)] }) }
   };

@@ -4,7 +4,7 @@ DATA.kediaman = {
   // batas tingkat: dunia fana / tanpa kediaman abadi = 3, lalu menurut kediaman terbaik (urutan CAVES)
   batas: [4, 6, 7, 8, 10], fana: 3,
   // biaya naik ke tingkat 1..10: [batu roh, bahan, jumlah]
-  naik: [[100], [400], [1200], [15000, 'sutra', 3], [40000, 'bijih', 4], [1e5, 'bulu', 5], [3e5, 'mutiara', 6], [8e5, 'pecahan', 7], [2e6, 'kristal', 8], [5e6, 'kristal', 12]],
+  naik: [[100], [400], [1200], [75000, 'sutra', 3], [25e4, 'bijih', 4], [8e5, 'bulu', 5], [25e5, 'mutiara', 6], [8e6, 'pecahan', 7], [2e7, 'kristal', 8], [5e7, 'kristal', 12]],
   ruang: [
     { id: 'med', n: 'Ruang meditasi', ic: 'lotus', bg: '#ddd6fe', d: 'Qi +4% tiap tingkat.' }, { id: 'keb', n: 'Kebun', ic: 'herb', bg: '#bbf7d0', d: 'Petak bertambah tiap dua tingkat, hasil panen +10% tiap tingkat.' }, { id: 'tun', n: 'Tungku pil', ic: 'cauldron', bg: '#fde68a', d: 'Api lebih mudah diatur dan risiko gosong berkurang.' },
     { id: 'ben', n: 'Bengkel', ic: 'sword', bg: '#e2e8f0', d: 'Tempaan lebih mudah berhasil.' }, { id: 'kan', n: 'Kandang', ic: 'beast', bg: '#fed7aa', d: 'Menampung 2 sampai 8 binatang roh.' }, { id: 'har', n: 'Ruang harta', ic: 'stone', bg: '#99f6e4', d: 'Tempat memajang pusaka. Satu pajangan tiap dua tingkat.' }

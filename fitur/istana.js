@@ -17,12 +17,12 @@ window.IST = (function () {
   M.iblis = () => Math.round(KS.base(KS.L()) * 1.5);
   M.murid = () => (S().disc || []).map((n, i) => [i + n, G().mur[i + n]]).filter(x => x[1]);
   M.tahun = t => {
-    M.fix(); const st = S(), g = G(); if (st.world !== 'abadi') return; const sekali = INTI.sunyi <= 1; if (sekali) g.restu = cl(g.restu - 3); if (g.dupa) { const n = Math.round(KS.hasil(KS.L()) * .05 * Math.min(200, g.dupa)); C().stones += n; t.push(`Dupa dari kuil-kuil di dunia fana menjadi ${KS.bs(n)}.`) }
+    M.fix(); const st = S(), g = G(); if (st.world !== 'abadi') return; const sekali = INTI.sunyi <= 1; if (sekali) g.restu = cl(g.restu - (FKS.tk('ist') >= 2 ? 2 : 3)); if (g.dupa) { const n = Math.round(KS.hasil(KS.L()) * .05 * Math.min(200, g.dupa)); C().stones += n; t.push(`Dupa dari kuil-kuil di dunia fana menjadi ${KS.bs(n)}.`) }
     Object.values(g.org).forEach(p => { p.age++; if (sekali && p.rel > 50) p.rel-- }); if (!INTI.sunyi && g.org.saing.rel < 15) { g.restu = cl(g.restu - 4); t.push(`${g.org.saing.name} berbisik di telinga Kaisar. Restu Kaisar padaku berkurang.`) }
-    if (!INTI.sunyi && st.post != null && g.restu < Math.max(0, D().restu[st.post] - 25)) { const a = P()[st.post][0]; st.post = st.post > 0 ? st.post - 1 : null; g.riw.unshift({ a: st.age, t: 'Diturunkan dari ' + a }); t.push(`Kaisar Langit kecewa. Aku diturunkan dari jabatan ${a}${st.post != null ? ' menjadi ' + P()[st.post][0] : ''}.`) }
+    if (!INTI.sunyi && st.post != null && !(st.post === 6 && JLN.selesai('k')) && g.restu < Math.max(0, D().restu[st.post] - 25)) { const a = P()[st.post][0]; st.post = st.post > 0 ? st.post - 1 : null; g.riw.unshift({ a: st.age, t: 'Diturunkan dari ' + a }); t.push(`Kaisar Langit kecewa. Aku diturunkan dari jabatan ${a}${st.post != null ? ' menjadi ' + P()[st.post][0] : ''}.`) }
     if (sekali) M.murid().forEach(([, m]) => { m.rel = cl(m.rel - 3) });
   };
-  M.syarat = i => { const g = G(), p = P()[i]; return [[KS.REALM[p[1]].n, C().r >= p[1]], [`Jasa ${D().jasa[i]}`, g.jasa >= D().jasa[i]], [`Restu ${D().restu[i]}`, g.restu >= D().restu[i]]] };
+  M.syarat = i => { const g = G(), p = P()[i]; return [[KS.REALM[p[1]].n, C().r >= p[1]], [`Jasa ${D().jasa[i]}`, g.jasa >= D().jasa[i]], [`Restu ${D().restu[i]}`, g.restu >= D().restu[i]]].concat(i === 6 ? [['Jalan Agung Kaisar Langit', JLN.selesai('k')]] : []) };
 
   const V = {}; M.v = k.rute(V, M.fix); const back = r => () => KS.open(() => M.v(r));
   V.hub = () => {
@@ -39,12 +39,12 @@ window.IST = (function () {
 
   M.a = {
     titah(id) {
-      const g = G(), x = D().titah.find(z => z[0] === id), b = biaya(.3); if (!g.org || !x || (id === 'jamu' && C().stones < b) || !INTI.kuota('titah', TT)) return; const n = S().done['i:n' + id] = (S().done['i:n' + id] || 0) + 1, h = n > 2 ? .5 : 1; let j = x[4], t;
+      const g = G(), x = D().titah.find(z => z[0] === id), b = biaya(.3); if (!g.org || !x || (id === 'jamu' && C().stones < b) || !INTI.kuota('titah', TT)) return; const n = S().done['i:n' + id] = (S().done['i:n' + id] || 0) + 1, h = n > 2 ? .5 : 1; let j = x[4] + (FKS.tk('ist') ? 2 : 0), t;
       const beri = v => { v = Math.round(v * h); g.jasa += v; return ` Jasa +${v}.` };
       if (id === 'iblis') { const f = KS.cp() * (g.org.jenderal.rel >= 60 ? 1.3 : 1); if (f >= M.iblis()) { g.restu = cl(g.restu + 3); g.org.jenderal.rel = cl(g.org.jenderal.rel + 2); KS.fx({ fame: 1 }); t = 'Gerbang utara aman. Namaku disebut di aula istana.' + beri(j) } else { KS.fx({ hea: -12 }); t = 'Pasukan iblis menekan mundur barisanku.' + beri(j / 4) } }
       else if (id === 'hujan') { KS.fx({ karma: 3 }); g.dupa += 1; t = 'Awan menuruti tanganku. Di bawah sana, petani menengadah dan menangis bahagia.' + beri(j) }
       else if (id === 'arsip') { const m = S().sma / 70 + (g.org.menteri.rel >= 60 ? .4 : 0); g.org.menteri.rel = cl(g.org.menteri.rel + 2); t = 'Sejuta nama, sejuta nasib. Aku menemukan tiga yang tertukar.' + beri(j * m) }
-      else { C().stones -= b; Object.values(g.org).forEach(p => { p.rel = cl(p.rel + 4) }); t = 'Anggur abadi mengalir dan para dewa bernyanyi sumbang.' + beri(j) } res(x[2], '#bbf7d0', t);
+      else { C().stones -= b; Object.values(g.org).forEach(p => { p.rel = cl(p.rel + 4) }); t = 'Anggur abadi mengalir dan para dewa bernyanyi sumbang.' + beri(j) } res(x[2], '#bbf7d0', t + FKS.ubah('ist', 1));
     },
     sidang() { const g = G(); if (!g.org || sudah('sidang')) return; tandai('sidang'); KRJ.E.skenario(D().sidang, 2, f => { const n = Math.round((f * 20 - 6) * (f >= .5 && g.org.kaisar.rel >= 60 ? 1.4 : 1)); g.restu = cl(g.restu + n); g.org.kaisar.rel = cl(g.org.kaisar.rel + Math.round(n / 3)); res('gate', n > 0 ? '#bbf7d0' : '#fecaca', (n > 8 ? 'Kaisar Langit menatapku lama, lalu tersenyum tipis.' : n > 0 ? 'Kaisar mengangguk dan sidang berlanjut.' : 'Suara guntur terdengar. Itu bukan pertanda baik.') + ` Restu ${n >= 0 ? '+' : '−'}${Math.abs(n)}.`) }) },
     jab(i) { i = +i; const st = S(), g = G(); if (sudah('jab') || st.post === i || (!M.syarat(i).every(x => x[1]) && !st.cheat.job)) return; tandai('jab'); st.post = i; KS.fx({ fame: 10, hap: 8 }); g.riw.unshift({ a: st.age, t: 'Diangkat menjadi ' + P()[i][0] }); g.riw.length = Math.min(10, g.riw.length); if (g.org && g.org.saing) { g.org.saing.rel = cl(g.org.saing.rel - 6); KS.mem(g.org.saing, 'Kudahului menjadi ' + P()[i][0]) } res('crown', '#fde68a', `Titah dibacakan di hadapan seluruh langit. Mulai hari ini aku ${P()[i][0]}.`) },

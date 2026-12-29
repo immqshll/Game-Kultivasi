@@ -8,7 +8,7 @@
 window.RHS = (function () {
   const M = {}, D = () => DATA.rahasia, k = INTI.kit('rhs', 'rh', 'rh:'), { nav, act } = k;
   const S = () => KS.S, C = () => KS.S.cv, G = () => KS.S.rahasia, R = (a, b) => KS.R(a, b), P = x => Math.random() < x, esc = t => KS.esc(t), big = n => KS.big(n), ambil = a => a[Math.floor(Math.random() * a.length)], cl = (v, a, b) => Math.max(a, Math.min(b, v));
-  const AL = i => KS.SECRET[i], DA = i => D().alam[i], U = i => 25 * Math.pow(1.1, AL(i)[1]);
+  const en = () => FKS.tk('pgm') >= 3 ? 20 : D().energi, AL = i => KS.SECRET[i], DA = i => D().alam[i], U = i => 25 * Math.pow(1.1, AL(i)[1]);
   M.fix = () => {
     const s = S(); if (!s) return; if (!s.rahasia || typeof s.rahasia !== 'object') s.rahasia = {}; const g = s.rahasia; if (!g.tamat || typeof g.tamat !== 'object') g.tamat = {};
     const r = g.run; if (r && !(AL(r.i) && DA(r.i) && Array.isArray(r.pintu) && r.pintu.length && r.pintu.every(p => p && D().pintu[p.t]) && r.kantong && r.kantong.p && r.hp > 0 && r.n < r.m)) g.run = null; else if (!r) g.run = null;
@@ -60,8 +60,8 @@ window.RHS = (function () {
     const g = G(), nm = AL(r.i)[0]; g.run = null; cairkan(r); const tt = r.tetap.length ? ` Juga kubawa pulang: ${r.tetap.join(', ')}.` : '';
     if (how === 'kalah') { KS.fx({ hea: -R(12, 30) }); if (KS.checkDeath()) return null; return ['skull', '#fecaca', `Aku roboh di ${nm} dan merangkak pulang. Yang tersisa di kantong: ${daftar(r)}.${tt}`] }
     const l = Math.round((1 - r.hp) * 10); if (l > 0) KS.fx({ hea: -Math.min(l, Math.max(0, S().hea - 1)) });
-    if (how === 'tamat') { g.tamat[r.i] = (g.tamat[r.i] || 0) + 1; KS.fx({ fame: 1 }); return ['gate', '#fde68a', `${nm} kujelajahi sampai habis! ${r.cerita} Total kantong: ${daftar(r)}.${tt}` + KS.addQi(KS.qiGain(.5))] }
-    return ['gate', '#bbf7d0', r.n ? `Aku pulang dari ${nm} setelah ${r.n} ruang. Hasil: ${daftar(r)}.${tt}` : `Aku berbalik di pintu masuk ${nm}.`];
+    if (how === 'tamat') { g.tamat[r.i] = (g.tamat[r.i] || 0) + 1; KS.fx({ fame: 1 }); FKS.ubah('pgm', 3); return ['gate', '#fde68a', `${nm} kujelajahi sampai habis! ${r.cerita} Total kantong: ${daftar(r)}.${tt}` + KS.addQi(KS.qiGain(.5))] }
+    if (!r.n) FKS.ubah('pgm', -2); return ['gate', '#bbf7d0', r.n ? `Aku pulang dari ${nm} setelah ${r.n} ruang. Hasil: ${daftar(r)}.${tt}` : `Aku berbalik di pintu masuk ${nm}.`];
   };
   // jelajah otomatis: hati-hati, menghindari musuh pilihan, pulang saat HP di bawah 40%
   M.auto = (r, batas, maks) => {
@@ -72,7 +72,7 @@ window.RHS = (function () {
       else { const l = M.lawan(r, d), B = TRG.jalan(TRG.baru(l.n, l.e, l.o)); if (r.nyata) pakai(B); S().st[B.akhir]++; const h = M.usai(r, B); if (h !== 'lanjut') return h }
     } return 'pulang';
   };
-  const pakai = B => { const c = C(); if (B.pil < (c.pills.heal || 0)) c.pills.heal = B.pil };
+  const pakai = B => TRG.pakaiPil(B);
 
   /* ============================================================
      TAMPILAN
@@ -81,11 +81,11 @@ window.RHS = (function () {
   const tampil = x => { KS.setLast(() => M.v('hub')); if (x) k.res(...x) };
   V.daftar = V.hub = () => {
     const g = G(); if (g.run) return V.run(); const c = C();
-    KS.sheet('Alam Rahasia', `<p class="sub">${D().energi} energi per penjelajahan · tempurku ${big(KS.cp())} · energi ${S().cheat.nrg ? '∞' : c.en}</p>` + KS.SECRET.map((s, i) => { if (KS.abd() !== (s[2] >= 8)) return ''; const ok = c.r >= s[2], e = Math.round(KS.base(s[1]) * D().kuat.penjaga), p = DA(i).p; return nav('alam:' + i, 'gate', KS.REALM[s[2]].c, s[0], ok ? `Penjaga ${big(e)}, menang sekitar ${TRG.peluang(p[0], e, { jenis: p[1], el: DATA.tarung.jenis[p[1]].el[0] })}%${g.tamat[i] ? ` · tamat ${g.tamat[i]}×` : ''}` : `Butuh ranah ${KS.REALM[s[2]].n}`, null, !ok) }).join(''), null, KS.SUB.main ? () => KS.open(KS.SUB.main) : () => KS.open(KS.cvSheet));
+    KS.sheet('Alam Rahasia', `<p class="sub">${en()} energi per penjelajahan · tempurku ${big(KS.cp())} · energi ${S().cheat.nrg ? '∞' : c.en}</p>` + KS.SECRET.map((s, i) => { if (KS.abd() !== (s[2] >= 8)) return ''; const ok = c.r >= s[2], e = Math.round(KS.base(s[1]) * D().kuat.penjaga), p = DA(i).p; return nav('alam:' + i, 'gate', KS.REALM[s[2]].c, s[0], ok ? `Penjaga ${big(e)}, menang sekitar ${TRG.peluang(p[0], e, { jenis: p[1], el: DATA.tarung.jenis[p[1]].el[0] })}%${g.tamat[i] ? ` · tamat ${g.tamat[i]}×` : ''}` : `Butuh ranah ${KS.REALM[s[2]].n}`, null, !ok) }).join(''), null, KS.SUB.main ? () => KS.open(KS.SUB.main) : () => KS.open(KS.cvSheet));
   };
   V.alam = i => {
     const s = AL(i), a = DA(i); if (G().run || !s || C().r < s[2] || KS.abd() !== (s[2] >= 8)) return V.hub(); const T = DATA.tarung.jenis;
-    KS.sheet(s[0], `<p class="story">${esc(a.c[0])}</p><div class="wcard">` + INTI.baris('Panjang', '5–7 ruang') + INTI.baris('Penghuni', a.j.map(x => T[x].n).join(', ')) + INTI.baris('Penjaga akhir', esc(a.p[0])) + `</div><p class="sub">HP terbawa dari ruang ke ruang. Hasil masuk kantong dan baru jadi milikku saat pulang. ${Math.round((D().rugi - BNT.penjaga() * .05) * 100)}% isi kantong hilang.</p>` + act('mulai|' + i, 'gate', '#fde68a', 'Masuk', `${D().energi} energi`) + act('otomatis|' + i, 'hourglass', '#e5e7eb', 'Jelajah otomatis', `${D().energi} energi · hati-hati, pulang saat HP di bawah ${D().otomatis * 100}%`), null, back('hub'));
+    KS.sheet(s[0], `<p class="story">${esc(a.c[0])}</p><div class="wcard">` + INTI.baris('Panjang', '5–7 ruang') + INTI.baris('Penghuni', a.j.map(x => T[x].n).join(', ')) + INTI.baris('Penjaga akhir', esc(a.p[0])) + `</div><p class="sub">HP terbawa dari ruang ke ruang. Hasil masuk kantong dan baru jadi milikku saat pulang. ${Math.round((D().rugi - BNT.penjaga() * .05) * 100)}% isi kantong hilang.</p>` + act('mulai|' + i, 'gate', '#fde68a', 'Masuk', `${en()} energi`) + act('otomatis|' + i, 'hourglass', '#e5e7eb', 'Jelajah otomatis', `${en()} energi · hati-hati, pulang saat HP di bawah ${D().otomatis * 100}%`), null, back('hub'));
   };
   V.run = () => {
     const r = G().run; if (!r) return V.daftar();
@@ -100,8 +100,8 @@ window.RHS = (function () {
   V.rehat = i => { const r = G().run, d = r && r.pintu[i]; if (!d || d.t !== 'istirahat') return V.hub(); KS.sheet('Tempat istirahat', KS.wbar('HP', Math.round(r.hp * 100), '#22c55e') + act(`rehat|${i}|hp`, 'heart', '#fecaca', 'Pulihkan diri', 'HP +35%') + act(`rehat|${i}|bersih`, 'herb', '#bbf7d0', 'Bersihkan racun', r.racun ? `Racun ×${r.racun} hilang, HP +12%` : 'Aku tidak keracunan. HP +12%') + act(`rehat|${i}|asah`, 'sword', '#e2e8f0', 'Asah jurus', r.asah >= .45 ? 'Sudah paling tajam' : 'Serangan +15% sampai pulang', null, r.asah >= .45), null, back('hub')) };
   const terus = (r, h) => { if (h === 'kalah' || h === 'tamat') return tampil(M.tutup(r, h)); KS.save(); KS.open(() => M.v('hub')) };
   M.a = {
-    mulai(i) { i = +i; const s = AL(i); M.fix(); if (G().run) return KS.open(() => M.v('hub')); if (!s || C().r < s[2] || KS.abd() !== (s[2] >= 8) || !KS.spend(D().energi)) return; G().run = M.baru(i); KS.save(); KS.render(); KS.open(() => M.v('hub')) },
-    otomatis(i) { i = +i; const s = AL(i); M.fix(); if (G().run || !s || C().r < s[2] || KS.abd() !== (s[2] >= 8) || !KS.spend(D().energi)) return; const r = M.baru(i); r.nyata = 1; let h = M.auto(r); if (h === 'kabur') h = 'pulang'; tampil(M.tutup(r, h)) },
+    mulai(i) { i = +i; const s = AL(i); M.fix(); if (G().run) return KS.open(() => M.v('hub')); if (!s || C().r < s[2] || KS.abd() !== (s[2] >= 8) || !KS.spend(en())) return; G().run = M.baru(i); KS.save(); KS.render(); KS.open(() => M.v('hub')) },
+    otomatis(i) { i = +i; const s = AL(i); M.fix(); if (G().run || !s || C().r < s[2] || KS.abd() !== (s[2] >= 8) || !KS.spend(en())) return; const r = M.baru(i); r.nyata = 1; let h = M.auto(r); if (h === 'kabur') h = 'pulang'; tampil(M.tutup(r, h)) },
     pintu(i) {
       const r = G().run, d = r && r.pintu[+i]; if (!d || r.masuk != null) return; if (d.t === 'harta') return KS.open(() => M.v('peti:' + i)); if (d.t === 'istirahat') return KS.open(() => M.v('rehat:' + i)); r.masuk = +i; KS.save();
       if (d.t === 'segel') { const f = (s, n) => { M.segel(r, s / n); terus(r, 'lanjut') }, j = D().segel[d.g]; if (d.g === 'kuis') INTI.kuis({ judul: j, topik: ['logika', 'umum'], lv: 2, n: 3, akhir: f }); else if (d.g === 'tepat') INTI.tepat({ judul: j, n: 3, lebar: 18, akhir: f }); else INTI.ingat({ judul: j, n: 3, mulai: 3, tampil: 520, akhir: f }); return }
