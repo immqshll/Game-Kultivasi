@@ -45,6 +45,7 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   kriminal.js       Kerja kecil, aksi besar, kru, kegiatan penjara
   sekte.js          Orang sekte, aula, kegiatan, sidang, misi murid
   istana.js         Pejabat langit, titah, syarat jabatan, berkah
+  wilayah.js        6 wilayah Alam Abadi: aksi, penghuni, bahan, lokasi rahasia, cerita
   panduan.js        Isi halaman Cara Bermain
   simpanan.js       Batas dan bagian wajib untuk memeriksa file impor
 fitur/            Modul fitur yang dimuat sebelum skrip utama
@@ -64,6 +65,7 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   kriminal.js       Dunia gelap & penjara: persiapan aksi, kru, kecurigaan, banding, kabur
   sekte.js          Kehidupan sekte: kegiatan, wibawa, duel, murid andalan
   istana.js         Istana Langit: titah, restu Kaisar, jabatan, murid, berkah dunia fana
+  wilayah.js        Peta Alam Abadi: gambar wilayah, penjelajahan, tas bahan, pasar, papan tugas
   simpanan.js       Ekspor & impor simpanan: pemeriksaan, pembersihan, cadangan
 ```
 
@@ -116,7 +118,7 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 ## Perdalaman Alam Abadi
 
 - [x] Tahap 1: Perbaikan
-- [ ] Tahap 2: Peta Alam Abadi
+- [x] Tahap 2: Peta Alam Abadi
 - [ ] Tahap 3: Pertarungan
 - [ ] Tahap 4: Alam rahasia
 - [ ] Tahap 5: Kediaman dan binatang roh

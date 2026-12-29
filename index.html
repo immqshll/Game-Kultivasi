@@ -91,6 +91,8 @@ label{display:block;text-align:left;font-weight:900;margin:10px 0 4px;font-size:
 .iw.scene{height:200px;margin:0 0 10px}.scene .vg{animation:tw 1.8s ease-in-out infinite alternate}.scene .cl2{animation:drift 14s ease-in-out infinite alternate}
 .dcard{display:flex;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:var(--soft)}.dcard .pva{width:78px;height:78px}.dcard>div:last-child{flex:1;min-width:0}.dcard>div>b{font-size:16px}
 .pv{display:flex;gap:12px;align-items:center;margin-bottom:6px}.pva{width:96px;height:96px;flex:none;border:2px solid var(--line);border-radius:50%;overflow:hidden;background:var(--soft)}.pv>div:last-child{flex:1;min-width:0}.pv>div>b{font-size:18px}
+.wpeta{position:relative;height:366px;border:2px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:3px 3px 0 var(--line);margin-bottom:10px}.wpeta>svg{width:100%;height:100%;display:block}
+.wtitik{position:absolute;transform:translate(-50%,-50%);width:112px;min-height:78px;padding:0;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1.15;text-shadow:0 1px 3px #000,0 0 2px #000}.wtitik span{width:44px;height:44px}.wtitik b{font-weight:900}.wtitik small{font-size:14px;font-weight:800;color:#fde68a}.wtitik.kunci small{color:#e5e7eb}.wtitik:active{transform:translate(-50%,-46%)}
 .scene{height:112px;margin-top:12px;border:2px solid var(--line);border-radius:14px;overflow:hidden;position:relative;box-shadow:3px 3px 0 var(--line)}
 .scene svg{width:100%;height:100%;display:block}
 .scene .cap{position:absolute;left:8px;top:6px;background:#0d1f1ad9;color:#f6d77a;font-size:12px;font-weight:900;padding:2px 9px;border-radius:8px;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -194,6 +196,8 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/sekte.js"></script>
 <script src="data/istana.js"></script>
 <script src="fitur/istana.js"></script>
+<script src="data/wilayah.js"></script>
+<script src="fitur/wilayah.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -650,6 +654,8 @@ function scene(){const c=S.cv,a=abd(),tod=(S.age*7+S.gen*3)%4,night=tod===3,rain
   g+=`<ellipse cx="60" cy="${fy+1}" rx="${fly?10:8}" ry="2" fill="#000" opacity="${fly?.12:.25}"/><g class="me">${c.r>=1?`<ellipse class="au" cx="60" cy="${fy-14}" rx="15" ry="22" fill="${col}" opacity=".4"/>`:''}${fly?`<path d="M42 ${fy+3} L80 ${fy-1} L84 ${fy+1}Z" fill="#e2e8f0" ${st}/><path d="M44 ${fy+2.5} L80 ${fy-.5}" stroke="#fff" stroke-width="1"/>`:''}<path d="M51 ${fy} Q52 ${fy-14} 60 ${fy-19} Q68 ${fy-14} 69 ${fy}Z" fill="${robe}" ${st}/><path d="M60 ${fy-19} Q68 ${fy-14} 69 ${fy} H63 Q64 ${fy-10} 60 ${fy-19}Z" fill="#000" opacity=".2"/>${c.r>=1?`<path d="M54 ${fy-8} H66" stroke="${dk(robe,.35)}" stroke-width="2"/>`:''}<circle cx="60" cy="${fy-23.5}" r="5.5" fill="${sk0}" ${st}/><path d="M54.4 ${fy-23} Q54 ${fy-30} 60 ${fy-30} Q66 ${fy-30} 65.6 ${fy-23} Q60 ${fy-27} 54.4 ${fy-23}Z" fill="${hc0}" ${st} stroke-width="1"/>${c.r>=1&&S.age>=13?`<circle cx="60" cy="${fy-31}" r="2.4" fill="${hc0}" ${st} stroke-width="1"/>`:''}</g>`;
   if(rain)g+='<g class="rn">'+Array.from({length:34},(_,i)=>`<path d="M${(i*37)%400} ${(i*23)%96} l-4 10" stroke="#dbeafe" stroke-width="1.3" opacity=".75"/>`).join('')+'</g>';
   return `<svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg><span class="cap">${esc(place)} · ${['Pagi','Siang','Senja','Malam'][tod]} · ${a?'Musim semi abadi':S.jail?'Balik jeruji':rain?'Musim hujan':'Musim kemarau'}</span>`}
+/* menambah pengalaman Dao dari kegiatan lain; tanpa jalan Dao, pengalamannya disimpan sampai jalan dipilih */
+function daoTambah(n){const d=cv().dao;if(!d||n<=0||d.lv>=9)return '';d.xp+=n;if(d.k==null)return ` Pengalaman Dao +${n} (tersimpan sampai aku memilih jalan Dao).`;let t=` Pengalaman Dao +${n}.`;while(d.lv<9&&d.xp>=(d.lv+1)*25){d.xp-=(d.lv+1)*25;d.lv++;if(d.k===4)S.life+=20;t+=` Pemahamanku naik: ${DLV[d.lv]}!`}return t}
 function fight(n,e,win,lose,ic,bg){
   const c=cv();
   const fin=res=>{S.st[res]++;if(res==='win')win();else if(res==='lose')lose();else{fx({hea:-R(0,6)});done('gate','#e5e7eb',`Aku berhasil kabur dari ${n}.`)}};
@@ -1267,7 +1273,7 @@ const ACT={
  slotSave:i=>{try{localStorage.setItem(KEY+'-slot'+i,JSON.stringify({t:new Date().toLocaleString('id-ID'),s:S}));toast('Tersimpan di slot '+(+i+1))}catch(e){toast('Gagal menyimpan')}},
  slotLoad:i=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY+'-slot'+i))}catch(e){}if(!d)return toast('Slot kosong');S=d.s;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';save();render();toast('Slot '+(+i+1)+' dimuat');if(!S.alive)deathScreen()},
  bodyT:()=>{const c=cv();if(c.body>=9)return;const cost=bodyC();if(c.stones<cost)return toast('Butuh '+bs(cost));if(!spend(25))return;c.stones-=cost;c.bxp+=8+R(0,8)+Math.floor(S.hea/20);fx({hea:-R(0,4)});let t=ch(['Aku menghantam batu karang dengan tubuhku sendiri.','Aku merendam tubuh dalam cairan obat yang mendidih.','Aku membiarkan petir kecil menyambar tubuhku.','Aku berlatih memikul bongkahan gunung.','Aku berendam di kolam es seribu tahun.']);while(c.body<9&&c.bxp>=(c.body+1)*30){c.bxp-=(c.body+1)*30;c.body++;S.life+=10;fx({hea:10});t+=` Tubuhku naik ke tahap ${BODY[c.body]}! Batas umur +10.`}done('fist','#fecaca',t)},
- daoPick:i=>{const c=cv();if(c.r<2)return toast('Butuh Pembangunan Fondasi');c.dao={k:+i,lv:0,xp:0};done('yin','#ddd6fe',`Aku mulai merenungkan ${DAO[+i][0]}.`)},
+ daoPick:i=>{const c=cv();if(c.r<2)return toast('Butuh Pembangunan Fondasi');c.dao={k:+i,lv:0,xp:c.dao&&c.dao.k==null?c.dao.xp||0:0};done('yin','#ddd6fe',`Aku mulai merenungkan ${DAO[+i][0]}.`)},
  daoMed:()=>{const d=cv().dao;if(d.k==null||d.lv>=9)return;if(!spend(15))return;d.xp+=6+Math.floor(S.sma/12)+R(0,6);let t=`Aku merenungkan ${DAO[d.k][0]} di puncak gunung.`;while(d.lv<9&&d.xp>=(d.lv+1)*25){d.xp-=(d.lv+1)*25;d.lv++;if(d.k===4)S.life+=20;t+=` Pemahamanku naik: ${DLV[d.lv]}!`}done('yin','#ddd6fe',t)},
  daoReset:()=>{cv().dao={k:null,lv:0,xp:0};done('yin','#e5e7eb','Aku melepaskan pemahaman Dao lamaku dan memulai dari awal.')},
  talMake:k=>{const c=cv(),cost=talC();if(c.stones<cost)return toast('Butuh '+bs(cost));if(!spend(10))return;c.stones-=cost;const nm=TAL.find(x=>x[0]===k)[1];if(P(talP())){const n=c.form>=6?2:1;c.tal[k]+=n;done('scroll','#fde68a',`Kuas rohku menari di atas kertas kuning... ${n} ${nm} jadi!`)}else done('scroll','#e5e7eb','Tinta qi meledak. Jimat gagal dibuat.')},
@@ -1562,7 +1568,7 @@ const ABT={
    sheet('Istana Langit',h)},
  aset:()=>{const c=cv();let h=`<p class="sub">Batu roh ${big(c.stones)} · kultivasi ×${caveMult()} dari kediaman terbaik</p><div class="sec">Kediaman abadi</div>`+CAVES.map((v,i)=>item('cave',i,v[3],S.caves.includes(i)?'#bbf7d0':'#fde68a',v[0],S.caves.includes(i)?'Milikku':`Kultivasi ×${v[2]}`,big(v[1])+' ◆',S.caves.includes(i)||c.stones<v[1])).join('');
    h+=`<p class="sub" style="margin-top:12px">Harta di dunia fana: ${rp(S.money)}. Bisa ditukar ke batu roh di Paviliun Harta.</p>`;sheet('Aset Abadi',h)},
- aktivitas:()=>{sheet('Aktivitas Abadi',`<div class="sec">Kehidupan abadi</div>`+item('dharma','','scroll','#ddd6fe','Dengar ceramah Dao Agung','Cerdas & qi naik')+item('peach','','heart','#fbcfe8','Perjamuan Persik Abadi','Bahagia & ketenaran naik')+item('garden','','herb','#bbf7d0','Berkebun herba abadi','Dapat banyak herba')+item('stars','','star','#bfdbfe','Membaca nasib di bintang','Peruntungan acak')+item('wf','','lotus','#bbf7d0','Bertapa di air terjun bintang','Bahagia, sehat & qi')+`<div class="sec">Petualangan</div>`+item('arena','','sword','#fecaca','Duel di Arena Langit','20 energi · batu roh & ketenaran')+item('wander','','plane','#bae6fd','Berkelana ke alam lain','Kitab, pusaka, cinta, atau bahaya')+item('descend','','house','#fde68a','Turun ke dunia fana','Kunjungi keluarga di bumi'))}
+ aktivitas:()=>{if(window.WLY)return WLY.v('peta');sheet('Aktivitas Abadi',`<div class="sec">Kehidupan abadi</div>`+item('dharma','','scroll','#ddd6fe','Dengar ceramah Dao Agung','Cerdas & qi naik')+item('peach','','heart','#fbcfe8','Perjamuan Persik Abadi','Bahagia & ketenaran naik')+item('garden','','herb','#bbf7d0','Berkebun herba abadi','Dapat banyak herba')+item('stars','','star','#bfdbfe','Membaca nasib di bintang','Peruntungan acak')+item('wf','','lotus','#bbf7d0','Bertapa di air terjun bintang','Bahagia, sehat & qi')+`<div class="sec">Petualangan</div>`+item('arena','','sword','#fecaca','Duel di Arena Langit','20 energi · batu roh & ketenaran')+item('wander','','plane','#bae6fd','Berkelana ke alam lain','Kitab, pusaka, cinta, atau bahaya')+item('descend','','house','#fde68a','Turun ke dunia fana','Kunjungi keluarga di bumi'))}
 };
 const SUB={
  main:()=>cvSheet(),
@@ -1732,6 +1738,7 @@ const CHEATS={
  RAJABAYANGAN:['Kelicinan & nama 100, polisi tidak curiga, persiapan aksi penuh',()=>{if(window.KRM){KRM.fix();const g=S.krim;g.licin=100;g.nama=100;g.curiga=0;if(g.target)g.siap={intai:3,alat:3,rute:3}}}],
  KESAYANGANGURU:['Wibawa 100, semua orang sekte & murid andalan sayang padaku',()=>{if(window.SKT){SKT.fix();const g=S.sekte;g.wib=100;SKT.semua().forEach(p=>{p.rel=100;if(p.bk!=null)p.ah=100})}}],
  KESAYANGANKAISAR:['Restu Kaisar 100, jasa 400, semua pejabat langit sayang padaku',()=>{if(window.IST){IST.fix();const g=S.istana;g.restu=100;g.jasa=Math.max(400,g.jasa);if(g.org)Object.values(g.org).forEach(p=>p.rel=100)}}],
+ PETALANGIT:['Semua wilayah Alam Abadi terbuka & dijelajahi 100%, 20 tiap bahan, semua penghuninya sayang padaku',()=>{if(window.WLY){WLY.fix();const g=S.wilayah;g.bebas=1;DATA.wilayah.w.forEach(w=>g.jl[w.id]=100);Object.keys(DATA.wilayah.bahan).forEach(b=>g.bahan[b]+=20);Object.values(g.org).forEach(p=>p.rel=100);if(!abd())toast('Terpasang. Terlihat setelah naik ke Alam Abadi')}}],
  RESETTAHUN:['Aktivitas tahun ini bisa diulang',()=>S.done={}]
 };
 const cheatStatus=()=>`Status: Abadi ${S.cheat.imm?'ON':'off'} · Energi ∞ ${S.cheat.nrg?'ON':'off'} · Terobosan pasti ${S.cheat.sure?'ON':'off'} · Kerja bebas ${S.cheat.job?'ON':'off'}`;
@@ -1765,7 +1772,7 @@ $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},fight,checkDeath,daoTambah,SECRET,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();
