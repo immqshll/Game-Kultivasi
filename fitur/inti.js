@@ -242,7 +242,7 @@ window.INTI = (function () {
   I.chip = t => `<span class="kz-chip">${t}</span>`;
 
   document.head.insertAdjacentHTML('beforeend', `<style>
-.kz-p{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--mut)}
+.kz-p{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--mut)}
 .kz-bar{height:8px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft);margin-bottom:10px}
 .kz-bar i{display:block;height:100%;background:var(--gold)}
 .kz-q{font-family:inherit!important;font-size:20px!important;line-height:1.3!important}
@@ -252,7 +252,7 @@ window.INTI = (function () {
 .kz-f{font-weight:800;min-height:1.4em;margin:10px 0 0}
 .kz-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dashed color-mix(in srgb,var(--line) 25%,transparent);font-size:14px;font-weight:700}
 .kz-row span{color:var(--mut)}.kz-row b{text-align:right}
-.kz-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 9px;border:2px solid var(--line);border-radius:999px;background:var(--soft);font-size:13px;font-weight:800}
+.kz-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 9px;border:2px solid var(--line);border-radius:999px;background:var(--soft);font-size:14px;font-weight:800}
 .mg-bar{position:relative;height:34px;border:2.5px solid var(--line);border-radius:10px;background:var(--soft);margin:12px 0;overflow:hidden}
 .mg-z{position:absolute;top:0;bottom:0;background:#22c55e}.mg-m{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--line);border-radius:3px}
 .mg-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px auto;max-width:260px}

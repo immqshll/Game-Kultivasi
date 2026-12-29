@@ -54,6 +54,7 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   faksi.js          6 faksi: misi, keuntungan, pasangan yang bersaing
   lelanglangit.js   Gaya dan selera saingan Balai Lelang Langit
   jalan.js          Tiga Jalan Agung: langkah, prinsip Dao, maklumat, perintah
+  navigasi.js       Tab menu, indeks pencarian, kata semakna, letak pemandangan
   panduan.js        Isi halaman Cara Bermain
   simpanan.js       Batas dan bagian wajib untuk memeriksa file impor
 fitur/            Modul fitur yang dimuat sebelum skrip utama
@@ -82,6 +83,7 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   faksi.js          Reputasi faksi (FKS.ubah dipanggil fitur lain)
   lelanglangit.js   Balai Lelang Langit: ruang lelang, titip jual
   jalan.js          Jalan Agung: Kaisar Langit, Pencipta Dao, Penguasa Sekte
+  navigasi.js       Tab, pencarian, pemandangan layar utama, ukuran teks
   simpanan.js       Ekspor & impor simpanan: pemeriksaan, pembersihan, cadangan
 ```
 
@@ -139,4 +141,10 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - [x] Tahap 4: Alam rahasia
 - [x] Tahap 5: Kediaman dan binatang roh
 - [x] Tahap 6: Ekonomi, hubungan, tujuan akhir
-- [ ] Tahap 7: Tampilan
+- [x] Tahap 7: Tampilan
+
+## Menambah menu
+
+- Tombol di menu utama otomatis ikut terindeks oleh pencarian. Submenu yang ingin bisa dicari langsung perlu satu baris di `indeks` pada `data/navigasi.js`.
+- Bagian baru di menu bertab masuk ke tab `lain` sampai polanya ditambahkan di `tab`.
+- Teks penting minimal 14px. Warna judul memakai `--judul`, supaya terbaca di mode terang dan gelap.

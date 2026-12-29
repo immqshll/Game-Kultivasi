@@ -13,7 +13,7 @@ window.TRG = (function () {
   const T0 = {}, tek = id => KS.TECH[id] || (id === 'ciptaan' ? { cp: 50, q: 0, n: 'Kitab ciptaanku' } : T0), cipta = () => window.JLN && JLN.punyaJurus() ? ['ciptaan'] : [], punya = () => C().techs.filter(id => J(id) && !J(id).umum).concat(cipta()), mutuK = id => tek(id).cp + tek(id).q;
   M.fix = () => { const s = S(); if (!s) return; if (window.JLN) JLN.fix(); if (!s.tarung || typeof s.tarung !== 'object') s.tarung = {}; if (!Array.isArray(s.tarung.jurus)) s.tarung.jurus = []; s.tarung.jurus = [0, 1, 2].map(i => { const x = s.tarung.jurus[i]; return typeof x === 'string' && J(x) && punya().includes(x) ? x : null }).map((x, i, a) => x && a.indexOf(x) === i ? x : null) };
   // slot kosong diisi kitab terbaik yang belum dipakai
-  M.susunan = () => { M.fix(); const p = S().tarung.jurus, sisa = punya().filter(x => !p.includes(x)).sort((a, b) => mutuK(b) - mutuK(a)); const u = ['beruntun', 'napas']; return p.map(x => x || sisa.shift() || u.shift()).filter(Boolean) };
+  M.susunan = () => { M.fix(); const p = S().tarung.jurus, sisa = punya().filter(x => !p.includes(x)).sort((a, b) => mutuK(b) - mutuK(a)); const u = ['beruntun', 'napas', 'hentak']; return p.map(x => x || sisa.shift() || u.shift()).filter(Boolean) };
 
   /* ---------- elemen & musuh ---------- */
   M.lawanEl = (a, b) => !a || !b ? 0 : D().kuat[a].includes(b) ? 1 : D().kuat[b].includes(a) ? -1 : 0;

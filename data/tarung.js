@@ -9,9 +9,10 @@ DATA.tarung = {
   /* jurus: n nama, j jeda (ronde), d kekuatan, x jumlah pukulan, bakar/racun/lemah = ronde atau tumpukan, beku = peluang,
      per/pulih = bagian dari HP penuhku, serap = bagian kerusakan yang jadi HP, bersih, hindar, pasti, pecah (hancurkan perisai), cepat (kurangi jeda jurus lain) */
   jurus: {
-    // dua jurus umum tanpa kitab, mengisi slot yang masih kosong
+    // tiga jurus umum tanpa kitab, mengisi slot yang masih kosong
     beruntun: { n: 'Tinju Beruntun', j: 2, d: .9, x: 2, umum: 1, t: 'Dua pukulan cepat' },
     napas: { n: 'Atur Napas', j: 4, d: .6, pulih: .16, umum: 1, t: 'Pulihkan sedikit HP' },
+    hentak: { n: 'Hentakan Kaki', j: 3, d: 1.4, umum: 1, t: 'Satu hentakan keras' },
     dasar: { n: 'Telapak Qi', j: 2, d: 1.5, pulih: .06, t: 'Serangan ringan, pulih sedikit' },
     apiMerah: { n: 'Bunga Api', j: 3, d: 1.1, bakar: 3, t: 'Membakar 3 ronde' },
     airTenang: { n: 'Arus Balik', j: 4, d: 1, pulih: .22, bersih: 1, t: 'Pulihkan HP dan hapus efek buruk' },

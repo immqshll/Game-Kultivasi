@@ -15,7 +15,7 @@
    PICTURE: avatar yang tumbuh dan berhenti menua saat ranahnya tinggi, dikelilingi aura ranah
    COLOUR and TYPE: kertas beras, tinta hitam, giok hijau, merah segel; Cinzel + Nunito
    LAYOUT: kolom ponsel, panel profil, panel kultivasi, log tahunan, tombol UMUR besar di bawah */
-:root{color-scheme:light dark;--bg:light-dark(#efe8d6,#0f1513);--card:light-dark(#fffdf6,#18211e);--ink:light-dark(#1a1a1a,#ece8dc);--mut:light-dark(#5c574c,#9fb0a8);--line:light-dark(#1a1a1a,#000);--red:#c0392b;--jade:#0f8a6b;--gold:#d4a017;--soft:light-dark(#f4eedd,#22302b)}
+:root{color-scheme:light dark;--bg:light-dark(#efe8d6,#0f1513);--card:light-dark(#fffdf6,#18211e);--ink:light-dark(#1a1a1a,#ece8dc);--mut:light-dark(#5c574c,#9fb0a8);--line:light-dark(#1a1a1a,#000);--red:#c0392b;--judul:light-dark(#b83227,#f2897d);--jade:#0c7a5e;--gold:#d4a017;--soft:light-dark(#f4eedd,#22302b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -28,24 +28,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top h1{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0}
 .sub{color:var(--mut);font-size:14px;font-weight:700}
 .money{font-weight:900;font-size:16px;white-space:nowrap}
-.ibtn{margin-left:auto;align-self:flex-start;width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--jade);color:#fff;font-size:20px;font-weight:900;box-shadow:2px 2px 0 var(--line)}
+.ibtn{flex:none;margin-left:auto;align-self:flex-start;width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--jade);color:#fff;font-size:20px;font-weight:900;box-shadow:2px 2px 0 var(--line)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px}
-.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 34px;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.bar{display:grid;grid-template-columns:74px minmax(0,1fr) 40px;align-items:center;gap:6px;font-size:14px;font-weight:700}
 .bar .t,.qb{height:12px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft)}
 .bar .f,.qb i{display:block;height:100%;transition:width .4s}
 .bar .n{text-align:right}
 .cv{margin-top:10px;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#0d1f1a;color:#f3efe2;box-shadow:3px 3px 0 var(--line)}
 .cv b{font:700 16px Cinzel,Georgia,serif;display:block}
-.cv small{font-size:13px;color:#b9cfc6;font-weight:700}
+.cv small{font-size:14px;color:#b9cfc6;font-weight:700}
 .cv .qb{display:block;margin-top:4px;border-color:#000;background:#1f3a32}
-.cv .st{margin-left:auto;text-align:right;font:700 13px Nunito;white-space:nowrap;color:#f6d77a}
+.cv .st{margin-left:auto;text-align:right;font:700 14px Nunito;white-space:nowrap;color:#f6d77a}
 .log{flex:1;margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .yr{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:8px 12px}
-.yr h3{margin:0 0 4px;font:700 16px Cinzel,Georgia,serif;color:var(--red)}
+.yr h3{margin:0 0 4px;font:700 16px Cinzel,Georgia,serif;color:var(--judul)}
 .yr p{margin:2px 0;font-size:15px}
 .nav{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--card);border-top:2px solid var(--line);z-index:5}
 .nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 88px repeat(2,minmax(0,1fr));align-items:end;gap:4px}
-.nb{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:900;min-height:52px;justify-content:flex-end}
+.nb{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;font-weight:900;min-height:52px;justify-content:flex-end}
 .nb svg{width:30px;height:30px}
 .age{width:84px;height:84px;margin-top:-34px;border-radius:50%;border:3px solid var(--line);background:var(--red);color:#fff;font:700 15px/1 Cinzel,serif;box-shadow:3px 3px 0 var(--line)}
 .age span{display:block;font-size:32px;font-family:Nunito;font-weight:900}
@@ -57,14 +57,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes pop{from{transform:scale(.92);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheet,.card{animation:none}.bar .f,.qb i{transition:none}}
 .sheet h2,.card h2{font:700 24px/1.15 Cinzel,Georgia,serif;margin:0 0 8px;text-wrap:balance}
-.hd{display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--card);padding:4px 0 6px;z-index:1}.hd h2{margin:0}
+.hd{display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--card);padding:4px 0 6px;z-index:1}.hd{flex-wrap:wrap}.hd h2{margin:0;flex:1;overflow-wrap:anywhere}
 .x{margin-left:auto;width:44px;height:44px;flex:none;border:2px solid var(--line);border-radius:50%;background:var(--soft);font-weight:900}
 .bk{width:44px;height:44px;flex:none;border:2px solid var(--line);border-radius:50%;background:var(--soft);font-weight:900;font-size:22px}
-.sec{font:700 16px Cinzel,Georgia,serif;color:var(--red);margin:14px 0 6px}
+.sec{font:700 16px Cinzel,Georgia,serif;color:var(--judul);margin:14px 0 6px}
 .item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;margin:6px 0;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--soft);box-shadow:2px 2px 0 var(--line)}
 .item[disabled]{opacity:.45;cursor:not-allowed}
 .item .ic{width:40px;height:40px;flex:none}
-.item .tx{flex:1}.item .tx b{display:block}.item .tx small{color:var(--mut);font-size:13px;font-weight:700}
+.item .tx{flex:1}.item .tx b{display:block}.item .tx small{color:var(--mut);font-size:14px;font-weight:700}
 .item .r{font-weight:900;font-size:14px;white-space:nowrap}
 .item.hl{background:light-dark(#fff3c4,#3a3216);border-color:var(--gold)}
 .pic{width:150px;height:150px;margin:0 auto 6px}
@@ -80,19 +80,20 @@ label{display:block;text-align:left;font-weight:900;margin:10px 0 4px;font-size:
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:#0d1f1a;color:#f6d77a;border:2px solid var(--gold);padding:10px 16px;border-radius:12px;font-weight:900;z-index:20;max-width:90vw;text-align:center}
 .bt{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:start;margin-top:4px}
 .fg{text-align:center;min-width:0}.fg .pp{width:84px;height:84px;margin:0 auto;border:2px solid var(--line);border-radius:50%;background:var(--soft);overflow:hidden}
-.fg b{display:block;font-size:13px;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}.fg small{font-size:12px;font-weight:800;color:var(--mut)}
+.fg b{display:block;font-size:14px;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}.fg small{font-size:14px;font-weight:800;color:var(--mut)}
 .hp{height:12px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft);margin-top:4px}.hp i{display:block;height:100%;transition:width .3s}
-.vs{font:700 22px Cinzel,Georgia,serif;color:var(--red);align-self:center}
+.vs{font:700 22px Cinzel,Georgia,serif;color:var(--judul);align-self:center}
 .blog{text-align:left;font-size:14px;min-height:84px;background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:6px 10px;margin:10px 0 4px}.blog p{margin:2px 0}.blog p:last-child{font-weight:800}
-.efs{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}.efs.kiri{justify-content:flex-start;align-items:center;gap:6px;font-size:14px}.ef{font-size:12px;font-weight:800;line-height:1.3;border:1.5px solid var(--line);border-radius:8px;padding:0 6px;color:#111}.efs.kiri .ef{font-size:14px;padding:2px 8px}
+.efs{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}.efs.kiri{justify-content:flex-start;align-items:center;gap:6px;font-size:14px}.ef{font-size:14px;font-weight:800;line-height:1.3;border:1.5px solid var(--line);border-radius:8px;padding:0 6px;color:#111}.efs.kiri .ef{font-size:14px;padding:2px 8px}
 .niat{margin-top:8px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;text-align:left;background:#eff6ff;color:#111}.niat small,.niat span{display:block;font-size:14px;line-height:1.35}.niat b{font-size:16px}.niat.besar{background:#fecaca}
 .bpot{width:140px;height:140px;margin:0 auto 4px}.bpot svg{width:100%;height:100%;display:block}
 .rjl{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}.rjl i{font-style:normal;font-weight:800;font-size:14px;width:32px;height:32px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--soft)}.rjl .ok{background:#bbf7d0;color:#111}.rjl .kini{background:#fde68a;color:#111;box-shadow:0 0 0 3px var(--red)}
-.bjr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.bjr .btn{margin:0;padding:6px 4px;min-height:64px;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}.bjr small{font-size:12px;font-weight:700}
-@media(max-width:370px){.bjr .btn{font-size:12.5px;padding:6px 1px}}
+.bjr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.bjr .btn{margin:0;padding:6px 4px;min-height:64px;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}.bjr small{font-size:14px;font-weight:700}
+@media(max-width:370px){.bjr{grid-template-columns:1fr}.bjr .btn{min-height:48px}.stats{grid-template-columns:1fr}}
+.teks1 .bjr,.teks2 .bjr,.teks1 .stats,.teks2 .stats{grid-template-columns:1fr}.teks1 .bjr .btn,.teks2 .bjr .btn{min-height:48px}
 .bmv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.bmv .btn{margin:0;font-size:14px;min-height:46px}.btn:disabled{opacity:.45}
 .hit{animation:hit .32s}@keyframes hit{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.wb{display:grid;grid-template-columns:minmax(0,1fr) 96px 30px;gap:8px;align-items:center;font-size:13px;font-weight:800;margin:6px 0}.wb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wb i{height:10px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}.wb i b{display:block;height:100%}.wb em{font-style:normal;text-align:right;color:var(--mut)}
+.wb{display:grid;grid-template-columns:minmax(0,1fr) 96px 34px;gap:8px;align-items:center;font-size:14px;font-weight:800;margin:6px 0}.wb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wb i{height:10px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}.wb i b{display:block;height:100%}.wb em{font-style:normal;text-align:right;color:var(--mut)}
 .wcard{border:2px solid;border-radius:12px;padding:10px 12px;margin:4px 0 8px;background:var(--soft)}.wcard>b{font-size:15px}
 .iw.scene{height:200px;margin:0 0 10px}.scene .vg{animation:tw 1.8s ease-in-out infinite alternate}.scene .cl2{animation:drift 14s ease-in-out infinite alternate}
 .dcard{display:flex;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:var(--soft)}.dcard .pva{width:78px;height:78px}.dcard>div:last-child{flex:1;min-width:0}.dcard>div>b{font-size:16px}
@@ -101,16 +102,16 @@ label{display:block;text-align:left;font-weight:900;margin:10px 0 4px;font-size:
 .wtitik{position:absolute;transform:translate(-50%,-50%);width:112px;min-height:78px;padding:0;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1.15;text-shadow:0 1px 3px #000,0 0 2px #000}.wtitik span{width:44px;height:44px}.wtitik b{font-weight:900}.wtitik small{font-size:14px;font-weight:800;color:#fde68a}.wtitik.kunci small{color:#e5e7eb}.wtitik:active{transform:translate(-50%,-46%)}
 .scene{height:112px;margin-top:12px;border:2px solid var(--line);border-radius:14px;overflow:hidden;position:relative;box-shadow:3px 3px 0 var(--line)}
 .scene svg{width:100%;height:100%;display:block}
-.scene .cap{position:absolute;left:8px;top:6px;background:#0d1f1ad9;color:#f6d77a;font-size:12px;font-weight:900;padding:2px 9px;border-radius:8px;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chips span{font-size:12px;font-weight:900;padding:1px 7px;border-radius:7px;border:1.5px solid var(--line)}
+.scene .cap{position:absolute;left:8px;top:6px;background:#0d1f1ad9;color:#f6d77a;font-size:14px;font-weight:900;padding:2px 9px;border-radius:8px;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chips span{font-size:14px;font-weight:900;padding:1px 7px;border-radius:7px;border:1.5px solid var(--line)}
 .chips .up{background:#bbf7d0;color:#14532d}.chips .dn{background:#fecaca;color:#7f1d1d}
 @media(prefers-reduced-motion:reduce){.hit{animation:none}.hp i{transition:none}}
 .th{margin-top:10px;font-size:14px;font-style:italic;font-weight:700;color:var(--mut);background:var(--soft);border:2px dashed var(--line);border-radius:12px;padding:6px 10px}
 .msg{display:flex;gap:8px;align-items:flex-start;margin:7px 0 2px}.msg .ma{width:36px;height:36px;flex:none;border:2px solid var(--line);border-radius:50%;overflow:hidden;background:var(--soft)}.msg .ma svg{width:100%;height:100%;display:block}
-.mb{background:light-dark(#e0f2fe,#16324a);border:2px solid var(--line);border-radius:4px 12px 12px 12px;padding:4px 10px;font-size:14px;min-width:0}.mb b{display:block;font-size:12px;color:var(--mut)}
-.news{margin-top:7px;font-size:13px;font-weight:800;background:light-dark(#fef3c7,#3a3216);border:1.5px solid var(--line);border-radius:8px;padding:3px 8px}
+.mb{background:light-dark(#e0f2fe,#16324a);border:2px solid var(--line);border-radius:4px 12px 12px 12px;padding:4px 10px;font-size:14px;min-width:0}.mb b{display:block;font-size:14px;color:var(--mut)}
+.news{margin-top:7px;font-size:14px;font-weight:800;background:light-dark(#fef3c7,#3a3216);border:1.5px solid var(--line);border-radius:8px;padding:3px 8px}
 .qt{font-style:italic;text-align:center;font-weight:700;margin:4px 0 8px}
-.bar .n{position:relative}.dl{position:absolute;right:calc(100% + 3px);top:-2px;font-style:normal;font-size:11px;font-weight:900;background:var(--card);border-radius:5px;padding:0 3px;animation:dl 1.8s ease-out forwards}.dl.up{color:#16a34a}.dl.dn{color:#dc2626}
+.bar .n{position:relative}.dl{position:absolute;right:calc(100% + 3px);top:-2px;font-style:normal;font-size:14px;font-weight:900;background:var(--card);border-radius:5px;padding:0 3px;animation:dl 1.8s ease-out forwards}.dl.up{color:#16a34a}.dl.dn{color:#dc2626}
 @keyframes dl{0%{opacity:0;transform:translateY(5px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 .yr.nyr{animation:nyr .5s ease-out}@keyframes nyr{from{transform:translateY(-14px) scale(.97);opacity:0}}
 .scene .cl{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(42px)}}
@@ -125,20 +126,32 @@ label{display:block;text-align:left;font-weight:900;margin:10px 0 4px;font-size:
 @media(prefers-reduced-motion:reduce){.scene *,.dl,.yr.nyr{animation:none!important}}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .card .chips{justify-content:center;margin:2px 0 8px}
-.story{text-align:left;font-size:13px;font-weight:700;color:var(--mut);margin:4px 0}.story b{color:var(--red)}
+.story{text-align:left;font-size:14px;font-weight:700;color:var(--mut);margin:4px 0}.story b{color:var(--judul)}
 .achbar{height:12px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft);margin:6px 0 10px}.achbar i{display:block;height:100%;background:var(--gold)}
-.help h3{font:700 16px Cinzel,Georgia,serif;color:var(--red);margin:12px 0 4px}.help p{margin:4px 0;font-size:15px}
-.tag{display:inline-block;font-size:12px;font-weight:900;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;vertical-align:middle}
+.help h3{font:700 16px Cinzel,Georgia,serif;color:var(--judul);margin:12px 0 4px}.help p{margin:4px 0;font-size:15px}
+.tag{display:inline-block;font-size:14px;font-weight:900;padding:1px 7px;border-radius:6px;background:var(--red);color:#fff;vertical-align:middle}
 .mini{display:flex;gap:6px 10px;flex-wrap:wrap;justify-content:center;font-size:14px;font-weight:700;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;margin:6px 0 10px}
 .grid2 div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--mut);padding:3px 0}
 .grid2 b{text-align:right}
 @media(max-width:380px){.grid2{grid-template-columns:1fr}}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
-.ach div{border:2px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;font-weight:800;background:var(--soft)}
+.ach div{border:2px solid var(--line);border-radius:10px;padding:6px 8px;font-size:14px;font-weight:800;background:var(--soft)}
 .ach div.no{opacity:.4}
 body.abadi{--bg:light-dark(#f6eed2,#15121f);--soft:light-dark(#fbf3d9,#2a2438);background-image:radial-gradient(circle at 20% 10%,#facc1533,transparent 45%),radial-gradient(circle at 85% 70%,#c084fc26,transparent 45%)}
 body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(#a16207,#facc15)}
+[hidden]{display:none!important}
+.lipat summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;margin:6px 0;border:2px dashed var(--line);border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;list-style:none}.lipat summary::-webkit-details-marker{display:none}.lipat summary:before{content:'▸';font-size:18px}.lipat[open] summary:before{content:'▾'}
+.money{white-space:normal}.cv b,.item .tx b{overflow-wrap:anywhere}.item .r{max-width:44%;white-space:normal;text-align:right}
+@media(max-width:370px){.nav{padding-left:4px;padding-right:4px}.nb{letter-spacing:-.5px;padding:0}.nav .in{grid-template-columns:repeat(2,minmax(0,1fr)) 84px repeat(2,minmax(0,1fr));gap:2px}}
+.cr{width:44px;height:44px;flex:none;border:2px solid var(--line);border-radius:50%;background:var(--gold);color:#1a1a1a;padding:9px}.cr svg{width:100%;height:100%;display:block}.cr~.x{margin-left:0}
+.tabs{flex:0 0 100%;display:flex;gap:6px;overflow-x:auto;padding:3px 2px 5px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;position:relative;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--soft);font-weight:900;font-size:14px;white-space:nowrap}.tabs .on{background:var(--jade);color:#fff}
+.titik{position:absolute;right:3px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+.sorot{outline:4px solid var(--gold);outline-offset:2px;animation:sorot .5s ease-in-out 3 alternate}@keyframes sorot{to{outline-color:transparent}}
+button.scene{display:block;width:100%;padding:0;text-align:left;background:none}#scn{cursor:default}.abadi #scn{cursor:pointer}
+.teks1{--z:1.1}.teks2{--z:1.2}.teks1 :is(#app,.sheet,.card,.toast),.teks2 :is(#app,.sheet,.card,.toast){zoom:var(--z)}.teks1 .sheet,.teks2 .sheet{max-height:calc(88vh/var(--z))}.teks1 .card,.teks2 .card{max-height:calc(90vh/var(--z))}
+@media(prefers-reduced-motion:reduce){.sorot{animation:none}}
 </style>
 </head>
 <body>
@@ -157,7 +170,7 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
     <div class="th" id="th"></div>
     <button class="cv" id="cvBtn"></button>
   </div>
-  <div class="scene" id="scn" role="img" aria-label="Pemandangan tempat tinggal"></div>
+  <button class="scene" id="scn" aria-label="Pemandangan tempat tinggal"></button>
   <div class="log" id="log"></div>
 </div>
 <nav class="nav"><div class="in">
@@ -220,6 +233,8 @@ body.abadi .yr{border-left-color:var(--gold)}body.abadi .yr h3{color:light-dark(
 <script src="fitur/lelanglangit.js"></script>
 <script src="data/jalan.js"></script>
 <script src="fitur/jalan.js"></script>
+<script src="data/navigasi.js"></script>
+<script src="fitur/navigasi.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -619,7 +634,11 @@ function scanBio(){if(!S.bio)S.bio=[];let i=Math.max(0,S.bioP||0);for(;i<S.log.l
 function snap(){const c=S.cv;return {m:S.money,s:c.stones,lv:L(),hap:S.hap,hea:S.hea,sma:S.sma,loo:S.loo,karma:S.karma,fame:S.fame}}
 const CHP=[['m','Uang',v=>rp(v)],['s','◆',v=>big(v)],['lv','Tahap',v=>v],['hap','Bahagia'],['hea','Sehat'],['sma','Cerdas'],['loo','Rupawan'],['karma','Karma'],['fame','Tenar']];
 const chips=d=>{if(!d)return '';const h=CHP.filter(x=>d[x[0]]).map(([k,n,f])=>`<span class="${d[k]>0?'up':'dn'}">${n} ${d[k]>0?'+':'−'}${f?f(Math.abs(d[k])):Math.abs(d[k])}</span>`).join('');return h?`<div class="chips">${h}</div>`:''};
+// tokohku berdiri di x=60 dengan kaki di y=fy; mulai Inti Emas dia berdiri di atas pedang terbang
+function sosok(fy,bebas){const c=S.cv,a=abd(),fly=c.r>=3&&bebas,st='stroke="#111" stroke-width="1.4" stroke-linejoin="round"',col=REALM[c.r].c,robe=c.r>=1?(sect()?sect().c:a?'#fde68a':'#f5f5f4'):(S.g==='m'?'#3b82f6':'#ec4899'),sk0=SKIN[S.skin||0]||SKIN[0],hc0=S.age>=60?'#d6d3d1':HAIR[S.hair||0]||HAIR[0];
+  return `<ellipse cx="60" cy="${fy+1}" rx="${fly?10:8}" ry="2" fill="#000" opacity="${fly?.12:.25}"/><g class="me">${c.r>=1?`<ellipse class="au" cx="60" cy="${fy-14}" rx="15" ry="22" fill="${col}" opacity=".4"/>`:''}${fly?`<path d="M42 ${fy+3} L80 ${fy-1} L84 ${fy+1}Z" fill="#e2e8f0" ${st}/><path d="M44 ${fy+2.5} L80 ${fy-.5}" stroke="#fff" stroke-width="1"/>`:''}<path d="M51 ${fy} Q52 ${fy-14} 60 ${fy-19} Q68 ${fy-14} 69 ${fy}Z" fill="${robe}" ${st}/><path d="M60 ${fy-19} Q68 ${fy-14} 69 ${fy} H63 Q64 ${fy-10} 60 ${fy-19}Z" fill="#000" opacity=".2"/>${c.r>=1?`<path d="M54 ${fy-8} H66" stroke="${dk(robe,.35)}" stroke-width="2"/>`:''}<circle cx="60" cy="${fy-23.5}" r="5.5" fill="${sk0}" ${st}/><path d="M54.4 ${fy-23} Q54 ${fy-30} 60 ${fy-30} Q66 ${fy-30} 65.6 ${fy-23} Q60 ${fy-27} 54.4 ${fy-23}Z" fill="${hc0}" ${st} stroke-width="1"/>${c.r>=1&&S.age>=13?`<circle cx="60" cy="${fy-31}" r="2.4" fill="${hc0}" ${st} stroke-width="1"/>`:''}</g>`}
 function scene(){const c=S.cv,a=abd(),tod=(S.age*7+S.gen*3)%4,night=tod===3,rain=!a&&!S.jail&&(S.age*5+S.gen)%3===0;
+  if(a&&!S.jail){const n=NAV.latar(tod,k=>sosok(k,true));if(n)return n}
   const SK=(a?[['#fff7d6','#f6c56b'],['#fffbe8','#fcd581'],['#ffd3a1','#d38cd0'],['#2a1f5c','#6b4aa0']]:[['#ffe2b3','#9fd3f2'],['#7cc6f2','#d6efff'],['#f59e6b','#6d4c9f'],['#0a1633','#233766']])[tod];
   let kind,place;
   if(S.jail){kind='jail';place='Penjara'}else if(a){kind='sky';place=S.caves.length?CAVES[Math.max(...S.caves)][0]:'Alam Abadi'}
@@ -671,9 +690,7 @@ function scene(){const c=S.cv,a=abd(),tod=(S.age*7+S.gen*3)%4,night=tod===3,rain
   if(kind==='village')g+=[150,205,300].map((x,i)=>`<circle class="sm" style="animation-delay:${i*1.2}s" cx="${x+6}" cy="${62+(i===1?-4:0)}" r="4" fill="#e5e7eb"/>`).join('');
   if(night)g+=`<rect width="400" height="112" fill="#000a24" opacity=".1"/>`;
   if(night&&(kind==='village'||kind==='mount'||kind==='sect'))g+=[[110,80],[180,90],[240,76],[320,88],[370,70]].map(([x,y],i)=>`<circle class="ff" style="animation-delay:${i*.5}s" cx="${x}" cy="${y}" r="1.8" fill="#fde047"/>`).join('');
-  const fly=c.r>=3&&kind!=='jail',fy=(kind==='sky'?94:100)-(fly?12:0),col=REALM[c.r].c,robe=c.r>=1?(sect()?sect().c:a?'#fde68a':'#f5f5f4'):(S.g==='m'?'#3b82f6':'#ec4899');
-  const sk0=SKIN[S.skin||0]||SKIN[0],hc0=S.age>=60?'#d6d3d1':HAIR[S.hair||0]||HAIR[0];
-  g+=`<ellipse cx="60" cy="${fy+1}" rx="${fly?10:8}" ry="2" fill="#000" opacity="${fly?.12:.25}"/><g class="me">${c.r>=1?`<ellipse class="au" cx="60" cy="${fy-14}" rx="15" ry="22" fill="${col}" opacity=".4"/>`:''}${fly?`<path d="M42 ${fy+3} L80 ${fy-1} L84 ${fy+1}Z" fill="#e2e8f0" ${st}/><path d="M44 ${fy+2.5} L80 ${fy-.5}" stroke="#fff" stroke-width="1"/>`:''}<path d="M51 ${fy} Q52 ${fy-14} 60 ${fy-19} Q68 ${fy-14} 69 ${fy}Z" fill="${robe}" ${st}/><path d="M60 ${fy-19} Q68 ${fy-14} 69 ${fy} H63 Q64 ${fy-10} 60 ${fy-19}Z" fill="#000" opacity=".2"/>${c.r>=1?`<path d="M54 ${fy-8} H66" stroke="${dk(robe,.35)}" stroke-width="2"/>`:''}<circle cx="60" cy="${fy-23.5}" r="5.5" fill="${sk0}" ${st}/><path d="M54.4 ${fy-23} Q54 ${fy-30} 60 ${fy-30} Q66 ${fy-30} 65.6 ${fy-23} Q60 ${fy-27} 54.4 ${fy-23}Z" fill="${hc0}" ${st} stroke-width="1"/>${c.r>=1&&S.age>=13?`<circle cx="60" cy="${fy-31}" r="2.4" fill="${hc0}" ${st} stroke-width="1"/>`:''}</g>`;
+  g+=sosok((kind==='sky'?94:100)-(c.r>=3&&kind!=='jail'?12:0),kind!=='jail');
   if(rain)g+='<g class="rn">'+Array.from({length:34},(_,i)=>`<path d="M${(i*37)%400} ${(i*23)%96} l-4 10" stroke="#dbeafe" stroke-width="1.3" opacity=".75"/>`).join('')+'</g>';
   return `<svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg><span class="cap">${esc(place)} · ${['Pagi','Siang','Senja','Malam'][tod]} · ${a?'Musim semi abadi':S.jail?'Balik jeruji':rain?'Musim hujan':'Musim kemarau'}</span>`}
 /* menambah pengalaman Dao dari kegiatan lain; tanpa jalan Dao, pengalamannya disimpan sampai jalan dipilih */
@@ -1011,13 +1028,14 @@ const EV=[
 const ovs=$('#ovs');
 function close(ov){ov.remove()}
 function sheet(title,html,bind,back){
+  if(NAV.panen)return NAV.tampung(title,html);
   const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(title)}"><div class="hd">${back?'<button class="bk" aria-label="Kembali">‹</button>':''}<h2>${esc(title)}</h2><button class="x" aria-label="Tutup">✕</button></div>${html}</div>`;
   ovs.appendChild(ov);
   const shut=()=>{close(ov);lastSheet=null;if(S&&!S.alive&&!ovs.children.length)deathScreen()};
   ov.querySelector('.x').onclick=shut;ov.onclick=e=>{if(e.target===ov)shut()};
   if(back)ov.querySelector('.bk').onclick=()=>{close(ov);lastSheet=back;back()};
-  ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const f=ACT[b.dataset.a];if(f){PRE=snap();const sc=ov.querySelector('.sheet').scrollTop;close(ov);f(b.dataset.i);if(!ovs.children.length&&lastSheet&&S.alive){lastSheet();const s=ovs.querySelector('.sheet');if(s)s.scrollTop=sc}}});
-  bind&&bind(ov);return ov;
+  ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const f=ACT[b.dataset.a];if(f){PRE=snap();NAV.catat(b.dataset.a,b.dataset.i);const sc=ov.querySelector('.sheet').scrollTop;close(ov);f(b.dataset.i);if(!ovs.children.length&&lastSheet&&S.alive){lastSheet();const s=ovs.querySelector('.sheet');if(s)s.scrollTop=sc}}});
+  NAV.pasang(ov,title);bind&&bind(ov);return ov;
 }
 const open=f=>{lastSheet=f;f()};
 function card(html,bind,modal){
@@ -1498,9 +1516,9 @@ function tab(k){
       const J=(k,ic,bg,t,s2)=>item('jw',k,ic,bg,t,s2,null,!!S.done['jw'+k]);
       h+=J('hard','star','#bfdbfe','Kerja lebih keras','Kinerja ↑ · stres ↑')+J('chill','lotus','#bbf7d0','Kerja santai','Stres ↓ · kinerja sedikit ↓')+J('train','book','#bfdbfe','Ikut pelatihan & sertifikasi',`Keahlian ↑ · ${rp(Math.round(j.s*.05))}`)+J('over','hourglass','#fde68a','Lembur','Uang ↑ · sehat ↓ · stres ↑')+J('boss','crown','#ddd6fe','Dekati atasan','Hubungan atasan ↑')+J('col','heart','#fbcfe8','Makan siang bareng rekan','Hubungan rekan ↑ · stres ↓')+J('promo','chart','#bbf7d0','Minta promosi',`Butuh kinerja 70 & keahlian ${Math.min(95,j.lvl*15)}`)+J('raise','money','#bbf7d0','Minta naik gaji','Tergantung kinerja & atasan')+J('cuti','island','#bae6fd','Ambil cuti panjang','Stres hilang · kinerja ↓')+J('hunt','phone','#bfdbfe','Cari tawaran perusahaan lain','Butuh keahlian 40')+J('sab','mask','#fca5a5','Fitnah rekan kerja','Licik · bisa ketahuan')+(S.age>=55?item('retire','','island','#fde68a','Pensiun','Dapat 40% gaji tiap tahun'):'')+item('quit','','house','#fecaca','Mengundurkan diri','')}
     if(S.age>=21&&!window.PLT){h+=`<div class="sec">Politik</div>`+(S.pol!=null?`<p class="sub">Menjabat ${POL[S.pol][0]} · gaji ${rp(POL[S.pol][3])}/tahun</p>`+item('polQuit','','crown','#e5e7eb','Mundur dari jabatan',''):'')+POL.map((p,i)=>item('run',i,'crown','#fde68a','Calonkan diri: '+p[0],`Butuh ketenaran ${p[1]} · dana kampanye ${rp(p[2])}`,rp(p[3])+'/th',S.pol===i||(S.fame<p[1]&&!S.cheat.job))).join('')}
-    h+=`<div class="sec">Lowongan</div><p class="sub">Ekonomi: <b style="color:${ECO[eco().ph][1]}">${ECO[eco().ph][0]}</b> · gaji awal mengikuti indeks harga ×${eco().price.toFixed(2)}</p>`;
-    JOBS.forEach((j,i)=>{const w=[];if(S.age<j.a)w.push('umur '+j.a);if(E.lv<j.e)w.push(EDU[j.e]);if(j.m&&E.major!==j.m)w.push(j.m);if(j.h&&S.hea<j.h)w.push('sehat '+j.h);if(j.l&&S.loo<j.l)w.push('rupawan '+j.l);if(j.f&&S.fame<j.f)w.push('tenar '+j.f);if(j.cv&&L()<j.cv)w.push(lname(j.cv));if(j.al&&cv().alch<j.al)w.push('alkimia '+j.al);
-      const ok=!w.length||S.cheat.job;h+=item('apply',i,j.cv||j.al?'yin':'star',j.cv||j.al?'#ddd6fe':'#bbf7d0',j.n,(ok?'Bisa melamar':'Syarat: '+w.join(', '))+(JT[j.n]?' · puncak: '+JT[j.n][5]:''),rp(Math.round(j.s*eco().price)),!ok||(S.job&&S.job.n===j.n))});
+    h+=`<div class="sec">Lowongan</div><p class="sub">Ekonomi: <b class="ef" style="background:${ECO[eco().ph][1]}">${ECO[eco().ph][0]}</b> · gaji awal mengikuti indeks harga ×${eco().price.toFixed(2)}</p>`;
+    const LK=[];JOBS.forEach((j,i)=>{const w=[];if(S.age<j.a)w.push('umur '+j.a);if(E.lv<j.e)w.push(EDU[j.e]);if(j.m&&E.major!==j.m)w.push(j.m);if(j.h&&S.hea<j.h)w.push('sehat '+j.h);if(j.l&&S.loo<j.l)w.push('rupawan '+j.l);if(j.f&&S.fame<j.f)w.push('tenar '+j.f);if(j.cv&&L()<j.cv)w.push(lname(j.cv));if(j.al&&cv().alch<j.al)w.push('alkimia '+j.al);
+      const ok=!w.length||S.cheat.job;LK.push([ok?0:1,item('apply',i,j.cv||j.al?'yin':'star',j.cv||j.al?'#ddd6fe':'#bbf7d0',j.n,(ok?'Bisa melamar':'Syarat: '+w.join(', '))+(JT[j.n]?' · puncak: '+JT[j.n][5]:''),rp(Math.round(j.s*eco().price)),!ok||(S.job&&S.job.n===j.n))])});{const bisa=LK.filter(x=>!x[0]).map(x=>x[1]),blm=LK.filter(x=>x[0]).map(x=>x[1]);h+=bisa.join('')+(blm.length?`<details class="lipat"${bisa.length?'':' open'}><summary>${blm.length} lowongan belum memenuhi syarat</summary>${blm.join('')}</details>`:'')} // yang bisa dilamar tampil lebih dulu
     sheet('Karier & Pendidikan',h);
   }
   if(k==='aset'){
@@ -1546,6 +1564,7 @@ const ABT={
 const SUB={
  main:()=>cvSheet(),
  iw:()=>iwSheet(),
+ aset:()=>tab('aset'),
  body:()=>{const c=cv(),lv=c.body;sheet('Tempa Tubuh',`<p class="sub">Tahap ${lv}/9 · XP ${c.bxp}/${lv>=9?'-':(lv+1)*30} · HP tarung ${100+lv*20} · tempur +${lv*3}%</p>`+BODY.map((b,i)=>`<p class="sub" style="margin:3px 0;${i===lv?'color:var(--red)':''}">${i<=lv?'✔':'○'} ${i}. ${b}</p>`).join('')+item('bodyT','','fist','#fecaca','Tempa tubuh',`25 energi · ${bs(bodyC())} · tiap tahap: umur +10, HP +20`,null,lv>=9),null,SUB.main)},
  dao:()=>{const c=cv(),d=c.dao;if(d.k==null)return sheet('Pemahaman Dao',`<p class="sub">Pilih satu Dao untuk direnungkan seumur hidup. Butuh ranah Pembangunan Fondasi.</p>`+DAO.map((x,i)=>item('daoPick',i,'yin','#ddd6fe',x[0],x[1],null,c.r<2)).join(''),null,SUB.main);
    sheet(DAO[d.k][0],`<p class="sub">${DLV[d.lv]} (${d.lv}/9) · XP ${d.xp}/${d.lv>=9?'-':(d.lv+1)*25}</p><p class="sub">${DAO[d.k][1]}</p>`+DLV.map((x,i)=>`<p class="sub" style="margin:3px 0;${i===d.lv?'color:var(--red)':''}">${i<=d.lv?'✔':'○'} ${x}</p>`).join('')+item('daoMed','','lotus','#ddd6fe','Renungkan Dao','15 energi · makin cerdas makin cepat',null,d.lv>=9)+item('daoReset','','skull','#e5e7eb','Ganti Dao','Pemahaman lama hilang'),null,SUB.main)},
@@ -1742,16 +1761,17 @@ function histSheet(){let h=[];try{h=JSON.parse(localStorage.getItem(HKEY))||[]}c
 const HELPK='kehidupan-kultivasi-help';
 function helpSheet(k){const P=DATA.panduan,x=P.find(p=>p[0]===k);if(x)return sheet(x[1],`<div class="help">${x[4]}</div>`,null,()=>open(()=>helpSheet()));sheet('Cara Bermain','<p class="sub">Pilih bab yang ingin dibaca.</p>'+P.map(p=>item('help',p[0],p[2],p[3],p[1],'')).join(''),null,()=>open(menu))}
 function menu(){
-  sheet('Menu',item('prof','','star','#bfdbfe','Profil','Semua statistik hidupku')+item('world','','mount','#bbf7d0','Keadaan Dunia','Ekonomi, ekosistem roh, kekuatan sekte')+item('goals','','star','#fde68a','Impian Hidup',`${GOALS.filter(g=>(S.goals||{})[g[0]]!=null).length}/${GOALS.length} tercapai`)+item('ach','','crown','#fde68a','Pencapaian',`${ACH.filter(a=>ACH0[a[0]]).length}/${ACH.length} terbuka`)+item('help','','book','#bfdbfe','Cara bermain','Panduan singkat')+item('sndT','','music','#bbf7d0','Suara: '+(sndOn()?'Nyala':'Mati'),'Efek suara sederhana')+item('autoB','','sword','#fecaca','Mode pertarungan: '+(autoB()?'Otomatis':'Interaktif'),'Ketuk untuk mengganti')+item('slots','','scroll','#bfdbfe','Slot simpanan','Simpan & muat 3 kehidupan')+item('hist','','temple','#ddd6fe','Aula Leluhur','Silsilah kehidupan sebelumnya')+item('cheat','','yin','#bbf7d0','Cheat','Masukkan kode rahasia')+item('newGame','','skull','#fecaca','Hidup baru','Kehidupan sekarang akan hilang')+`<p class="sub">Progres tersimpan otomatis di perangkat ini.</p>`);
+  sheet('Menu',item('nav','cari','star','#fef3c7','Cari','Temukan menu, kegiatan, atau orang')+item('prof','','star','#bfdbfe','Profil','Semua statistik hidupku')+item('world','','mount','#bbf7d0','Keadaan Dunia','Ekonomi, ekosistem roh, kekuatan sekte')+item('goals','','star','#fde68a','Impian Hidup',`${GOALS.filter(g=>(S.goals||{})[g[0]]!=null).length}/${GOALS.length} tercapai`)+item('ach','','crown','#fde68a','Pencapaian',`${ACH.filter(a=>ACH0[a[0]]).length}/${ACH.length} terbuka`)+item('help','','book','#bfdbfe','Cara bermain','Panduan singkat')+item('sndT','','music','#bbf7d0','Suara: '+(sndOn()?'Nyala':'Mati'),'Efek suara sederhana')+item('autoB','','sword','#fecaca','Mode pertarungan: '+(autoB()?'Otomatis':'Interaktif'),'Ketuk untuk mengganti')+item('nav','teks','book','#bfdbfe','Ukuran teks: '+DATA.navigasi.teks[NAV.teks()][0],'Normal, besar, atau sangat besar')+(abd()?item('nav','latar','mount','#bbf7d0','Pemandangan','Pilih gambar layar utama'):'')+item('slots','','scroll','#bfdbfe','Slot simpanan','Simpan & muat 3 kehidupan')+item('hist','','temple','#ddd6fe','Aula Leluhur','Silsilah kehidupan sebelumnya')+item('cheat','','yin','#bbf7d0','Cheat','Masukkan kode rahasia')+item('newGame','','skull','#fecaca','Hidup baru','Kehidupan sekarang akan hilang')+`<p class="sub">Progres tersimpan otomatis di perangkat ini.</p>`);
 }
 
 /* ---------- mulai ---------- */
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(S&&!ovs.children.length)open(()=>tab(b.dataset.tab))});
 $('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
+$('#scn').onclick=()=>{if(S&&S.alive&&abd()&&!ovs.children.length)NAV.a&&open(()=>NAV.v('latar'))};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},fight,cvSheet,autoB,daoLv,meAv,foe,checkDeath,daoTambah,SECRET,BEAST,spend,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},fight,menu,cvSheet,autoB,daoLv,meAv,foe,checkDeath,daoTambah,SECRET,BEAST,spend,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();
