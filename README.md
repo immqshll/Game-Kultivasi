@@ -47,6 +47,8 @@ data/             Data murni (mudah ditambah tanpa menyentuh logika)
   istana.js         Pejabat langit, titah, syarat jabatan, berkah
   wilayah.js        6 wilayah Alam Abadi: aksi, penghuni, bahan, lokasi rahasia, cerita
   tarung.js         Elemen, jurus tiap kitab, dan 8 jenis musuh
+  rahasia.js        Ruang, tanda peti, penjaga, dan cerita 14 alam rahasia
+  menara.js         20 aturan lantai dan 10 bos
   panduan.js        Isi halaman Cara Bermain
   simpanan.js       Batas dan bagian wajib untuk memeriksa file impor
 fitur/            Modul fitur yang dimuat sebelum skrip utama
@@ -68,6 +70,8 @@ fitur/            Modul fitur yang dimuat sebelum skrip utama
   istana.js         Istana Langit: titah, restu Kaisar, jabatan, murid, berkah dunia fana
   wilayah.js        Peta Alam Abadi: gambar wilayah, penjelajahan, tas bahan, pasar, papan tugas
   tarung.js         Mesin pertarungan, susunan jurus, latihan, buku musuh
+  rahasia.js        Alam rahasia: persimpangan, kantong jarahan, jelajah otomatis
+  menara.js         Menara Seratus Lantai: lantai, bos, progres
   simpanan.js       Ekspor & impor simpanan: pemeriksaan, pembersihan, cadangan
 ```
 
@@ -122,7 +126,7 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - [x] Tahap 1: Perbaikan
 - [x] Tahap 2: Peta Alam Abadi
 - [x] Tahap 3: Pertarungan
-- [ ] Tahap 4: Alam rahasia
+- [x] Tahap 4: Alam rahasia
 - [ ] Tahap 5: Kediaman dan binatang roh
 - [ ] Tahap 6: Ekonomi, hubungan, tujuan akhir
 - [ ] Tahap 7: Tampilan
