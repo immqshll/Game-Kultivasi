@@ -26,7 +26,7 @@ window.SMB = (function () {
     if (!g.org.sesepuh) g.org.sesepuh = k.npc('Sesepuh', 'Sesepuh keluarga', 50, R(66, 78));
     // mertua muncul begitu tokoh menikah; mertua dari pernikahan yang berakhir cerai ikut menjauh
     const sp = M.pas(); if (sp && !sp.mtk) { sp.mtk = 1; const W = Object.keys(D().gaya), gy0 = sp.cul || sp.imm ? 'tapa' : ch(W);['m', 'f'].forEach((j, i) => { const u = sp.imm ? sp.age + R(300, 3000) : sp.age + R(22, 34); if (!sp.imm && (u > 90 || u > 66 && P((u - 66) * 3))) return; const p = orang(j === 'm' ? 'Ayah mertua' : 'Ibu mertua', j, u, Object.assign({ rel: cl(34 + Math.round((sp.ps && sp.ps.restu || 50) * .22) + R(-5, 8)), skin: sp.skin }, sp.imm ? { imm: 1, cul: 1, robe: '#fde68a' } : {})); p.mrt = sp.id; p.gy = i ? ch(W.filter(w => w !== gy0 && (w !== 'tapa' || sp.cul || sp.imm || C().r >= 1))) : gy0; p.tg = 0; s.people.push(p) }) }
-    s.people.forEach(p => { if (p.alive && MT.test(p.type)) { const q = O(p.mrt); if (!q || q.gone) { p.alive = false; p.gone = 1 } else if (!D().gaya[p.gy]) p.gy = 'dapur' } }); if (!M.mertua().length) { g.serumah = 0; g.ges = null }
+    s.people.forEach(p => { if (p.alive && MT.test(p.type)) { const q = O(p.mrt); if (!q || q.gone || q.type === 'Mantan') { p.alive = false; p.gone = 1 } else if (!D().gaya[p.gy]) p.gy = 'dapur' } }); if (!M.mertua().length) { g.serumah = 0; g.ges = null }
   };
   M.cari = id => { const g = S() && S().sambung; return g && g.org && g.org.sesepuh && g.org.sesepuh.id === id ? g.org.sesepuh : null };
   M.pisah = () => !!G().cerai; M.utuh = () => !!(ortu('Ayah') && ortu('Ibu') && !G().cerai);

@@ -64,7 +64,7 @@ window.HUB = (function () {
         KS.fx({ hap: Math.round((q.hgt - 45) / 12) + tg[1] }); q.th = (q.th || 0) + 1;
         if (p.job && !abadi && p.age < 65) { const n = hrg(18e6); INTI.terima(n, 'Penghasilan ' + p.name, 'keluarga') }
         if (q.th % 10 === 0) t.push(`Pernikahanku dengan ${p.name} sudah ${q.th} tahun.`);
-        if (!INTI.sunyi && p.rel < 15 && q.hgt < 25 && q.per < 25) { p.alive = false; p.gone = 1; const n = abadi ? 0 : Math.round(Math.max(0, st.money) * .3); st.money -= n; INTI.catat(-n, 'Perceraian', 'keluarga'); KS.fx({ hap: -18 }); t.push(`${p.name} menggugat cerai setelah lama merasa diabaikan. ${n ? `Aku kehilangan ${rp(n)}.` : ''}`) }
+        if (!INTI.sunyi && p.rel < 15 && q.hgt < 25 && q.per < 25) { const x = IKR.ceraikan(p, { sb: 'bosan', cara: 'gugat', th: q.th, hak: 'dia' }); t.push(`${p.name} menggugat cerai setelah lama merasa diabaikan. ${x}`) }
       }
     }
     // anak
@@ -117,7 +117,8 @@ window.HUB = (function () {
     if (q.tahap === 0) h += act('serius', 'ring', '#fde68a', 'Ajak menjalin hubungan serius', S().age < 18 || p.age < 18 ? 'Mulai umur 18' : `Butuh pacaran 1 tahun, hubungan 60, dan percaya 50`, null, q.lama < 1 || S().age < 18 || p.age < 18 || p.rel < 60 || q.per < 50);
     if (q.tahap === 1) h += nav('lamar', 'ring', '#fde68a', 'Lamar', !dewasa(p) ? 'Mulai umur 19' : q.lama < 2 ? 'Butuh 2 tahun bersama' : `Kesiapannya ${sk}/100`, null, !dewasa(p) || q.lama < 2);
     if (q.tahap === 2) h += nav('nikah', 'crown', '#fde68a', 'Rencanakan pernikahan', 'Pilih acara dan undang orang terdekat', null, !dewasa(p), true);
-    if (sp) h += nav('rt', 'house', '#fed7aa', 'Rumah tangga', `Tugas rumah: ${D().tugas[g.tugas][0].toLowerCase()}`) + act('konsul', 'cross', '#bbf7d0', 'Konseling pasangan', 'Kemesraan & percaya +12, masalah selesai', rp(hrg(3e6)), sudah('konsul') || S().money < hrg(3e6));
+    if (sp) h += nav('rt', 'house', '#fed7aa', 'Rumah tangga', `Tugas rumah: ${D().tugas[g.tugas][0].toLowerCase()}`) + KS.item('ikr', 'kons', 'jabat', '#bbf7d0', 'Konseling pasangan', 'Dua sesi tiap tahun, pilih pokok bahasannya');
+    if (q.tahap >= 2) h += KS.item('ikr', 'hub', 'ring', '#fde68a', 'Ikatan & kepercayaan', IKR.ket());
     h += `<div class="sec">Lainnya</div>` + KS.item('pp', p.id, 'cat', '#fff', 'Halaman lengkapnya', 'Hadiah, ngobrol, dan aksi lain');
     KS.sheet('Pasangan', h, null, back('hub'));
   };
@@ -208,7 +209,6 @@ window.HUB = (function () {
       T.forEach(x => { x.rel = cl(x.rel + 4); KS.mem(x, 'Datang ke pernikahanku') }); p.type = p.g === 'm' ? 'Suami' : 'Istri'; p.ps.tahap = 3; p.ps.th = 0; p.ps.hgt = cl(p.ps.hgt + 20); p.rel = cl(p.rel + 10); p.mar = null; H.jejak(p, 4); KS.mem(p, 'Menikah denganku: ' + n[1].toLowerCase()); KS.fx({ hap: n[3], fame: k === 'istana' ? 5 : 0 }); G().tugas = 1; KS.setLast(() => H.v('pas')); res('crown', '#fde68a', `${n[5]} ${T.length} orang terdekatku hadir. Amplop yang terkumpul ${rp(amp)}. Aku dan ${p.name} resmi menikah!`);
     },
     tugas(i) { G().tugas = +i; const p = H.pas(); KS.save(); KS.toast(D().tugas[+i][0]); if (p && +i === 2) p.rel = cl(p.rel - 2) },
-    konsul() { const p = H.pas(); if (!p || sudah('konsul') || !INTI.bayar(hrg(3e6), 'Konseling pasangan', 'keluarga')) return; tandai('konsul'); p.ps.per = cl(p.ps.per + 12); p.ps.hgt = cl(p.ps.hgt + 12); p.ps.kon = null; res(KS.av(p), '#bbf7d0', `Konselor membantu kami mendengarkan satu sama lain. ${p.name} tersenyum lagi di perjalanan pulang.`) },
     anak() { KS.open(() => HML.v('hub')) }, // pindah ke fitur/hamil.js
     biaya(i) { G().biaya = +i; KS.save(); KS.toast('Anggaran: ' + D().biaya[+i][0]) },
     asuh(id, k) {

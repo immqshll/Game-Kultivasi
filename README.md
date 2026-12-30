@@ -204,6 +204,14 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Perpisahan, lamaran, dan ganjalan baru tidak terjadi selama lompat waktu atau pengasingan (`INTI.sunyi`).
 - Kode aksi modul harus unik. `ACT` digabung dari semua modul, jadi kode yang sama menimpa tombol modul lain.
 
+## Ikatan pernikahan
+
+- `data/ikrar.js`: pembagian harta, butir perjanjian, pokok konseling, tanda, dan peluang.
+- `fitur/ikrar.js` (`IKR`): perjanjian pranikah, konseling, kecurigaan, ketidaksetiaan, pemulihan, perpisahan, dan rujuk.
+- Semua perceraian lewat `IKR.ceraikan(p, {sb, cara, hak})`. Mantan tetap hidup di `S.people` dengan `type: 'Mantan'` dan catatan di `p.cr`.
+- Data di `S.ikrar`; perjanjian menempel di `p.ps.pj`.
+- `INTI.kit` sekarang punya `harga`, `teks`, `cukup`, dan `bayar` yang memakai rupiah di dunia fana dan batu roh di Alam Abadi.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

@@ -229,6 +229,9 @@ window.INTI = (function () {
     k.sudah = x => !!S().done[px + x]; k.tandai = x => { S().done[px + x] = 1 };
     k.bulat = n => { const s = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1)); return Math.round(n / s) * s };
     k.hrg = n => n ? k.bulat(n * K().eco().price) : 0;
+    // biaya untuk dua dunia: rupiah di dunia fana, batu roh di Alam Abadi
+    const ab = () => S().world === 'abadi'; k.harga = n => ab() ? Math.round(n / 1e6 * K().biaya(K().L()) * .12) : k.hrg(n); k.teks = v => v ? ab() ? K().bs(v) : K().rp(v) : 'Gratis'; k.cukup = v => !v || (ab() ? S().cv.stones : S().money) >= v;
+    k.bayar = (v, ket, kat) => { if (!v) return true; if (!ab()) return I.bayar(v, ket, kat || 'keluarga'); if (S().cv.stones < v) { K().toast('Butuh ' + K().bs(v)); return false } S().cv.stones -= v; return true };
     k.npc = (type, kerja, rel, um, extra) => { const x = Math.random() < .5 ? 'm' : 'f', p = I.npcBaru(type, x, um, Object.assign({ rel }, extra || {})); p.name = K().ch(K().NM[x]) + ' ' + K().ch(K().SUR); p.kerja = kerja; return p };
     k.kepala = (p, s) => { const md = K().relMood(p.rel); return `<div class="pv"><div class="pva">${K().av(p)}</div><div><b>${K().esc(p.name)}</b><p class="sub">${s}</p>${K().wbar(`<span style="color:${md[1]}">${md[0]}</span>`, p.rel, md[1])}</div></div>` };
     k.kenangan = p => p.mem && p.mem.length ? `<div class="sec">Kenangan</div>` + p.mem.map(m => `<p class="story"><b>Umur ${m.a}</b> · ${K().esc(m.t)}</p>`).join('') : '';
