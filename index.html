@@ -156,6 +156,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <link rel="stylesheet" href="gaya/tema.css">
 <link rel="stylesheet" href="gaya/menu.css">
 <link rel="stylesheet" href="gaya/layar.css">
+<link rel="stylesheet" href="gaya/gerak.css">
 </head>
 <body>
 <div id="app">
@@ -243,6 +244,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/karakter.js"></script>
 <script src="fitur/latar.js"></script>
 <script src="fitur/layar.js"></script>
+<script src="fitur/gerak.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -1037,11 +1039,11 @@ const EV=[
 
 /* ---------- ui ---------- */
 const ovs=$('#ovs');
-function close(ov){ov.remove()}
+function close(ov){GYA.tutup(ov);ov.remove()}
 function sheet(title,html,bind,back){
   if(NAV.panen)return NAV.tampung(title,html);
   const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(title)}"><div class="hd">${back?'<button class="bk" aria-label="Kembali">‹</button>':''}<h2>${esc(title)}</h2><button class="x" aria-label="Tutup">✕</button></div>${html}</div>`;
-  ovs.appendChild(ov);
+  GYA.lembar(ov,title);ovs.appendChild(ov);
   const shut=()=>{close(ov);lastSheet=null;if(S&&!S.alive&&!ovs.children.length)deathScreen()};
   ov.querySelector('.x').onclick=shut;ov.onclick=e=>{if(e.target===ov)shut()};
   if(back)ov.querySelector('.bk').onclick=()=>{close(ov);lastSheet=back;back()};
@@ -1053,7 +1055,7 @@ function card(html,bind,modal){
   const ov=document.createElement('div');ov.className='ov c';ov.innerHTML=`<div class="card" role="dialog">${html}</div>`;ovs.appendChild(ov);
   if(!modal)ov.onclick=e=>{if(e.target===ov){close(ov);nextQ()}};bind&&bind(ov);return ov;
 }
-function say(icon,bg,h,t,extra){card(`<div class="pic">${String(icon).startsWith('<')?icon:ico(icon,bg)}</div><h2>${esc(h)}</h2><p>${esc(t)}</p>${extra||''}<button class="btn">Oke</button>`,ov=>ov.querySelector('.btn').onclick=()=>{close(ov);render();if(Q.length)nextQ();else if(lastSheet&&S.alive)lastSheet()},true)}
+function say(icon,bg,h,t,extra){const ov=card(`<div class="pic">${String(icon).startsWith('<')?icon:ico(icon,bg)}</div><h2>${esc(h)}</h2><p>${esc(t)}</p>${extra||''}<button class="btn">Oke</button>`,ov=>ov.querySelector('.btn').onclick=()=>{close(ov);render();if(Q.length)nextQ();else if(lastSheet&&S.alive)lastSheet()},true);GYA.hias(ov,icon,String(t))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.dataset.m)return;sfx(b.id==='ageBtn'?'year':'tap')},true);
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
 /* tombol yang jatah tahunannya sudah terpakai otomatis redup: aksi -> kunci di S.done */
@@ -1087,6 +1089,7 @@ function render(){
   const sc=scene();if(sc!==SCN){SCN=sc;$('#scn').innerHTML=sc}
   const ny=LA!==null&&LA!==S.age;LA=S.age;
   $('#log').innerHTML=S.log.slice(-60).reverse().map((l,i)=>`<div class="yr${i===0&&ny?' nyr':''}"><h3>Umur ${l.a}</h3>${l.t.map(x=>`<p>${esc(x)}</p>`).join('')}${chatH(l)}${l.nw?`<div class="news">${GYA.on()?'<b>Kabar</b> ':'📰 '}${esc(l.nw)}</div>`:''}${chips(l.d)}</div>`).join('');
+  if(GYA.on())GYA.sesudah();
   checkAch();
 }
 
@@ -1318,11 +1321,12 @@ function breakSheet(){
     ov.querySelector('[data-x]').onclick=()=>{close(ov);if(lastSheet)lastSheet()};
     ov.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{close(ov);const up=b.dataset.p==='1';if(up)c.pills.tembus--;
       const p=S.cheat.sure?1:Math.min(.97,ch0+(up?.2:0));
-      if(!P(p)){c.qi=Math.floor(c.qi*.6);fx({hea:-R(15,40)});if(P(.15)&&c.s>1){c.s--;c.qi=0}if(!checkDeath())done('skull','#fecaca','Terobosan GAGAL! Qi berbalik menghantam meridianku.');return}
+      if(!P(p)){c.qi=Math.floor(c.qi*.6);fx({hea:-R(15,40)});if(P(.15)&&c.s>1){c.s--;c.qi=0}if(!checkDeath())GYA.terobos(0,nx),done('skull','#fecaca','Terobosan GAGAL! Qi berbalik menghantam meridianku.');return}
       let t='';
-      if(nx>=3&&!S.cheat.sure){const e=base((nx-1)*9+1)*1.1;if(!P(winP(cp(),e)+.15+cv().form*.02+daoLv(2)*.03)){fx({hea:-R(25,55)});c.qi=Math.floor(c.qi*.5);if(!checkDeath(S.hea<=0?'petir kesengsaraan surgawi':undefined))done('bolt','#fecaca','Petir kesengsaraan menghantamku sembilan kali. Aku bertahan hidup, tapi terobosan gagal.');return}t='Aku menahan sembilan petir kesengsaraan! '}
+      if(nx>=3&&!S.cheat.sure){const e=base((nx-1)*9+1)*1.1;if(!P(winP(cp(),e)+.15+cv().form*.02+daoLv(2)*.03)){fx({hea:-R(25,55)});c.qi=Math.floor(c.qi*.5);if(!checkDeath(S.hea<=0?'petir kesengsaraan surgawi':undefined))GYA.terobos(0,nx),done('bolt','#fecaca','Petir kesengsaraan menghantamku sembilan kali. Aku bertahan hidup, tapi terobosan gagal.');return}t='Aku menahan sembilan petir kesengsaraan! '}
       S.st.brk++;c.r=nx;c.s=1;c.qi=0;S.life+=REALM[nx].life;fx({hea:25,fame:c.r*3,hap:15});
       if(nx===2&&c.fz==null)c.fz=Math.max(18,Math.min(S.age,40));
+      GYA.terobos(1,nx);
       if(nx===8){ascend();return}
       done('yin',REALM[nx].c,t+`Aku menembus ke ${REALM[nx].n}! Batas umur bertambah ${REALM[nx].life} tahun.`+promo())})},true);
 }

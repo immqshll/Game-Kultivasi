@@ -149,7 +149,7 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Bagian baru di menu bertab masuk ke tab `lain` sampai polanya ditambahkan di `tab`.
 - Teks penting minimal 14px. Warna judul memakai `--judul`, supaya terbaca di mode terang dan gelap.
 
-## Gaya baru (dalam pengerjaan)
+## Gaya baru
 
 Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap dipakai.
 
@@ -159,6 +159,7 @@ Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap
 - `fitur/karakter.js`: potret pemain dan orang lain (ekspresi, rambut, seragam, jubah menurut ranah) dan rupa musuh.
 - `fitur/latar.js`: pemandangan 8 negara, 7 sekte, 5 kediaman abadi, wilayah, peta, menara, Dunia Kecil, dan warna aksen tiap tempat (`--wilayah`).
 - `fitur/layar.js` dan `gaya/layar.css`: arena pertarungan, tas berbentuk kisi, profil, layar pembuka, dan layar kelahiran.
+- `fitur/gerak.js` dan `gaya/gerak.css`: efek jurus, petir terobosan, partikel Qi, angka naik, dan perpindahan lembar. Mati total lewat Menu > Animasi.
 - `fitur/gaya.js`: ikon satu keluarga, pemandangan berlapis, sakelar tampilan dan animasi.
 
 - [x] Layar contoh: layar utama
@@ -167,4 +168,4 @@ Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap
 - [x] Karakter
 - [x] Latar wilayah dan peta
 - [x] Layar khusus
-- [ ] Animasi
+- [x] Animasi

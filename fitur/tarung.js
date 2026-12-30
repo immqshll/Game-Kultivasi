@@ -150,7 +150,7 @@ window.TRG = (function () {
           `<div class="bmv"><button class="btn" data-m="atk">Serang</button><button class="btn g" data-m="def" ${B.at.tanpaJaga ? 'disabled' : ''}>Bertahan</button>` + (B.latih ? '' : `<button class="btn g" data-m="pil" ${B.pil < 1 || B.at.tanpaPulih ? 'disabled' : ''}>${baru ? `Pil <span class="pjg">penyembuh </span>(${B.pil})` : `Pil penyembuh (${B.pil})`}</button>` + (tl.petir > 0 ? `<button class="btn" data-m="tp">Jimat Petir (${tl.petir})</button>` : '') + (tl.perisai > 0 ? `<button class="btn g" data-m="ts">Jimat Perisai (${tl.perisai})</button>` : '') + (tl.kabur > 0 ? `<button class="btn g" data-m="tk">Jimat Teleport (${tl.kabur})</button>` : '')) + `<button class="btn g" data-m="run">Kabur</button></div><button class="btn r" data-m="auto">Bertarung otomatis</button>`);
       la = B.a.hp; lm = B.m.hp;
       cd.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
-        const mv = b.dataset.m; if (mv === 'end') { if (B.tutup) return; B.tutup = 1; KS.close(ov); return fin() } if (mv === 'auto') M.jalan(B); else M.langkah(B, mv); pakai(); KS.sfx(B.akhir === 'win' ? 'win' : B.akhir === 'lose' ? 'lose' : B.mk || B.ak ? 'hit' : 'tap'); gambar();
+        const mv = b.dataset.m; if (mv === 'end') { if (B.tutup) return; B.tutup = 1; KS.close(ov); return fin() } const h0 = B.a.hp, elk = mv[0] === 'j' ? M.elJ(B, B.J[+mv[1]]) : null; if (mv === 'auto') M.jalan(B); else M.langkah(B, mv); pakai(); KS.sfx(B.akhir === 'win' ? 'win' : B.akhir === 'lose' ? 'lose' : B.mk || B.ak ? 'hit' : 'tap'); gambar(); if (baru) GYA.laga(cd, { mv, el: elk, elM: B.el, kena: B.mk, balas: B.ak, pulih: B.a.hp > h0, jaga: B.jaga, akhir: B.akhir });
       });
     }; gambar();
   };

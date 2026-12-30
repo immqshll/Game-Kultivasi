@@ -1,0 +1,59 @@
+/* ============================================================
+   GAYA BARU: gerak. Semua dimatikan oleh html.diam atau pengaturan perangkat (lihat akhir gaya/tema.css).
+   ============================================================ */
+/* ---------- pemandangan hidup juga di arena, profil, dan halaman wilayah ---------- */
+.baru :is(.ps,.adg) .aw{animation:gaw 40s ease-in-out infinite alternate}.baru :is(.ps,.adg) .aw2{animation:gaw 60s ease-in-out infinite alternate-reverse}
+.baru :is(.ps,.adg) .ap{animation:gap 6s ease-in-out infinite alternate}.baru :is(.ps,.adg) .qp{animation:gqi 4.4s ease-out infinite}.baru .wtitik.pl svg{animation:gap 5s ease-in-out infinite alternate}.baru .wtitik.pl:nth-of-type(2n) svg{animation-delay:-2.6s}
+.baru #scn>svg{animation:gtampil .5s ease-out}@keyframes gtampil{from{opacity:.25}}
+.baru .bust{animation:gnapas 3.4s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes gnapas{to{transform:scaleY(1.018)}}
+
+/* ---------- lembar ---------- */
+.baru .ov.kanan,.baru .ov.kiri,.baru .ov.tetap{animation:none}.baru .ov.tetap .sheet{animation:none}
+.baru .ov.kanan .sheet>:not(.hd,.rinci){animation:gkanan .2s ease-out}.baru .ov.kiri .sheet>:not(.hd,.rinci){animation:gkiri .2s ease-out}.baru .ov:is(.kanan,.kiri) .sheet{animation:none;overflow-x:hidden}
+@keyframes gkanan{from{transform:translateX(26px);opacity:0}}@keyframes gkiri{from{transform:translateX(-26px);opacity:0}}
+
+/* ---------- tombol dan angka ---------- */
+.baru .btn:not(:disabled):active{transform:translateY(3px) scale(.985)}.baru .nb:active svg{transform:scale(.86)}.baru .nb svg{transition:transform .14s}
+.baru .item:not([disabled]):active .ic{transform:scale(.92)}.baru .item .ic{transition:transform .12s}
+.baru .putar svg{animation:gbalik .6s cubic-bezier(.4,0,.2,1)}@keyframes gbalik{to{transform:rotate(180deg)}}
+.baru .kd u{transition:width .6s cubic-bezier(.2,.8,.3,1)}.baru .cin .lj{transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.3,1)}
+.baru #mn .dapat{animation:gdapat .6s ease-out}@keyframes gdapat{35%{transform:scale(1.1)}}
+.baru .cv.naikT{animation:gnaik 1.4s ease-out}@keyframes gnaik{25%{box-shadow:0 0 0 5px var(--sinar),0 0 34px var(--sinar)}}
+
+/* ---------- partikel ---------- */
+.baru .fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.baru .tt{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}.baru .fx .ku{left:24%;top:62%}.baru .fx .mu{left:76%;top:58%}
+.tt i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;opacity:0}.tt i svg{width:100%;height:100%;display:block}
+.tt .lempar{animation:plempar .72s cubic-bezier(.3,.1,.4,1) both}@keyframes plempar{0%{transform:translate(var(--dari),24px) rotate(0) scale(.4);opacity:0}15%{opacity:1}52%{transform:translate(0,0) rotate(calc(var(--r)*.6)) scale(var(--s));opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.3);opacity:0}}
+.tt .naik{animation:pnaik .95s ease-out both}@keyframes pnaik{0%{transform:translate(var(--x),46px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(calc(var(--x)*.7),-78px) scale(var(--s));opacity:0}}
+.tt .jatuh{animation:pjatuh .74s cubic-bezier(.5,0,.8,.5) both}@keyframes pjatuh{0%{transform:translate(calc(var(--x)*1.2),-150px) rotate(0) scale(var(--s));opacity:0}20%{opacity:1}76%{transform:translate(var(--x),20px) rotate(var(--r)) scale(var(--s));opacity:1}100%{transform:translate(calc(var(--x)*1.3),6px) rotate(var(--r)) scale(.4);opacity:0}}
+.tt .pecah{animation:ppecah .85s cubic-bezier(.1,.7,.3,1) both}@keyframes ppecah{0%{transform:scale(.2);opacity:0}18%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));opacity:0}}
+.tt .kumpul{animation:pkumpul 1.5s cubic-bezier(.5,0,.6,1) 2 both}@keyframes pkumpul{0%{transform:translate(calc(var(--x)*1.6),calc(var(--y)*1.7)) scale(.3);opacity:0}30%{opacity:1}100%{transform:translate(0,0) scale(var(--s));opacity:0}}
+.cincin,.tameng,.aur{position:absolute;border-radius:50%;opacity:0}
+.cincin{left:-50px;top:-50px;width:100px;height:100px;border:5px solid var(--w);animation:pcincin .6s .3s ease-out both}@keyframes pcincin{0%{transform:scale(.2);opacity:.95}100%{transform:scale(1.35);opacity:0}}
+.tameng{left:-68px;top:-76px;width:136px;height:136px;border:4px solid #9fe6ff;background:#9fe6ff33;animation:ptameng 1s ease-out both}@keyframes ptameng{0%{transform:scale(.6);opacity:0}25%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:0}}
+.sabet{position:absolute;left:-62px;top:-66px;width:124px;height:124px;overflow:visible}.sabet.balik{transform:scaleX(-1)}
+.sabet path,.sambar path,.ptl path{fill:none;stroke-linecap:round;stroke-linejoin:round}.sabet path{stroke-dasharray:100 100;stroke-dashoffset:100}
+.sabet path{animation:psabet .42s ease-out both}@keyframes psabet{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+.sambar{position:absolute;left:-70px;top:-130px;width:140px;height:190px;overflow:visible}.sambar path{stroke:#fff7c8;stroke-width:4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px #b69aff);animation:psambar .6s ease-out both}.sambar path+path{stroke:#c9b0ff;animation-delay:.12s}@keyframes psambar{0%{opacity:0}12%,55%{opacity:1}100%{opacity:0}}
+.baru .bust.maju{animation:pmaju .46s ease-out}@keyframes pmaju{40%{transform:translateX(24px) scale(1.04)}}.baru .bust.maju.dia{animation:pmaju2 .46s .36s ease-out}@keyframes pmaju2{40%{transform:translateX(-24px) scale(1.04)}}
+/* urutan: seranganku dulu, lalu balasan musuh */
+html.baru:not(.diam) .arena .ki.hit{animation-delay:.46s}html.baru:not(.diam) .arena .fg:first-child .luka{animation-delay:.46s;animation-fill-mode:both}
+
+/* ---------- kartu hasil ---------- */
+.baru .card .pic{position:relative}.baru .pic2 .aur{left:-74px;top:-74px;width:148px;height:148px;background:radial-gradient(closest-side,#8ff0e4aa,transparent);animation:paur 1.5s ease-in-out 2 both}@keyframes paur{0%{transform:scale(.5);opacity:0}50%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.baru .goyang{animation:gmuncul .4s .05s cubic-bezier(.2,1.5,.4,1) backwards,pgoyang .5s .35s ease-in-out}@keyframes pgoyang{20%,60%{transform:translateX(-6px) rotate(-3deg)}40%,80%{transform:translateX(6px) rotate(3deg)}}
+
+/* ---------- terobosan ---------- */
+.trb{position:fixed;inset:0;z-index:60;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#0d0a2a,#2a1f5c 55%,#5a3f86);color:#fffaf0;cursor:pointer;animation:tpergi .36s var(--akhir) ease-in forwards}
+@keyframes tpergi{to{opacity:0;visibility:hidden}}
+.trb .awn{position:absolute;left:-20%;top:-6%;width:140%;height:26%;border-radius:0 0 50% 50%;background:radial-gradient(closest-side at 22% 40%,#6a5a9e,transparent),radial-gradient(closest-side at 50% 30%,#7a6ab0,transparent),radial-gradient(closest-side at 78% 42%,#5f5294,transparent);animation:gaw 6s ease-in-out infinite alternate}.trb .awn.b{top:2%;opacity:.7;animation-direction:alternate-reverse}
+.trb .ptl{position:absolute;left:50%;top:0;width:min(100%,560px);height:100%;transform:translateX(-50%)}.trb .ptl path{stroke:#fff6d0;vector-effect:non-scaling-stroke;stroke-width:3.4;filter:drop-shadow(0 0 7px #a98bff);animation:psambar .42s ease-out both}.trb .ptl path:last-child{stroke-width:8;stroke:#ffffff}
+.trb.ptr:after{content:"";position:absolute;inset:0;background:#efe6ff;opacity:0;pointer-events:none;animation:tkilat .5s 1.48s ease-out}@keyframes tkilat{20%{opacity:.5}}
+.trb .tkh{position:relative;width:min(56vw,250px);height:min(56vw,250px);margin-top:8vh}.trb .bust{position:relative;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 84%,transparent 97%);mask-image:linear-gradient(#000 84%,transparent 97%)}.trb.ptr .bust{animation:tgetar .165s 9 linear}@keyframes tgetar{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.trb .aur{left:-22%;top:-22%;width:144%;height:144%;background:radial-gradient(closest-side,color-mix(in srgb,var(--w) 75%,transparent),transparent);animation:paur 1.3s ease-in-out infinite both}.trb .aur.c{border:4px solid var(--w);background:none;animation:pcincin 1.2s calc(var(--akhir) - 1050ms) ease-out both}.trb.gagal .aur{filter:grayscale(.8) brightness(.6)}.trb.gagal .bust{filter:brightness(.72)}
+.trb .tt{position:absolute;left:50%;top:46%}.trb .tt i{width:26px;height:26px}.trb .tt .pecah{animation-duration:1.05s}
+.trb p{position:relative;margin:10px 16px 0;padding:9px 26px 12px;border-radius:24px;background:#120d2ec7;text-align:center;animation:tnama .5s calc(var(--akhir) - 1050ms) cubic-bezier(.2,1.4,.4,1) both}@keyframes tnama{from{transform:translateY(14px) scale(.8);opacity:0}}
+.trb small{display:block;font:700 16px/1.3 Nunito,system-ui,sans-serif;color:#dcd6ff}.trb strong{display:block;font:700 clamp(30px,9vw,46px)/1.1 Philosopher,Georgia,serif;color:#ffe9a8}.trb.gagal strong{color:#ffb3a8}
+.trb em{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 22px);padding:6px 16px;border-radius:99px;background:#120d2ec7;font:600 14px/1.3 Nunito,system-ui,sans-serif;font-style:normal;color:#dcd6ff}
+.trb .srt{position:absolute;left:50%;top:0;width:min(70vw,360px);height:100%;margin-left:calc(min(70vw,360px)/-2);background:linear-gradient(90deg,transparent,#ffe9a8b3 30%,#fffaf0d9 50%,#ffe9a8b3 70%,transparent);transform-origin:50% 0;animation:tsorot 1.6s .5s ease-out both}@keyframes tsorot{from{transform:scaleX(.04);opacity:0}}
