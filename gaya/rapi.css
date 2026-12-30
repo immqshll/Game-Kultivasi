@@ -5,7 +5,7 @@
 .nav .in,.baru .nav .in{--um:88px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) var(--um) minmax(0,.86fr) minmax(0,1.14fr);gap:2px}
 .nav .age{justify-self:center}.nav .nb{font-size:var(--nh,14px);letter-spacing:-.2px;padding:0;white-space:nowrap}.baru .nav .nb{font-size:var(--nh,14px)}
 .teks1{--nh:15px}.teks2{--nh:16px}
-@media(max-width:359px){.nav{padding-left:6px;padding-right:6px}.baru .nav{padding-left:8px;padding-right:8px}.nav .in,.baru .nav .in{--um:74px;padding-left:4px;padding-right:4px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) var(--um) minmax(0,.79fr) minmax(0,1.21fr)}.age,.baru .age{width:76px;height:76px}.nav .nb{letter-spacing:-.45px}.teks1,.teks2{--nh:14px}.baru:is(.teks1,.teks2){--nh:14.5px}}
+@media(max-width:359px){.nav{padding-left:6px;padding-right:6px}.baru .nav{padding-left:8px;padding-right:8px}.nav .in,.baru .nav .in{--um:74px;padding-left:4px;padding-right:4px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) var(--um) minmax(0,.84fr) minmax(0,1.16fr)}.age,.baru .age{width:76px;height:76px}.nav .nb{letter-spacing:-.45px}.teks1,.teks2{--nh:14px}.baru:is(.teks1,.teks2){--nh:14.5px}}
 /* pemberitahuan singkat: di atas tombol UMUR, dan tidak menghalangi ketukan */
 .toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 138px);width:max-content;max-width:min(86vw,420px);pointer-events:none;font-size:15px;line-height:1.35}.baru .toast{border-radius:20px;background:#1a1430;padding:10px 18px;font:700 15px/1.35 var(--f-teks)}
 .teks1 .toast{bottom:calc(138px/1.1)}.teks2 .toast{bottom:calc(138px/1.2);max-width:72vw}
