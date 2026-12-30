@@ -123,7 +123,7 @@ window.GYA = (function () {
     if (!asli) asli = { nb: nb.map(b => b.innerHTML), um: um.innerHTML, mn: mn.innerHTML }; nb.forEach((b, i) => b.innerHTML = on ? M.ikon(b.dataset.tab) + b.textContent.trim() : asli.nb[i]); um.innerHTML = on ? M.ikon('umur') : asli.um; mn.innerHTML = on ? M.ikon('menu') : asli.mn; mn.classList.toggle('bundar', on); (on ? document.getElementById('app') : document.querySelector('.top')).appendChild(mn);
     if (!document.getElementById('cariBtn')) { const b = document.createElement('button'); b.id = 'cariBtn'; b.className = 'bundar'; b.setAttribute('aria-label', 'Cari menu'); b.innerHTML = M.ikon('cari'); b.onclick = () => { if (KS.S && KS.S.alive && !KS.ovs.children.length) KS.open(() => NAV.v('cari')) }; document.getElementById('app').appendChild(b) }
   };
-  M.menu = () => KS.item('gy', 'gaya', 'star', '#fde68a', 'Tampilan: ' + (M.on() ? 'Baru' : 'Lama'), M.on() ? 'Ketuk untuk kembali ke tampilan lama' : 'Ketuk untuk memakai tampilan baru', null, false, true) + KS.item('gy', 'gerak', 'hourglass', '#bfdbfe', 'Animasi: ' + (M.gerak() ? 'Nyala' : 'Mati'), 'Matikan supaya layar diam dan lebih hemat baterai');
+  M.menu = () => KS.item('gy', 'gaya', 'kuas', '#fde68a', 'Tampilan: ' + (M.on() ? 'Baru' : 'Lama'), M.on() ? 'Ketuk untuk kembali ke tampilan lama' : 'Ketuk untuk memakai tampilan baru', null, false, true) + KS.item('gy', 'gerak', 'hourglass', '#bfdbfe', 'Animasi: ' + (M.gerak() ? 'Nyala' : 'Mati'), 'Matikan supaya layar diam dan lebih hemat baterai');
   M.ganti = x => { if (x === 'gerak') tulis(KD, M.gerak() ? 'mati' : 'nyala'); else tulis(KG, M.on() ? 'lama' : 'baru'); M.pasang(); KS.render(); KS.open(KS.menu) };
   return M;
 })();

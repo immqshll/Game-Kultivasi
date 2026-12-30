@@ -4,7 +4,7 @@ DATA.sosmed = {
   app: 'Kabarin',
   // id, nama, ikon, cocok dengan topik, keterangan
   jenis: [
-    ['foto', 'Foto', 'star', ['rumah', 'gaya', 'kuliner', 'koleksi'], 'Cocok untuk hal yang enak dilihat'],
+    ['foto', 'Foto', 'foto', ['rumah', 'gaya', 'kuliner', 'koleksi'], 'Cocok untuk hal yang enak dilihat'],
     ['tulis', 'Tulisan', 'scroll', ['opini', 'karier', 'amal'], 'Cocok untuk cerita dan pendapat'],
     ['video', 'Video', 'phone', ['hobi', 'kultivasi', 'kuliner'], 'Cocok untuk hal yang bergerak'],
     ['live', 'Siaran langsung', 'music', ['harian', 'usaha', 'amal'], 'Penonton setia paling suka ini']

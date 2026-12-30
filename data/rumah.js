@@ -51,7 +51,7 @@ DATA.rumah = {
     ['sofa', 'Sofa empuk', 12e6, 6, 'tamu', null, '', 'heart'],
     ['tv', 'Televisi besar', 15e6, 6, 'tamu', 'hap', 'Bahagia +1/th', 'phone'],
     ['fitness', 'Alat fitness', 18e6, 3, null, 'hea', 'Sehat +1/th', 'gym'],
-    ['lukisan', 'Lukisan', 20e6, 6, 'tamu', null, '', 'star'],
+    ['lukisan', 'Lukisan', 20e6, 6, 'tamu', null, '', 'kuas'],
     ['ranjang', 'Ranjang premium', 25e6, 9, 'kamar', 'hea', 'Sehat +1/th', 'crown'],
     ['piano', 'Piano', 60e6, 7, 'tamu', 'music', 'Keahlian musik +2/th', 'music'],
     ['formasi', 'Formasi pengumpul qi', 2e9, 8, 'latih', 'qi2', 'Kultivasi +12%', 'yin']

@@ -7,7 +7,7 @@ DATA.lelang = {
       ['Garda Kumbang 1968', 'Merapi Pikap 1971', 'Skuter Garda 1965'],
       ['Merapi Coupe 1959', 'Auralis Sedan Kenegaraan 1955', 'Garda Reli Juara 1973'],
       ['Auralis Roadster No. 1', 'Merapi Balap Perak 1938', 'Kereta Uap Sultan 1902']]],
-    seni: ['Seni rupa', 'star', '#fbcfe8', 'Paling banyak tiruannya', [
+    seni: ['Seni rupa', 'kuas', '#fbcfe8', 'Paling banyak tiruannya', [
       ['Sketsa Pasar Pagi', 'Lukisan Ombak Kecil', 'Patung Kucing Tidur'],
       ['Potret Penari karya Wiratma', 'Senja di Sawah karya Laksmi Hadi', 'Patung Perunggu Garuda'],
       ['Seribu Bangau karya Ki Suralaya', 'Badai Emas karya Laksmi Hadi', 'Dewi Tanpa Wajah']]],

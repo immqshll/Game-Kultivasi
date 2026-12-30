@@ -1,0 +1,25 @@
+/* ============================================================
+   KERAPIAN: menu bawah, pemberitahuan singkat, petunjuk geser tab, dan halaman suara. Berlaku di kedua tampilan.
+   ============================================================ */
+/* menu bawah: lebar kolom mengikuti panjang tulisannya; jumlah kiri dan kanan sama supaya UMUR tetap di tengah */
+.nav .in,.baru .nav .in{--um:88px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) var(--um) minmax(0,.86fr) minmax(0,1.14fr);gap:2px}
+.nav .age{justify-self:center}.nav .nb{font-size:var(--nh,14px);letter-spacing:-.2px;padding:0;white-space:nowrap}.baru .nav .nb{font-size:var(--nh,14px)}
+.teks1{--nh:15px}.teks2{--nh:16px}
+@media(max-width:359px){.nav{padding-left:6px;padding-right:6px}.baru .nav{padding-left:8px;padding-right:8px}.nav .in,.baru .nav .in{--um:74px;padding-left:4px;padding-right:4px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) var(--um) minmax(0,.79fr) minmax(0,1.21fr)}.age,.baru .age{width:76px;height:76px}.nav .nb{letter-spacing:-.45px}.teks1,.teks2{--nh:14px}.baru:is(.teks1,.teks2){--nh:14.5px}}
+/* pemberitahuan singkat: di atas tombol UMUR, dan tidak menghalangi ketukan */
+.toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 138px);width:max-content;max-width:min(86vw,420px);pointer-events:none;font-size:15px;line-height:1.35}.baru .toast{border-radius:20px;background:#1a1430;padding:10px 18px;font:700 15px/1.35 var(--f-teks)}
+.teks1 .toast{bottom:calc(138px/1.1)}.teks2 .toast{bottom:calc(138px/1.2);max-width:72vw}
+/* tab yang bisa digeser */
+.tabw{flex:0 0 100%;min-width:0;position:relative}.tabw .tabs{flex:none}
+.tgs{--al:var(--card);position:absolute;top:0;bottom:0;width:58px;min-height:44px;padding:0;border:0;color:var(--ink);display:flex;align-items:center;z-index:1}.tgs[hidden]{display:none}.tgs svg{width:24px;height:24px;flex:none}
+.tgs.ka{right:-14px;justify-content:flex-end;padding-right:12px;background:linear-gradient(90deg,transparent,var(--al) 46%)}.tgs.ki{left:-14px;padding-left:12px;background:linear-gradient(270deg,transparent,var(--al) 46%)}
+.baru .tgs{--al:var(--latar);color:var(--utama)}.baru .tgs.ka{right:calc(var(--s4)*-1)}.baru .tgs.ki{left:calc(var(--s4)*-1)}html.baru body.abadi .tgs{color:var(--sinar)}
+/* halaman suara */
+.gsr{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;margin:10px 4px 14px;font-size:15px;font-weight:700}.gsr b{font-variant-numeric:tabular-nums}.gsr.mati{opacity:.5}
+.gsr input,.baru .gsr input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;min-height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y}.gsr input:disabled{cursor:default}
+.gsr input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#2fa866 var(--v),color-mix(in srgb,var(--mut) 32%,var(--card)) var(--v))}.gsr input::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#2fa866 var(--v),color-mix(in srgb,var(--mut) 32%,var(--card)) var(--v))}
+.gsr input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;border:3px solid #2b2118;background:#fffaf0;box-shadow:0 2px 5px #0005}.gsr input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:3px solid #2b2118;background:#fffaf0}
+/* nama panjang tidak menabrak tombol menu di tampilan lama dengan teks besar */
+html:not(.baru):is(.teks1,.teks2) .top{flex-wrap:nowrap}html:not(.baru):is(.teks1,.teks2) .top>div:not(.av){min-width:0;overflow-wrap:anywhere}@media(max-width:359px){html:not(.baru):is(.teks1,.teks2) .top .av{width:62px;height:62px}html:not(.baru):is(.teks1,.teks2) .top h1{font-size:20px}}
+/* pembulatan ukuran saat teks besar sempat menyisakan garis tipis di bawah pemandangan */
+.baru:is(.teks1,.teks2) #scn svg{height:calc(100% - 2px)}.baru #scn:after{bottom:0;background:linear-gradient(transparent,var(--latar) 94%)}

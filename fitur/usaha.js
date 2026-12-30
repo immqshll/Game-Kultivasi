@@ -197,7 +197,7 @@ window.USH = (function () {
     h += `<div class="sec">Kelola</div>` +
       nav('produk', j.ic, '#bbf7d0', 'Produk, harga & stok', b.prod.map((p, i) => `${j.produk[i][0]} ${p.st}`).join(' · ')) +
       nav('kar', 'heart', '#fbcfe8', 'Karyawan', `${U.kar().length}/${U.maksKar()} orang · gaji ${rp(ft.gaji)}/th`) +
-      nav('promo', 'star', '#fde68a', 'Promosi', `Kesadaran merek ${b.aw} · biaya promosi tahun ini ${rp(b.cur.promo || 0)}`) +
+      nav('promo', 'toa', '#fde68a', 'Promosi', `Kesadaran merek ${b.aw} · biaya promosi tahun ini ${rp(b.cur.promo || 0)}`) +
       nav('up', 'chart', '#ddd6fe', 'Peningkatan, cabang & lokasi', `${b.up.length}/${j.up.length} peningkatan · ${b.cab} cabang`) +
       nav('org:' + b.sup, KS.av(U.sup()), '', 'Pemasok: ' + U.sup().name, `${U.sup().usaha} · diskon ${pc(U.diskonSup())}`, U.sup().rel + '%') +
       nav('org:' + b.kom, KS.av(U.kom()), '', 'Pesaing: ' + U.kom().usaha, `${U.kom().name} · kekuatan ${U.kom().kstr}`, U.kom().rel + '%');
@@ -228,7 +228,7 @@ window.USH = (function () {
     const b = B(), j = U.J(), ks = U.kar();
     let h = `<p class="sub">Kapasitas tiap karyawan tergantung peran dan keahliannya. Semangat turun kalau gaji di bawah pasar atau kerjanya terlalu berat; di bawah 20 mereka resign di akhir tahun.</p>`;
     h += ks.length ? ks.map(p => nav('org:' + p.id, KS.av(p), '', p.name, `${j.peran[p.uR][0]} · keahlian ${p.uS} · semangat ${p.uM} · ${rp(U.gaji(p))}/th${S().people.includes(p) ? ' · ' + p.type : ''}`, KS.relMood(p.rel)[0])).join('') : '<p class="story">Belum ada karyawan. Tanpa karyawan usaha tidak bisa melayani pembeli.</p>';
-    h += `<div class="sec">Tambah karyawan</div>` + nav('calon', 'star', '#bbf7d0', 'Lihat pelamar', `${U.calon().length} pelamar tahun ini`, null, ks.length >= U.maksKar()) +
+    h += `<div class="sec">Tambah karyawan</div>` + nav('calon', 'surat', '#bbf7d0', 'Lihat pelamar', `${U.calon().length} pelamar tahun ini`, null, ks.length >= U.maksKar()) +
       nav('kenalan', 'heart', '#fbcfe8', 'Ajak teman atau keluarga', 'Lebih setia, tapi memecat mereka merusak hubungan', null, ks.length >= U.maksKar());
     KS.sheet('Karyawan', h, null, back('hub'));
   };
@@ -272,7 +272,7 @@ window.USH = (function () {
         o('latih', 'book', '#ddd6fe', 'Kirim pelatihan', 'Keahlian +8', rp(sk), sudah('la' + id) || p.uS >= 100) +
         o('naik', 'chart', '#bbf7d0', 'Naikkan gaji 10%', 'Semangat +10 · gaji naik permanen', null, sudah('ng' + id)) +
         o('turun', 'skull', '#fecaca', 'Potong gaji 10%', 'Hemat, tapi semangat −15', null, sudah('ng' + id) || p.uG <= .6) +
-        (p.uR !== 2 ? o('peran', 'star', '#fde68a', 'Pindah ke ' + j.peran[p.uR ? 0 : 1][0], j.peran[p.uR ? 0 : 1][3]) : '') +
+        (p.uR !== 2 ? o('peran', 'palu', '#fde68a', 'Pindah ke ' + j.peran[p.uR ? 0 : 1][0], j.peran[p.uR ? 0 : 1][3]) : '') +
         (p.uR !== 2 && !U.kar().some(q => q.uR === 2) ? o('mgr', 'crown', '#fde68a', 'Angkat jadi ' + j.peran[2][0], 'Butuh keahlian 60 · restok otomatis tiap tahun', null, p.uS < 60) : '') +
         o('pecat', 'house', '#fecaca', 'Berhentikan', S().people.includes(p) ? 'Hubungan kalian akan rusak' : 'Dia kecewa');
     }
@@ -287,7 +287,7 @@ window.USH = (function () {
       if (i === 1) ket += ` (ketenaranku ${S().fame})`;
       if (i === 3 && inf) { biaya = 0; ket = `Gratis: temanku ${inf.name} mau bantu` }
       if (i === 4) { ket = sub >= 1000 ? `${sub.toLocaleString('id-ID')} pengikut · kesadaran +${Math.min(35, Math.round(sub / 2000))}` : 'Butuh kanal dengan 1.000 pengikut'; dis = dis || sub < 1000 }
-      return act('promo|' + i, 'star', '#fde68a', x[0], ket, biaya ? rp(biaya) : 'gratis', dis || S().money < biaya);
+      return act('promo|' + i, 'toa', '#fde68a', x[0], ket, biaya ? rp(biaya) : 'gratis', dis || S().money < biaya);
     }).join('');
     KS.sheet('Promosi', h, null, back('hub'));
   };
@@ -369,7 +369,7 @@ window.USH = (function () {
       if (i === 4) { const sub = (S().kanal || {}).subs || 0; if (sub < 1000) { S().done['u:pr4'] = 0; return KS.toast('Butuh 1.000 pengikut') } naik = Math.min(35, Math.round(sub / 2000)); t = ' Penontonku penasaran dan mampir.' }
       if (biaya && !INTI.bayar(biaya, x[0] + ' ' + b.nama, 'usaha')) { S().done['u:pr' + i] = 0; return }
       b.cur.promo = (b.cur.promo || 0) + biaya; b.aw = Math.min(150, b.aw + naik); if (i === 2) { b.cur.rep = (b.cur.rep || 0) + 3; b.cur.diskon = 1 }
-      res('star', '#fde68a', `${x[0]} untuk ${b.nama}: kesadaran merek +${naik}.${t}`);
+      res('toa', '#fde68a', `${x[0]} untuk ${b.nama}: kesadaran merek +${naik}.${t}`);
     },
     up(i) {
       i = +i; const b = B(), u = U.J().up[i]; if (b.up.includes(i)) return;

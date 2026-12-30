@@ -147,7 +147,7 @@ window.SKL = (function () {
       nav('tm', 'heart', '#fbcfe8', I.teman, `${s.tm.length} orang · ${SK.teman().filter(p => p.type === 'Sahabat').length} sahabat`) +
       nav('gr', 'scroll', '#fef3c7', I.guru, `${Object.keys(s.gr).length} orang`);
     h += `<div class="sec">Kegiatan</div>` +
-      nav('club', 'star', '#bfdbfe', I.club, s.club ? `${KS.CLUBS[s.club.i][0]} · skill ${s.club.sk}` : 'Pilih dan bergabung') +
+      nav('club', 'panji', '#bfdbfe', I.club, s.club ? `${KS.CLUBS[s.club.i][0]} · skill ${s.club.sk}` : 'Pilih dan bergabung') +
       (s.jen >= 2 ? nav('osis', 'crown', '#fde68a', I.osis, D().jabatanOsis[s.osis.jab]) : '') +
       nav('tempat', 'house', '#fed7aa', kampus() ? 'Tempat di kampus' : 'Tempat di sekolah', 'Kantin, perpustakaan, lapangan, ' + (kampus() ? 'klinik' : 'UKS')) +
       (s.jen >= 3 ? nav('beasiswa', 'crown', '#bbf7d0', 'Beasiswa', E().schol ? 'Sudah menerima beasiswa' : 'Lihat syarat & ikut seleksi') : '');
@@ -176,7 +176,7 @@ window.SKL = (function () {
       act('bel|' + k, 'book', '#ddd6fe', 'Belajar mandiri', `Persiapan +, cerdas + · sisa ${INTI.sisa('bel', 4)}× tahun ini`, null, !INTI.sisa('bel', 4)) +
       act('les|' + k, 'scroll', '#fef3c7', 'Ikut les / bimbel', 'Persiapan naik banyak', rp(harga(600e3)), sudah('les' + k)) +
       (g ? nav('org:' + g.id, 'scroll', '#fef3c7', 'Temui ' + g.name, 'Tanya materi, minta remedial, dll.') : '');
-    h += `<div class="sec">Ujian</div>` + (uj == null ? act('uj|' + k, 'star', '#fde68a', 'Ikut ujian akhir', `4 ${m.t === 'pjok' || m.t === 'seni' ? 'putaran' : 'soal'} · persiapan ikut dihitung`) : `<p class="story">Nilai ujianmu ${uj}.</p>` + (uj < 70 && !s.rem[k] ? act('rem|' + k, 'book', '#fecaca', 'Remedial', 'Ulang ujian, nilai maksimal 70') : ''));
+    h += `<div class="sec">Ujian</div>` + (uj == null ? act('uj|' + k, 'scroll', '#fde68a', 'Ikut ujian akhir', `4 ${m.t === 'pjok' || m.t === 'seni' ? 'putaran' : 'soal'} · persiapan ikut dihitung`) : `<p class="story">Nilai ujianmu ${uj}.</p>` + (uj < 70 && !s.rem[k] ? act('rem|' + k, 'book', '#fecaca', 'Remedial', 'Ulang ujian, nilai maksimal 70') : ''));
     KS.sheet(m.n, h, null, back('mapel'));
   };
 
@@ -222,7 +222,7 @@ window.SKL = (function () {
       o('traktir', 'cauldron', '#fed7aa', 'Traktir di kantin', p.tr === 'Pelit' ? 'Dia paling senang ditraktir' : '', rp(harga(25e3)), sudah('skr' + id)) +
       KS.item('hdhPilih', id, 'herb', '#bbf7d0', 'Beri hadiah', 'Pilih sesuai seleranya');
     h += `<div class="sec">Hubungan</div>`;
-    if (s.club && !inClub && kelas) h += o('ajak', 'star', '#bfdbfe', 'Ajak masuk ' + KS.CLUBS[s.club.i][0], 'Butuh kedekatan 50 · lebih mudah kalau hobinya cocok', null, p.rel < 50);
+    if (s.club && !inClub && kelas) h += o('ajak', 'panji', '#bfdbfe', 'Ajak masuk ' + KS.CLUBS[s.club.i][0], 'Butuh kedekatan 50 · lebih mudah kalau hobinya cocok', null, p.rel < 50);
     if (p.type !== 'Sahabat' && p.type !== 'Pacar') h += o('sahabat', 'heart', '#fbcfe8', 'Jadikan sahabat', 'Butuh kedekatan 80 · masuk daftar Relasi', null, p.rel < 80);
     if (S().age >= 13 && p.g !== S().g && p.type !== 'Pacar' && !KS.partner()) h += o('tembak', 'ring', '#fbcfe8', 'Nyatakan perasaan', 'Butuh kedekatan 70 · rupawan membantu', null, p.rel < 70);
     if (kelas && p.st === 'rival') h += o('damai', 'lotus', '#bbf7d0', 'Berdamai', 'Akhiri persaingan');
@@ -262,8 +262,8 @@ window.SKL = (function () {
       act('clint', 'fist', '#fed7aa', 'Latihan intensif', 'Skill naik banyak · sehat turun', rp(harga(300e3)), sudah('clint')) +
       (nx ? act('clom', 'crown', '#fde68a', `Ikut ${inf[2]} tingkat ${nx[0]}`, `Butuh skill ${Math.max(0, nx[1] - 15)}+ · hadiah ${rp(nx[2])}`, null, sudah('clom') || c.sk < nx[1] - 15) : '<p class="story">Sudah juara tingkat internasional!</p>');
     h += `<div class="sec">Jabatan</div>`;
-    if (c.jab === 0) h += act('cjab', 'star', '#bfdbfe', 'Ajukan diri jadi pengurus', 'Butuh skill 30 & 1 tahun', null, sudah('cjab') || c.sk < 30 || c.th < 1);
-    else if (c.jab === 1) h += act('cjab', 'star', '#bfdbfe', 'Ajukan diri jadi wakil ketua', 'Butuh skill 50', null, sudah('cjab') || c.sk < 50);
+    if (c.jab === 0) h += act('cjab', 'medali', '#bfdbfe', 'Ajukan diri jadi pengurus', 'Butuh skill 30 & 1 tahun', null, sudah('cjab') || c.sk < 30 || c.th < 1);
+    else if (c.jab === 1) h += act('cjab', 'medali', '#bfdbfe', 'Ajukan diri jadi wakil ketua', 'Butuh skill 50', null, sudah('cjab') || c.sk < 50);
     else if (c.jab === 2) h += act('cjab', 'crown', '#fde68a', 'Ikut pemilihan ketua', 'Suara anggota tergantung kedekatan & skill', null, sudah('cjab') || c.sk < 60);
     else h += `<p class="story">Aku ketua ${esc(KS.CLUBS[c.i][0])}.</p>` + act('cacara', 'music', '#fbcfe8', 'Adakan acara ekskul', 'Anggota makin akrab, ketenaran naik', rp(harga(400e3)), sudah('cacara'));
     h += `<div class="sec">Anggota (${c.ang.length})</div>` + c.ang.map(SK.org).filter(Boolean).map(p => nav('org:' + p.id, KS.av(p), '', p.name, `${s.tm.includes(p.id) ? 'Teman sekelas · ' : ''}${p.tr} · hobi ${p.hobi}`, `${p.rel}%`)).join('');
@@ -296,7 +296,7 @@ window.SKL = (function () {
     const pj = SK.mapel().find(m => m.t === 'pjok');
     KS.sheet('Lapangan',
       act('olah', 'gym', '#fecaca', 'Olahraga', 'Sehat naik' + (pj ? `, nilai ${pj.n} naik` : ''), null, sudah('lap')) +
-      act('bola', 'star', '#bfdbfe', 'Main bareng teman', 'Akrab dengan 3 teman, sehat & bahagia naik', null, sudah('lbb')) +
+      act('bola', 'bola', '#bfdbfe', 'Main bareng teman', 'Akrab dengan 3 teman, sehat & bahagia naik', null, sudah('lbb')) +
       act('lari', 'hourglass', '#fde68a', 'Tes kebugaran', 'Mini-game · makin tepat makin sehat', null, sudah('ltb')), null, back('tempat'));
   };
   V.uks = () => {
@@ -312,7 +312,7 @@ window.SKL = (function () {
     if (!o.jab) h += act('odaftar', 'scroll', '#bfdbfe', 'Daftar jadi anggota', 'Ikut seleksi wawancara (3 soal)', null, sudah('odaftar'));
     else {
       h += `<div class="sec">Program kerja</div>` + act('oprog', 'heart', '#fbcfe8', 'Jalankan program kerja', `Karma & kinerja naik, teman makin kenal · sisa ${INTI.sisa('opk', 2)}×`, null, !INTI.sisa('opk', 2));
-      if (o.jab < 3) h += act('onaik', 'star', '#bfdbfe', `Ajukan jadi ${D().jabatanOsis[o.jab + 1].toLowerCase()}`, `Butuh kinerja ${o.jab === 1 ? 20 : 40}`, null, sudah('onaik') || o.kin < (o.jab === 1 ? 20 : 40));
+      if (o.jab < 3) h += act('onaik', 'medali', '#bfdbfe', `Ajukan jadi ${D().jabatanOsis[o.jab + 1].toLowerCase()}`, `Butuh kinerja ${o.jab === 1 ? 20 : 40}`, null, sudah('onaik') || o.kin < (o.jab === 1 ? 20 : 40));
       if (o.jab < 4) h += `<div class="sec">Pemilihan ketua</div>` +
         act('oposter', 'scroll', '#fef3c7', 'Pasang poster kampanye', 'Persiapan kampanye +1', rp(harga(150e3)), o.kmp >= 3 || sudah('oposter')) +
         act('opidato', 'music', '#ddd6fe', 'Latihan pidato', 'Soal bahasa · persiapan kampanye +1 kalau bagus', null, o.kmp >= 3 || sudah('opidato')) +
@@ -415,7 +415,7 @@ window.SKL = (function () {
       const s = sek(), m = SK.mp(k); if (s.uj[k] != null) return;
       SK.uji(m, 4, 'Ujian ' + m.n, (pct, b, n) => {
         const g = SK.guru(k); s.uj[k] = Math.round(cl(pct * .75 + (s.siap[k] || 0) * .25)); if (g) g.op = cl(g.op + (s.uj[k] >= 80 ? 4 : s.uj[k] < 50 ? -3 : 0));
-        res(s.uj[k] >= 70 ? 'star' : 'book', s.uj[k] >= 70 ? '#bbf7d0' : '#fecaca', `Ujian ${m.n}: benar ${b} dari ${n}, ditambah persiapan ${s.siap[k] || 0}. Nilai ujianku ${s.uj[k]}.` + (s.uj[k] < 70 ? ' Aku bisa minta remedial.' : ''));
+        res(s.uj[k] >= 70 ? 'medali' : 'book', s.uj[k] >= 70 ? '#bbf7d0' : '#fecaca', `Ujian ${m.n}: benar ${b} dari ${n}, ditambah persiapan ${s.siap[k] || 0}. Nilai ujianku ${s.uj[k]}.` + (s.uj[k] < 70 ? ' Aku bisa minta remedial.' : ''));
       });
     },
     rem(k) {
@@ -506,11 +506,11 @@ window.SKL = (function () {
         c.ang.map(SK.org).filter(Boolean).forEach(p => { p.rel = cl(p.rel + 3) });
         return res('crown', '#fde68a', `${nm}! Kami membawa pulang piala dan hadiah ${rp(t[2])}. Tingkat berikutnya terbuka.`);
       }
-      KS.fx({ hap: -3 }); res('star', '#e5e7eb', `Aku ikut ${inf[2]} tingkat ${t[0]}, tapi kalah di babak akhir. Skill ${c.sk} masih kurang, latihan lagi!`);
+      KS.fx({ hap: -3 }); res('medali', '#e5e7eb', `Aku ikut ${inf[2]} tingkat ${t[0]}, tapi kalah di babak akhir. Skill ${c.sk} masih kurang, latihan lagi!`);
     },
     cjab() {
       const c = sek().club; if (!c || !sekali('cjab')) return; const J = D().jabatanClub;
-      if (c.jab < 2) { c.jab++; KS.fx({ karma: 1 }); return res('star', '#bfdbfe', `Aku diangkat jadi ${J[c.jab].toLowerCase()} ${KS.CLUBS[c.i][0]}.`) }
+      if (c.jab < 2) { c.jab++; KS.fx({ karma: 1 }); return res('medali', '#bfdbfe', `Aku diangkat jadi ${J[c.jab].toLowerCase()} ${KS.CLUBS[c.i][0]}.`) }
       const ang = c.ang.map(SK.org).filter(Boolean), rr = ang.reduce((a, p) => a + p.rel, 0) / Math.max(1, ang.length);
       const suara = Math.round(cl(35 + (rr - 50) * .5 + c.sk / 5 + R(-10, 10), 5, 95));
       if (suara >= 50) { c.jab = 3; KS.fx({ fame: 2, hap: 8 }); prestasi('Ketua ' + KS.CLUBS[c.i][0]); return res('crown', '#fde68a', `Aku terpilih jadi ketua ${KS.CLUBS[c.i][0]} dengan ${suara}% suara!`) }
@@ -544,7 +544,7 @@ window.SKL = (function () {
     },
     bola() {
       if (!sekali('lbb')) return; const ts = SK.teman().sort(() => Math.random() - .5).slice(0, 3); ts.forEach(p => p.rel = cl(p.rel + 3)); KS.fx({ hea: 2, hap: 3 });
-      res('star', '#bfdbfe', `Aku main bareng ${ts.map(p => p.name.split(' ')[0]).join(', ')} sampai sore. Seru!`);
+      res('bola', '#bfdbfe', `Aku main bareng ${ts.map(p => p.name.split(' ')[0]).join(', ')} sampai sore. Seru!`);
     },
     lari() {
       if (!sekali('ltb')) return;
@@ -565,7 +565,7 @@ window.SKL = (function () {
       SK.teman().sort(() => Math.random() - .5).slice(0, 3).forEach(p => p.rel = cl(p.rel + 2));
       res('heart', '#fbcfe8', `Aku menjalankan program ${ch(['bakti sosial', 'lomba 17-an', 'kerja bakti kelas', 'pentas seni', 'donor darah', 'seminar motivasi'])}. Kinerja ${s.osis.kin}.`);
     },
-    onaik() { const o = sek().osis; if (!sekali('onaik')) return; if (o.kin < (o.jab === 1 ? 20 : 40)) return KS.toast('Kinerja belum cukup'); o.jab++; KS.fx({ karma: 1 }); res('star', '#bfdbfe', `Aku diangkat jadi ${D().jabatanOsis[o.jab].toLowerCase()} ${ist().osis}.`) },
+    onaik() { const o = sek().osis; if (!sekali('onaik')) return; if (o.kin < (o.jab === 1 ? 20 : 40)) return KS.toast('Kinerja belum cukup'); o.jab++; KS.fx({ karma: 1 }); res('medali', '#bfdbfe', `Aku diangkat jadi ${D().jabatanOsis[o.jab].toLowerCase()} ${ist().osis}.`) },
     oposter() { const o = sek().osis; if (o.kmp >= 3 || sudah('oposter')) return; if (!INTI.bayar(harga(150e3), 'Poster kampanye', 'sekolah')) return; S().done.oposter = 1; o.kmp++; res('scroll', '#fef3c7', `Posterku terpasang di mading dan koridor. Persiapan kampanye ${o.kmp}/3.`) },
     opidato() {
       const o = sek().osis; if (!sekali('opidato')) return;

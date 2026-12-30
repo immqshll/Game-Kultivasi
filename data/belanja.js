@@ -24,7 +24,7 @@ DATA.belanja = {
   // id, nama, slot, harga dasar, efek per tahun saat dipakai, ikon, aus per tahun
   barang: {
     baju: [
-      ['kaos', 'Pakaian harian', 'baju', 400e3, { loo: 1 }, 'star', 22],
+      ['kaos', 'Pakaian harian', 'baju', 400e3, { loo: 1 }, 'jubah', 22],
       ['pesta', 'Pakaian pesta', 'baju', 1.5e6, { loo: 1, hap: 1 }, 'crown', 16],
       ['jas', 'Setelan kerja', 'kerja', 2e6, { perf: 1 }, 'scroll', 14],
       ['lari', 'Sepatu lari', 'sepatu', 700e3, { hea: 1 }, 'gym', 26],
@@ -34,7 +34,7 @@ DATA.belanja = {
     elek: [
       ['hp', 'HP', 'hp', 2.5e6, { hap: 1 }, 'phone', 22],
       ['laptop', 'Laptop', 'laptop', 7e6, { perf: 1, sma: 1 }, 'chart', 18],
-      ['kamera', 'Kamera', 'kamera', 6e6, { kanal: 1 }, 'star', 14],
+      ['kamera', 'Kamera', 'kamera', 6e6, { kanal: 1 }, 'foto', 14],
       ['jamfit', 'Jam pintar', 'tangan', 1.5e6, { hea: 1 }, 'hourglass', 20],
       ['headset', 'Headset', 'telinga', 600e3, { hap: 1 }, 'music', 24],
       ['tablet', 'Tablet belajar', 'tablet', 4e6, { sma: 1 }, 'book', 18]
@@ -53,7 +53,7 @@ DATA.belanja = {
     ['camilan', 'Camilan', 100e3, { hap: 2 }, 'heart', 2, 'Bahagia'],
     ['kopi', 'Kopi bubuk', 150e3, { perf: 2 }, 'cauldron', 1, 'Kinerja kerja'],
     ['sabun', 'Perlengkapan bersih', 200e3, { keb: 12 }, 'fish', 2, 'Kebersihan rumah'],
-    ['oleh', 'Bingkisan keluarga', 500e3, { kel: 2 }, 'star', 1, 'Hubungan semua keluarga']
+    ['oleh', 'Bingkisan keluarga', 500e3, { kel: 2 }, 'heart', 1, 'Hubungan semua keluarga']
   ],
   // kendaraan dan barang besar memakai harga & nama dari daftar SHOP lama
   dealer: ['Sepeda Motor', 'Mobil Keluarga', 'Mobil Sport'],

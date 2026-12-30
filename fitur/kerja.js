@@ -281,7 +281,7 @@ window.KRJ = (function () {
     h += `<div class="sec">Waktu & uang</div>` + act('lembur', 'hourglass', '#fde68a', 'Lembur', `+${rp(Math.round(j.s * .03))} · target +5 · sehat ↓ stres ↑ · sisa ${INTI.sisa('lembur', 3)}×`, null, !INTI.sisa('lembur', 3)) +
       nav('cuti', 'island', '#bae6fd', 'Ambil cuti', `Sisa ${k.cuti} hari`);
     const J = (x, ic, bg, t, s2) => KS.item('jw', x, ic, bg, t, s2, null, !!S().done['jw' + x]);
-    h += `<div class="sec">Gaya kerja</div>` + J('hard', 'star', '#bfdbfe', 'Kerja mati-matian setahun', 'Kinerja ↑ · stres ↑') + J('chill', 'lotus', '#bbf7d0', 'Kerja santai setahun', 'Stres ↓ · kinerja sedikit ↓');
+    h += `<div class="sec">Gaya kerja</div>` + J('hard', 'palu', '#bfdbfe', 'Kerja mati-matian setahun', 'Kinerja ↑ · stres ↑') + J('chill', 'lotus', '#bbf7d0', 'Kerja santai setahun', 'Stres ↓ · kinerja sedikit ↓');
     h += `<div class="sec">Langkah besar</div>` + act('pindah', 'phone', '#bfdbfe', 'Cari tawaran perusahaan lain', j.skill >= 40 ? `Gaji bisa naik ±${K.naikPindah()}%, jenjang tetap` : 'Butuh keahlian 40', null, j.skill < 40 || sudah('kpindah'));
     h += `<div class="sec">Berhenti</div>` + nav('resign', 'house', '#fecaca', 'Resign', 'Baik-baik atau mendadak') + (S().age >= 55 ? KS.item('retire', '', 'island', '#fde68a', 'Pensiun', 'Dapat 40% gaji tiap tahun') : '');
     KS.sheet(k.nm, h, null, () => KS.tab('karier'));
@@ -304,7 +304,7 @@ window.KRJ = (function () {
       h += `<div class="sec">Interaksi</div>` + o('ngobrol', 'phone', '#bfdbfe', 'Ngobrol', 'Kenal seleranya', null, sudah('kno' + id)) +
         o('makan', 'cauldron', '#fed7aa', 'Makan siang bareng', 'Akrab, stres turun', rp(50e3), sudah('kma' + id)) +
         o('bantu', 'heart', '#fbcfe8', 'Bantu pekerjaannya', 'Dia berutang budi · stresmu naik', null, sudah('kba' + id)) +
-        o('minta', 'star', '#bfdbfe', 'Minta bantuan', 'Butuh kedekatan 60 · target +6', null, sudah('kmi' + id) || p.rel < 60) +
+        o('minta', 'jabat', '#bfdbfe', 'Minta bantuan', 'Butuh kedekatan 60 · target +6', null, sudah('kmi' + id) || p.rel < 60) +
         KS.item('hdhPilih', id, 'herb', '#bbf7d0', 'Beri hadiah', 'Pilih sesuai seleranya') +
         (p.saing ? o('fitnah', 'mask', '#fca5a5', 'Fitnah dia ke atasan', `Berhasil kalau atasan percaya padaku (hubungan 65, sekarang ${K.boss() ? K.boss().rel : 0}) · karma turun`, null, sudah('kfit')) : '') +
         (p.saing ? o('damai', 'lotus', '#bbf7d0', 'Ajak kerja sama', 'Persaingan bisa berakhir kalau dekat', null, sudah('kda' + id)) : '') +
@@ -402,13 +402,13 @@ window.KRJ = (function () {
     h += `<div class="sec">Tugas sehari-hari</div>` + def[1].map(t => `<p class="story"><b>${esc(t[1])}</b> · ${esc(t[2])}</p>`).join('');
     h += `<div class="sec">Skor CV-mu: ${cv.total} (batas lolos berkas ${bt})</div>` + cv.b.map(x => INTI.baris(esc(x[0]), '+' + x[1])).join('');
     h += `<p class="story">Setelah lolos berkas: wawancara 2 soal ${esc(DATA.soal.topik[def[0][1]] || def[0][1])} + 1 pertanyaan HRD.</p>`;
-    h += act('lamar|' + i, 'star', '#bbf7d0', 'Kirim lamaran', ok ? (cv.total >= bt || S().cheat.job ? 'Berkas memenuhi batas' : 'Skor CV di bawah batas, kemungkinan ditolak') : 'Syarat belum terpenuhi', null, !ok || sudah('lm' + i) || (S().job && S().job.n === j.n));
+    h += act('lamar|' + i, 'surat', '#bbf7d0', 'Kirim lamaran', ok ? (cv.total >= bt || S().cheat.job ? 'Berkas memenuhi batas' : 'Skor CV di bawah batas, kemungkinan ditolak') : 'Syarat belum terpenuhi', null, !ok || sudah('lm' + i) || (S().job && S().job.n === j.n));
     KS.sheet('Lowongan: ' + j.n, h, null, () => KS.tab('karier'));
   };
   K.tawaran = (i, skor, co) => {
     const j = KS.JOBS[+i], gaji = Math.round(j.s * KS.eco().price * (.92 + skor / 600)), bisaNego = skor >= 70;
-    kartu(`<div class="pic">${KS.ico('star', '#bbf7d0')}</div><h2>Tawaran kerja!</h2><p>${esc(co)} menawarimu posisi <b>${esc(KS.JT[j.n] ? KS.JT[j.n][0] : j.n)}</b> dengan gaji <b>${rp(gaji)}</b>/tahun. Skor seleksimu ${skor}.</p><button class="btn" data-a1>Terima</button><button class="btn g" data-a2>Nego gaji +8%</button><button class="btn r" data-a3>Tolak</button>`, ov => {
-      const terima = (g, bos, t) => { KS.close(ov); if (S().job) K.arsip(null); S().job = { n: j.n, s: g, y: 0, perf: 50, lvl: 1, skill: 10 + Math.floor(S().sma / 10), str: 15, boss: bos, col: 50 }; S().retired = 0; K.ensure(); kr().nm = co; res('star', '#bbf7d0', t) };
+    kartu(`<div class="pic">${KS.ico('surat', '#bbf7d0')}</div><h2>Tawaran kerja!</h2><p>${esc(co)} menawarimu posisi <b>${esc(KS.JT[j.n] ? KS.JT[j.n][0] : j.n)}</b> dengan gaji <b>${rp(gaji)}</b>/tahun. Skor seleksimu ${skor}.</p><button class="btn" data-a1>Terima</button><button class="btn g" data-a2>Nego gaji +8%</button><button class="btn r" data-a3>Tolak</button>`, ov => {
+      const terima = (g, bos, t) => { KS.close(ov); if (S().job) K.arsip(null); S().job = { n: j.n, s: g, y: 0, perf: 50, lvl: 1, skill: 10 + Math.floor(S().sma / 10), str: 15, boss: bos, col: 50 }; S().retired = 0; K.ensure(); kr().nm = co; res('medali', '#bbf7d0', t) };
       ov.querySelector('[data-a1]').onclick = () => terima(gaji, 50, `Aku resmi bekerja sebagai ${KS.JT[j.n] ? KS.JT[j.n][0] : j.n} di ${co}. Gaji ${rp(gaji)}/tahun.`);
       ov.querySelector('[data-a2]').onclick = () => bisaNego ? terima(Math.round(gaji * 1.08), 55, `HRD setuju! Gajiku ${rp(Math.round(gaji * 1.08))}/tahun di ${co}.`) : terima(gaji, 42, `HRD keberatan menaikkan tawaran (skor seleksi di bawah 70). Aku tetap menerima ${rp(gaji)}/tahun, tapi kesan pertama ke atasan kurang baik.`);
       ov.querySelector('[data-a3]').onclick = () => { KS.close(ov); res('house', '#fde68a', `Aku menolak tawaran dari ${co}.`) };

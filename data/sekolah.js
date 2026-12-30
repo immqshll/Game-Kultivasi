@@ -37,7 +37,7 @@ DATA.sekolah = {
     'Hukum': [['Pengantar Ilmu Hukum', 'umum', 'scroll'], ['Hukum Pidana', 'logika', 'bars'], ['Bahasa Hukum', 'bhs', 'book'], ['Sejarah Hukum', 'ips', 'temple']],
     'Teknik Informatika': [['Algoritma', 'logika', 'phone'], ['Kalkulus', 'mtk', 'scroll'], ['Basis Data', 'logika', 'chart'], ['Matematika Diskrit', 'mtk', 'dice']],
     'Bisnis': [['Akuntansi', 'mtk', 'money'], ['Manajemen', 'ips', 'chart'], ['Ekonomi Mikro', 'ips', 'money'], ['Komunikasi Bisnis', 'bhs', 'phone']],
-    'Seni': [['Sejarah Seni', 'ips', 'temple'], ['Nirmana', 'seni', 'star'], ['Menggambar Bentuk', 'seni', 'book'], ['Kritik Seni', 'bhs', 'scroll']],
+    'Seni': [['Sejarah Seni', 'ips', 'temple'], ['Nirmana', 'seni', 'kuas'], ['Menggambar Bentuk', 'seni', 'book'], ['Kritik Seni', 'bhs', 'scroll']],
     'Penerbangan': [['Aerodinamika', 'ipa', 'plane'], ['Navigasi Udara', 'mtk', 'jet'], ['Meteorologi', 'ipa', 'meteor'], ['Kebugaran Pilot', 'pjok', 'gym']],
     'Farmasi': [['Kimia Farmasi', 'ipa', 'cauldron'], ['Farmakologi', 'ipa', 'pill'], ['Biostatistika', 'mtk', 'chart'], ['Etika Profesi', 'umum', 'scroll']]
   },
@@ -49,12 +49,12 @@ DATA.sekolah = {
   // [deskripsi, statistik utama, nama lomba, ikon]
   clubInfo: [
     ['Berkemah, tali-temali, dan bakti sosial.', 'karma', 'Jambore Pramuka', 'mount'],
-    ['Latihan dribel, tembakan tiga angka, dan turnamen antarsekolah.', 'hea', 'Turnamen Basket', 'star'],
+    ['Latihan dribel, tembakan tiga angka, dan turnamen antarsekolah.', 'hea', 'Turnamen Basket', 'bola'],
     ['Latihan vokal dan harmoni untuk tampil di acara sekolah.', 'hap', 'Festival Paduan Suara', 'music'],
     ['Merakit dan memprogram robot.', 'sma', 'Kontes Robot', 'phone'],
     ['Jurus, kuda-kuda, dan pertandingan tanding.', 'hea', 'Kejuaraan Pencak Silat', 'fist'],
     ['Berlatih argumen, logika, dan bicara di depan umum.', 'sma', 'Lomba Debat', 'scroll'],
-    ['Latihan passing, taktik, dan pertandingan persahabatan.', 'hea', 'Liga Sepak Bola Pelajar', 'star'],
+    ['Latihan passing, taktik, dan pertandingan persahabatan.', 'hea', 'Liga Sepak Bola Pelajar', 'bola'],
     ['Melukis, sketsa, dan pameran karya.', 'hap', 'Lomba Lukis', 'book'],
     ['Eksperimen dan persiapan olimpiade.', 'sma', 'Olimpiade Sains', 'cauldron'],
     ['Menulis berita dan membuat majalah dinding.', 'sma', 'Lomba Mading & Jurnalistik', 'book'],

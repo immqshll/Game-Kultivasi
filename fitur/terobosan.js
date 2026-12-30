@@ -58,7 +58,7 @@ window.TRB = (function () {
   /* ============================================================
      HASIL
      ============================================================ */
-  const efek = (ok, nx, n) => { if (window.GYA && GYA.on()) GYA.terobos(ok, nx, n) };
+  const efek = (ok, nx, n) => { MSK.akhir(ok); if (window.GYA && GYA.on()) GYA.terobos(ok, nx, n) };
   const tempa = xp => { const c = C(); let t = ''; if (!xp || c.body >= 9) return t; xp = TKD.tempa(xp); c.bxp += xp; t = ` Petir yang kuserap menempa tubuhku (+${xp}).`; while (c.body < 9 && c.bxp >= (c.body + 1) * 30) { c.bxp -= (c.body + 1) * 30; c.body++; S().life += 10; t += ` Tubuhku naik ke tahap ${KS.SUB_BODY[c.body]}! Batas umur +10.` } return t };
   const berhasil = (nx, B, kilat) => {
     const c = C(), pt = nx >= D().mulai, n = pt ? D().gelombang(nx) : 0, l = B ? B.awal - B.hp : 0; let t = pt ? `Aku menahan ${n} gelombang petir kesengsaraan dengan luka ${l}!` : ''; if (pt && l <= D().sempurna.luka && !c.fs.includes(nx)) { c.fs.push(nx); t += ` Fondasi Sempurna: tempur +${bl(D().sempurna.cp * 100)}% selamanya.` } if (B) t += tempa(B.xp); c.ptr = 0; M.jalan = null; efek(1, nx, kilat ? n : 0); KS.naikRanah(nx, t ? t + ' ' : '');
@@ -70,7 +70,7 @@ window.TRB = (function () {
   const selesai = (x, B, kilat) => {
     const c = C(), n = kilat ? B.i : 0; if (B.akhir === 'lolos') return berhasil(x.nx, B, kilat);
     if (B.akhir === 'mundur') { c.qi = Math.floor(c.qi * (1 - D().qiMundur)); return gagal(x, `Terobosan gagal: aku mundur di gelombang ${B.i + 1} dari ${B.n}. ${B.g.n} berikutnya terlalu kuat untuk Sehat ${B.hp}. Aku selamat, tapi ${bl(D().qiMundur * 100)}% qi hilang.` + tempa(Math.floor(B.xp / 2)), n, 'bolt') }
-    c.ptr = 0; M.jalan = null; if (KS.checkDeath('petir kesengsaraan surgawi')) return KS.save(); c.qi = Math.floor(c.qi * (1 - D().qiTumbang)); gagal(x, `Terobosan gagal: gelombang ${B.i + 1} dari ${B.n} merobohkanku. Aku bertahan hidup, tapi separuh qi hilang.`, n, 'bolt');
+    c.ptr = 0; M.jalan = null; if (KS.checkDeath('petir kesengsaraan surgawi')) { MSK.akhir(0); return KS.save() } c.qi = Math.floor(c.qi * (1 - D().qiTumbang)); gagal(x, `Terobosan gagal: gelombang ${B.i + 1} dari ${B.n} merobohkanku. Aku bertahan hidup, tapi separuh qi hilang.`, n, 'bolt');
   };
 
   /* ============================================================
@@ -81,9 +81,9 @@ window.TRB = (function () {
     const c = C(), B = M.baru(x), baru = window.GYA && GYA.on() && GYA.panggung; M.jalan = c; c.ptr = x.nx; KS.save();
     const terap = j0 => { S().hea = Math.max(S().cheat.imm ? 1 : 0, B.hp); c.tal.perisai = Math.max(0, c.tal.perisai - (B.pakaiJ - j0)); KS.save() };
     if (otomatis) { M.tamat(B); terap(0); return selesai(x, B, 1) }
-    let pi = 0, siaga = ''; const latar = baru ? GYA.panggung('-20 60 384 240') : '', ov = KS.card('', null, true), cd = ov.querySelector('.card'); cd.classList.add('tbr', 'tbp');
+    let pi = 0, siaga = ''; const latar = baru ? GYA.panggung('-20 60 384 240') : '', ov = KS.card('', null, true), cd = ov.querySelector('.card'); cd.classList.add('tbr', 'tbp'); cd.dataset.musik = 'terobosan';
     const gambar = () => {
-      const g = B.g, pp = B.pus.length ? B.pus[pi % B.pus.length] : null, ks = k => [...new Set(M.kisar(B, k))].join('–'), s = D().serap, bahaya = a => M.terburuk(B, a) >= B.hp, mati = S().cheat.imm ? 'tumbang' : 'mati';
+      MSK.naik(B.i + 1); const g = B.g, pp = B.pus.length ? B.pus[pi % B.pus.length] : null, ks = k => [...new Set(M.kisar(B, k))].join('–'), s = D().serap, bahaya = a => M.terburuk(B, a) >= B.hp, mati = S().cheat.imm ? 'tumbang' : 'mati';
       const tb = (a, j, ket) => { const h = bahaya(a), y = siaga === a; return `<button class="btn ${h ? 'r' : a === 't' ? '' : 'g'} tbo" data-g="${a}"><b>${y ? `Yakin? Ketuk lagi untuk ${j.toLowerCase()}` : j}</b><small>${ket}${h ? ` · bisa ${mati}!` : ''}</small></button>` };
       cd.innerHTML = (baru ? `<div class="ar">${latar}<h2>Petir kesengsaraan</h2><div class="pt">${GYA.aku(B.hp < 30 ? 'sedih' : 'marah')}</div></div>` : `<h2>Petir kesengsaraan</h2>`) + `<div class="tbt" role="img" aria-label="Gelombang ${B.i + 1} dari ${B.n}">${Array.from({ length: B.n }, (_, i) => `<i class="${i < B.i ? 'ok' : i === B.i ? 'kini' : ''}"></i>`).join('')}</div>` +
         `<div class="tbh"><span>Sehat</span><div class="hp${B.hp < 30 ? ' kritis' : ''}"><i style="width:${B.hp}%;background:${B.hp < 30 ? '#e8a030' : '#2fa866'}"></i></div><strong>${B.hp}</strong></div>` +
@@ -101,7 +101,7 @@ window.TRB = (function () {
      PERSIAPAN
      ============================================================ */
   M.mulai = () => {
-    const c = C(), nx = c.r + 1, pt = nx >= D().mulai, n = pt ? D().gelombang(nx) : 0; let pil = TKD.pil('tembus') > 0 && M.tahap1(M.baca({ pil: 1 })) - M.tahap1(M.baca()) >= .03 ? 1 : 0, yakin = 0; const ov = KS.card('', null, true), cd = ov.querySelector('.card'); cd.classList.add('tbr');
+    const c = C(), nx = c.r + 1, pt = nx >= D().mulai, n = pt ? D().gelombang(nx) : 0; let pil = TKD.pil('tembus') > 0 && M.tahap1(M.baca({ pil: 1 })) - M.tahap1(M.baca()) >= .03 ? 1 : 0, yakin = 0; const ov = KS.card('', null, true), cd = ov.querySelector('.card'); cd.classList.add('tbr'); cd.dataset.musik = 'terobosan';
     const coba = oto => {
       if (!KS.S.alive) return; const x = M.baca({ pil }); KS.close(ov); if (S().cheat.sure) return berhasil(nx, null, 1); if (pil) c.pills.tembus--; const a = M.tahap1(x);
       if (Math.random() >= a) { const [u, v] = D().lukaGagal, l = KS.R(u, v); c.qi = Math.floor(c.qi * (1 - D().qiGagal)); KS.fx({ hea: -l }); let t = `Terobosan GAGAL! Meridianku belum sanggup menampung qi ${KS.REALM[nx].n}. Peluangnya ${pc(a)} dan kali ini meleset. Luka ${l}, qi hilang ${bl(D().qiGagal * 100)}%.`; if (Math.random() < .15 && c.s > 1) { c.s--; c.qi = 0; t += ' Tahapku turun satu.' } if (KS.checkDeath()) return KS.save(); return gagal(x, t, 0, 'skull') }

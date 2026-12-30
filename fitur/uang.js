@@ -189,7 +189,7 @@ window.UANG = (function () {
     h += `<div class="sec">Investasi</div>` + nav('saham', 'chart', '#bfdbfe', 'Saham', `${Object.values(g.sh).filter(x => x.lot).length} saham · nilai ${rp(U.nilaiSaham())}`) +
       nav('reksa', 'bars', '#bbf7d0', 'Reksa dana & emas', `Reksa dana ${rp(st.inv)} · emas ${g.emas.g} gram`);
     h += `<div class="sec">Kewajiban & kebiasaan</div>` + nav('pajak', 'temple', '#e5e7eb', 'Pajak penghasilan', g.cur.spt ? `SPT tahun ini: ${g.cur.spt === 'jujur' ? 'lapor jujur' : 'dikecilkan'}` : `Perkiraan pajak tahun ini ${rp(U.pajak(U.kenaPajak()))} · belum lapor SPT`, null, false, !g.cur.spt && U.pajak(U.kenaPajak()) > 0) +
-      nav('gaya', 'star', '#fde68a', 'Gaya hidup & anggaran', `${D().gaya[g.gaya][0]} · biaya hidup ×${D().gaya[g.gaya][1]}`) +
+      nav('gaya', 'jubah', '#fde68a', 'Gaya hidup & anggaran', `${D().gaya[g.gaya][0]} · biaya hidup ×${D().gaya[g.gaya][1]}`) +
       nav('buku', 'book', '#fff', 'Buku kas', `${st.buku.length} catatan`);
     h += `<div class="sec">Orang</div>` + ['rm', 'pl', 'rt'].map(k => { const p = U.orang(k); return nav('org:' + k, KS.av(p), '', p.name, p.kerja, KS.relMood(p.rel)[0] + ' ' + p.rel + '%') }).join('');
     KS.sheet('Keuangan', h, null, () => KS.tab('aset'));
@@ -216,7 +216,7 @@ window.UANG = (function () {
     const p = G().pin.find(x => x.id === id); if (!p) return V.pin();
     let h = `<div class="wcard"><b>${esc(p.n)}</b>` + INTI.baris('Pokok awal', rp(p.pokok)) + INTI.baris('Sisa utang', rp(p.sisa)) + INTI.baris('Bunga', pc(p.r) + '/th') + INTI.baris('Cicilan', rp(p.cic) + '/th') + INTI.baris('Sisa tenor', Math.max(1, p.sisaTh) + ' tahun') + INTI.baris('Telat bayar', p.telat + '×') + (p.aset ? INTI.baris('Jaminan', esc(p.aset)) : '') + `</div>`;
     h += `<div class="sec">Bayar lebih cepat</div>` + jml(p.sisa, [.25, .5]).map(v => act(`bayarpin|${id}|${v}`, 'money', '#bbf7d0', 'Bayar ' + rp(v), 'Mengurangi sisa utang', null, S().money < v)).join('') +
-      act(`bayarpin|${id}|${p.sisa}`, 'star', '#bbf7d0', 'Lunasi semuanya', p.k === 'kpr' || p.k === 'kta' || p.k === 'usaha' ? 'Skor kredit naik' : '', rp(p.sisa), S().money < p.sisa);
+      act(`bayarpin|${id}|${p.sisa}`, 'centang', '#bbf7d0', 'Lunasi semuanya', p.k === 'kpr' || p.k === 'kta' || p.k === 'usaha' ? 'Skor kredit naik' : '', rp(p.sisa), S().money < p.sisa);
     KS.sheet(p.n, h, null, back('pin'));
   };
   V.aj = k => {
@@ -362,7 +362,7 @@ window.UANG = (function () {
     em(n) { n = +n; const g = G(); if (!INTI.bayar(n * g.emas.h, `Beli ${n} gram emas`, 'investasi')) return; g.emas.g += n; KS.save(); KS.toast(`+${n} gram emas`) },
     ej(n) { n = Math.min(+n, G().emas.g); const v = Math.round(n * G().emas.h * .97); G().emas.g -= n; INTI.terima(v, `Jual ${n} gram emas`, 'investasi'); KS.save(); KS.toast(`Jual ${n} gram (${rp(v)})`) },
     spt(m) { const g = G(); if (g.cur.spt) return; g.cur.spt = m; g.cur.dasar = U.kenaPajak(); res('temple', m === 'jujur' ? '#bbf7d0' : '#fecaca', m === 'jujur' ? `SPT dilaporkan dengan jujur. Pajak ${rp(U.pajak(g.cur.dasar))} akan dibayar di akhir tahun.` : 'Aku melaporkan penghasilan lebih kecil dari sebenarnya. Semoga tidak diaudit...') },
-    gaya(i) { G().gaya = +i; res('star', '#fde68a', `Gaya hidup diubah ke ${D().gaya[+i][0]}.`) },
+    gaya(i) { G().gaya = +i; res('jubah', '#fde68a', `Gaya hidup diubah ke ${D().gaya[+i][0]}.`) },
     o(x, k) {
       const p = U.orang(k), g = G(); if (!p) return; let t = '';
       if (x === 'ngobrol') { if (!sekali('no' + k)) return; p.rel = cl(p.rel + 3); t = `Aku ngobrol dengan ${p.name}.` + INTI.pelajari(p) }

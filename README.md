@@ -179,6 +179,15 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Data per kehidupan di `S.tkd`. Nomor kehidupan (`id`) mencegah satu hidup dihitung dua kali.
 - Pelambatan hanya membagi `qiGain()`. Kebutuhan qi tiap tahap tidak berubah, jadi simpanan lama tidak kehilangan ranah.
 
+## Musik dan suara
+
+- `data/musik.js`: tempo, tangga nada, rangkaian akor, irama, dan genderang tiap suasana.
+- `fitur/musik.js` (`MSK`): mesin nada Web Audio, perpindahan suasana, dan halaman Suara. Tidak ada file audio.
+- Kartu dengan `data-musik="tarung"` atau `"terobosan"` mengganti suasana selama kartu itu terbuka; selain itu musik mengikuti dunia tokoh.
+- Paling banyak dua musik hidup bersamaan, yaitu saat berpindah. `MSK.hitung()` menunjukkan keadaannya.
+- Pilihan disimpan per perangkat di `kehidupan-kultivasi-musik`; sakelar lama `kehidupan-kultivasi-snd` mematikan semuanya.
+- `gaya/rapi.css`: menu bawah, pemberitahuan singkat, panah tab, dan halaman Suara.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

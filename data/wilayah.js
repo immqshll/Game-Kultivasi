@@ -32,7 +32,7 @@ DATA.wilayah = {
     { id: 'laut', n: 'Laut Bintang', r: 10, ic: 'ship', bg: '#bfdbfe', x: 74, y: 51, bahan: 'mutiara', d: 'Airnya cahaya, ombaknya malam. Tidak ada yang tahu dasarnya.',
       npc: [['Nakhoda kapal bintang', 'Sudah tiga kali tenggelam dan masih tertawa'], ['Penjaga mercusuar', 'Mencatat setiap bintang yang jatuh']], lama: ['stars'],
       aksi: [{ id: 'layar', n: 'Berlayar di arus bintang', ic: 'ship', m: 'cerita', set: 'layar', k: 2, d: 'Ambil keputusan di tengah badai', h: { batu: 3, bahan: 1, rel: 5 }, t: 'Kapal meluncur di antara rasi bintang.' },
-        { id: 'pancing', n: 'Pancing bintang', ic: 'star', m: 'tepat', k: 3, lebar: 15, kec: 1.2, d: 'Tarik saat kailnya berpijar', h: { bahan: 3, hap: 5 }, t: 'Seekor ikan cahaya menggeliat di ujung kailku.' },
+        { id: 'pancing', n: 'Pancing bintang', ic: 'fish', m: 'tepat', k: 3, lebar: 15, kec: 1.2, d: 'Tarik saat kailnya berpijar', h: { bahan: 3, hap: 5 }, t: 'Seekor ikan cahaya menggeliat di ujung kailku.' },
         { id: 'selam', n: 'Selami palung', ic: 'fish', m: 'ingat', k: 3, mulai: 4, d: 'Ingat jalan pulang di kegelapan', h: { bahan: 4, hea: -4 }, t: 'Di dasar, cahaya datang dari bawah.' },
         { id: 'arus', n: 'Baca arus langit', ic: 'chart', m: 'kuis', topik: ['mtk'], k: 3, d: 'Hitung pasang surut cahaya', h: { qi: 1.4, sma: 1 }, t: 'Angka-angka itu menjadi ombak di kepalaku.' }],
       cerita: ['Ombaknya tidak basah, tapi dinginnya sampai ke tulang.', 'Sebuah pulau muncul hanya saat bulan kembar bertemu.', 'Nakhoda menandai petanya dengan namaku.', 'Ada kapal karam yang lampunya masih menyala.', 'Aku mulai bisa menebak arah arus dari baunya.', 'Laut Bintang tidak lagi punya rahasia di permukaan.'],

@@ -9,7 +9,7 @@ DATA.hubungan = {
     ['main', 'Arena permainan', 4e5, ['Ceria', 'Humoris', 'Pemarah'], ['Main game', 'Basket', 'Badminton', 'Koleksi kartu'], 'dice', 'Aku kalah tiga kali. Dia tidak berhenti menyombongkannya sampai rumah.'],
     ['konser', 'Konser musik', 15e5, ['Ceria', 'Ambisius', 'Pemarah'], ['Main gitar', 'Bernyanyi', 'Menari'], 'music', 'Kami menyanyi sampai serak dan pulang dengan telinga berdenging.'],
     ['gunung', 'Mendaki melihat matahari terbit', 8e5, ['Ambisius', 'Bijak', 'Penyayang'], ['Mendaki gunung', 'Fotografi', 'Memancing'], 'mount', 'Kami menggigil di puncak, lalu diam bersama saat matahari muncul.'],
-    ['resto', 'Makan malam istimewa', 3e6, ['Penyayang', 'Ambisius'], ['Nonton film', 'Memasak'], 'star', 'Lilin, musik pelan, dan obrolan yang tidak ingin kuakhiri.']
+    ['resto', 'Makan malam istimewa', 3e6, ['Penyayang', 'Ambisius'], ['Nonton film', 'Memasak'], 'cauldron', 'Lilin, musik pelan, dan obrolan yang tidak ingin kuakhiri.']
   ],
   tahap: ['Pacaran', 'Hubungan serius', 'Bertunangan', 'Menikah'],
   // obrolan: [ucapan, [terbaik, lumayan, buruk]]
@@ -39,7 +39,7 @@ DATA.hubungan = {
     ['timang', 'Menimang dan bernyanyi', 0, 3, 0, { hap: 5, rel: 5 }, 'music', '{n} tertidur di pelukanku. Aku tidak berani bergerak satu jam.'],
     ['dongeng', 'Bacakan dongeng', 1, 9, 0, { cer: 4, rel: 4 }, 'book', '"Lagi! Lagi!" kata {n} setelah cerita kelima.'],
     ['imun', 'Imunisasi dan cek kesehatan', 0, 6, 5e5, { man: 2, hap: 2 }, 'cross', '{n} menangis sebentar, lalu bangga memamerkan plesternya.'],
-    ['main', 'Main di luar', 3, 12, 0, { hap: 6, man: 2, rel: 4 }, 'star', 'Kami pulang penuh lumpur. {n} tertawa sepanjang jalan.'],
+    ['main', 'Main di luar', 3, 12, 0, { hap: 6, man: 2, rel: 4 }, 'bola', 'Kami pulang penuh lumpur. {n} tertawa sepanjang jalan.'],
     ['pr', 'Bantu mengerjakan PR', 6, 15, 0, { cer: 3, rel: 2 }, 'scroll', 'Soalnya ternyata tidak semudah yang kukira.'],
     ['tugasr', 'Ajari tugas rumah', 5, 17, 0, { man: 6, hap: -2 }, 'house', '{n} mengeluh, tapi piringnya bersih semua.'],
     ['kebun', 'Jalan-jalan ke tempat pilihannya', 4, 17, 1e6, { hap: 8, rel: 6 }, 'plane', '{n} memilih rutenya sendiri. Kami tersesat dan itu bagian terbaiknya.'],
@@ -55,7 +55,7 @@ DATA.hubungan = {
   ],
   minat: { ilmu: ['Ilmu pengetahuan', 'book', ['Guru', 'Programmer', 'Dokter']], seni: ['Seni', 'music', ['Desainer', 'Fotografer', 'Seniman terkenal']], olah: ['Olahraga', 'gym', ['Pelatih olahraga', 'Atlet', 'Atlet nasional']], usaha: ['Berdagang', 'money', ['Pedagang', 'Pegawai bank', 'Pengusaha']], alam: ['Alam & hewan', 'herb', ['Petani', 'Dokter hewan', 'Peneliti alam']] },
   biaya: [['Hemat', 5e6, { hap: -3, man: 3 }], ['Cukup', 1e7, { cer: 1 }], ['Lengkap', 25e6, { cer: 2, hap: 3, man: -2 }]],
-  acara: [['makan', 'Makan bersama di rumah', 1.5e6, 4, 'cauldron', 'Meja penuh, suara lebih penuh lagi.'], ['mudik', 'Mudik bersama', 8e6, 7, 'car', 'Dua belas jam di jalan, semua terbayar begitu sampai.'], ['reuni', 'Reuni keluarga besar', 3e7, 10, 'star', 'Tiga generasi berfoto dalam satu bingkai. Butuh dua puluh kali jepret.']],
+  acara: [['makan', 'Makan bersama di rumah', 1.5e6, 4, 'cauldron', 'Meja penuh, suara lebih penuh lagi.'], ['mudik', 'Mudik bersama', 8e6, 7, 'car', 'Dua belas jam di jalan, semua terbayar begitu sampai.'], ['reuni', 'Reuni keluarga besar', 3e7, 10, 'teman', 'Tiga generasi berfoto dalam satu bingkai. Butuh dua puluh kali jepret.']],
   kirim: [['Tidak kirim', 0, 0], ['Rp 6 jt per tahun', 6e6, 3], ['Rp 24 jt per tahun', 24e6, 6]],
   nongkrong: [['warung', 'Warung kopi', 2e5, 3], ['futsal', 'Olahraga bareng', 4e5, 4], ['vila', 'Menginap di vila', 5e6, 7]],
   janji: [['ultah', 'Datang ke ulang tahunnya', 5e5], ['temani', 'Menemani saat dia butuh', 0], ['trip', 'Jalan-jalan berdua', 3e6]],

@@ -6,7 +6,7 @@ DATA.hobi = {
     music: ['Musik', 'music', '#fbcfe8', 6, { hap: 2 }, ['Gitar bekas', 'Gitar elektrik', 'Studio rumah'], ['Lagu', ['tentang rindu', 'tentang hujan', 'yang bikin joget']], 'Festival musik', ['Main gitar', 'Bernyanyi']],
     write: ['Menulis', 'book', '#fde68a', 10, { sma: 1 }, ['Buku catatan', 'Laptop tulis', 'Ruang tulis tenang'], ['Novel', ['petualangan', 'misteri', 'keluarga']], 'Lomba menulis', ['Menulis puisi', 'Membaca komik']],
     game: ['Game kompetitif', 'dice', '#bfdbfe', 8, { hap: 2 }, ['HP lama', 'Komputer rakitan', 'Perangkat turnamen'], null, 'Turnamen esports', ['Main game', 'Koleksi kartu']],
-    paint: ['Melukis', 'star', '#fbcfe8', 6, { hap: 2 }, ['Cat air', 'Cat minyak & kanvas', 'Studio lukis'], ['Lukisan', ['pemandangan', 'potret', 'abstrak']], 'Pameran seni', ['Menggambar']],
+    paint: ['Melukis', 'kuas', '#fbcfe8', 6, { hap: 2 }, ['Cat air', 'Cat minyak & kanvas', 'Studio lukis'], ['Lukisan', ['pemandangan', 'potret', 'abstrak']], 'Pameran seni', ['Menggambar']],
     photo: ['Fotografi', 'phone', '#bfdbfe', 10, { hap: 1 }, ['Kamera saku', 'Kamera lensa ganti', 'Perlengkapan profesional'], ['Foto seri', ['jalanan', 'alam', 'wajah']], 'Kontes foto', ['Fotografi']],
     garden: ['Berkebun', 'herb', '#bbf7d0', 6, { hea: 1, hap: 1 }, ['Pot dan sekop', 'Rumah kaca kecil', 'Kebun hidroponik'], ['Panen', ['sayuran', 'bunga', 'herba roh']], 'Pameran tanaman', ['Berkebun']],
     cook: ['Memasak', 'cauldron', '#fed7aa', 8, { hap: 1 }, ['Panci dan wajan', 'Oven listrik', 'Dapur profesional'], ['Resep', ['warisan nenek', 'kaki lima', 'percobaan']], 'Lomba masak', ['Memasak']],

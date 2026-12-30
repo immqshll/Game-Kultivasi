@@ -44,7 +44,7 @@ window.FKS = (function () {
 })();
 INTI.daftar({
   id: 'faksi', dunia: 'abadi', norm() { FKS.fix() }, tahun(t) { FKS.tahun(t) },
-  istana() { FKS.fix(); return KS.item('fks', 'hub', 'star', '#bfdbfe', 'Faksi', `${FKS.sekutu().length} sekutu · ${INTI.sisa('misifk', DATA.faksi.jatah)} misi tersisa`) },
+  istana() { FKS.fix(); return KS.item('fks', 'hub', 'panji', '#bfdbfe', 'Faksi', `${FKS.sekutu().length} sekutu · ${INTI.sisa('misifk', DATA.faksi.jatah)} misi tersisa`) },
   cari(id) { return FKS.cari(id) }, bukaOrang(id) { const o = KS.S.faksi && KS.S.faksi.org, x = o && Object.keys(o).find(z => o[z].id === id); if (!x || KS.S.people.some(p => p.id === id)) return false; KS.open(() => FKS.v('org:' + x)); return true },
   act: { fks: r => KS.open(() => FKS.v(r)), fk: v => { const [a, ...x] = v.split('|'); FKS.a[a] && FKS.a[a](...x) } }
 });
