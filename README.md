@@ -151,7 +151,7 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 
 ## Gaya baru
 
-Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap dipakai.
+Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.
 
 - `gaya/tema.css`: semua warna, ukuran huruf, jarak, dan sudut sebagai variabel. `html.baru` untuk dunia bawah, `html.baru body.abadi` untuk Dunia Atas.
 - `gaya/menu.css`: lembar, daftar, tab, kartu, tombol, bar, isian, dan mini-game.

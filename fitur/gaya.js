@@ -1,12 +1,12 @@
 /* ============================================================
    GAYA BARU: sakelar tampilan, ikon satu keluarga, dan pemandangan berlapis layar utama
    Semua warna antarmuka ada di gaya/tema.css. File ini hanya menggambar SVG dan tidak mengubah aturan main atau simpanan.
-   Pilihan tersimpan per perangkat: gaya (baru/lama) dan gerak (nyala/mati).
+   Pilihan tersimpan per perangkat: gaya (baru/lama, bawaan baru) dan gerak (nyala/mati).
    ============================================================ */
 window.GYA = (function () {
   const M = {}, KG = 'kehidupan-kultivasi-gaya', KD = 'kehidupan-kultivasi-gerak', S = () => KS.S, esc = t => KS.esc(t);
   const baca = k => { try { return localStorage.getItem(k) } catch (e) { return null } }, tulis = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
-  M.on = () => baca(KG) === 'baru'; M.gerak = () => baca(KD) !== 'mati';
+  M.on = () => baca(KG) !== 'lama'; M.gerak = () => baca(KD) !== 'mati';
 
   /* ---------- ikon: garis tinta 2,4 px, dua warna isi, cahaya dari kiri atas ---------- */
   const T = 'stroke="#2b2118" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
