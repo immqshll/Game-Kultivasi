@@ -111,7 +111,7 @@ html:not(.baru) #cariBtn{display:none}
 .baru.teks1 .stats,.baru.teks2 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:900px){
   .baru #app{max-width:1120px;display:grid;grid-template-columns:460px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:40px;height:100vh;min-height:0;padding:24px 24px 0;overflow:hidden}
-  .baru #scn{grid-column:1;grid-row:1;height:330px;border-radius:var(--r3)}.baru .panel{grid-column:1;grid-row:2;margin:-58px var(--s3) 0;overflow:auto;padding-bottom:120px;scrollbar-width:none}
+  .baru #scn{grid-column:1;grid-row:1;height:330px;border-radius:var(--r3) var(--r3) 0 0}.baru .panel{grid-column:1;grid-row:2;margin:-58px var(--s3) 0;overflow:auto;padding-bottom:120px;scrollbar-width:none}
   .baru .log{grid-column:2;grid-row:1/3;margin:0;padding:6px 12px 140px 2px;overflow:auto}
   .baru #menuBtn{right:auto;left:420px;top:38px}.baru #cariBtn{right:auto;left:366px;top:38px}.baru #scn .cap{top:18px}
   .baru .nav{left:50%;right:auto;transform:translateX(-50%);width:520px;background:none}

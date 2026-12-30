@@ -127,3 +127,19 @@ html.baru body.abadi .wtitik .als{fill-opacity:.9}.baru .wtitik.kunci .als{fill-
 
 /* ---------- potret ---------- */
 .baru .org{display:block;border-radius:50%}.baru .item .ic .org{overflow:hidden}.baru .item:has(.ic>.org) .ic{width:50px;height:50px}.baru .msg .ma{width:44px;height:44px}
+
+/* ---------- warna aksen tempat dan peta pulau ---------- */
+.baru #scn .cap{white-space:normal;border-radius:18px;text-wrap:balance}
+.baru #scn .cap,.baru .adg .cap{background:color-mix(in srgb,var(--wilayah,#1a1430) 72%,#120d24);color:#fff}
+.baru .cv{background:radial-gradient(120% 160% at 100% 0,#ffffff24,transparent 52%),linear-gradient(115deg,var(--ranah1),color-mix(in srgb,var(--wilayah,var(--ranah2)) 42%,var(--ranah2)))}
+.baru .adg{border-bottom:4px solid var(--wilayah)!important}
+.baru .wpeta.baru2{height:460px;background:#33307c}.baru .wpeta .pdl{position:absolute;inset:0;width:100%;height:100%}
+.baru .wtitik.pl{width:46%;max-width:190px;min-height:120px;gap:0;color:#fff;text-shadow:none}
+.baru .wtitik.pl svg{width:112px;height:102px;margin-bottom:-14px;overflow:visible;filter:none;transition:transform .16s}.baru .wtitik.pl:active svg{transform:scale(.95)}
+.baru .wtitik.pl b{position:relative;padding:3px 11px;border-radius:99px;background:var(--wilayah);color:#fff;font:800 var(--t1)/1.3 var(--f-teks)}
+.baru .wtitik.pl small{display:inline-flex;align-items:center;gap:6px;margin-top:3px;padding:1px 9px;border-radius:99px;background:#120d2ecc;color:#fff;font:700 var(--t1)/1.35 var(--f-teks)}
+.baru .wtitik.pl small i{width:44px;height:6px;border-radius:9px;background:#ffffff3d;overflow:hidden}.baru .wtitik.pl small u{display:block;height:100%;background:#f0c868;text-decoration:none}
+.baru .wtitik.pl.kunci{opacity:1}.baru .wtitik.pl.kunci svg{opacity:.62}.baru .wtitik.pl.kunci b{background:#4b4678}
+.baru.teks1 .wpeta.baru2{height:520px}.baru.teks2 .wpeta.baru2{height:600px}
+.baru .wtitik.pl.sini b{box-shadow:0 0 0 2.5px #f0c868}
+@media(max-width:374px){.baru:not(.teks2) .wpeta.baru2{height:520px}.baru .wtitik.pl b{padding:3px 8px}}
