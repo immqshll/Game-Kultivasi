@@ -45,12 +45,15 @@
   /* ============================================================
      TEROBOSAN: hasil 1 berhasil, 0 gagal. Petir turun mulai ranah 3. Ketuk untuk melewati.
      ============================================================ */
-  M.terobos = (ok, nx) => {
-    if (!M.aktif()) return; const lama = document.querySelector('.trb'); if (lama) lama.remove(); const R = KS.REALM[nx], pt = nx >= 3, naik = nx === 8 && ok, n = pt ? 9 : 0, akhir = pt ? 2500 : 1700, o = document.createElement('div'); o.className = `trb ${ok ? 'ok' : 'gagal'}${pt ? ' ptr' : ''}${naik ? ' naik' : ''}`; o.style.setProperty('--w', R.c); o.style.setProperty('--akhir', akhir + 'ms');
-    const bt = Array.from({ length: n }, (_, i) => { const x = 14 + (i * 37 % 9) * 9, ms = 160 + i * 165; return `<path pathLength="100" style="animation-delay:${ms}ms" d="${kilat(x, -4, 50 + (i % 3 - 1) * 4, 66, 8)}" stroke-width="${i === n - 1 ? 2.4 : 1.2}"/>` }).join('');
+  M.terobos = (ok, nx, petir) => { // petir: banyaknya sambaran; kosong = sesuai jumlah gelombang ranah itu
+    if (!M.aktif()) return; const lama = document.querySelector('.trb'); if (lama) lama.remove(); const R = KS.REALM[nx], n = petir != null ? petir : nx >= DATA.terobosan.mulai ? DATA.terobosan.gelombang(nx) : 0, pt = n > 0, naik = nx === 8 && ok, akhir = pt ? 2500 : 1700, o = document.createElement('div'); o.className = `trb ${ok ? 'ok' : 'gagal'}${pt ? ' ptr' : ''}${naik ? ' naik' : ''}`; o.style.setProperty('--w', R.c); o.style.setProperty('--akhir', akhir + 'ms');
+    const bt = Array.from({ length: n }, (_, i) => { const x = 14 + (i * 37 % 9) * 9, ms = 160 + Math.round(i * 1320 / Math.max(1, n - 1)); return `<path pathLength="100" style="animation-delay:${ms}ms" d="${kilat(x, -4, 50 + (i % 3 - 1) * 4, 66, 8)}" stroke-width="${i === n - 1 ? 2.4 : 1.2}"/>` }).join('');
     o.innerHTML = `<span class="awn"></span><span class="awn b"></span>${naik ? '<span class="srt"></span>' : ''}<svg class="ptl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${bt}</svg><div class="tkh"><b class="aur"></b><b class="aur c"></b>${M.aku(ok ? 'datar' : 'marah')}${`<div class="tt">${butir(ok ? 'qi' : 'Tanah', 12, 100)}${ok ? butir('menang', 14, akhir - 1050) : ''}</div>`}</div><p><small>${ok ? naik ? 'Gerbang langit terbuka' : 'Berhasil menembus' : 'Terobosan gagal'}</small><strong>${esc(ok ? naik ? 'Alam Abadi' : R.n : KS.REALM[Math.max(1, nx - 1)].n)}</strong></p><em>Ketuk untuk melewati</em>`;
     o.setAttribute('aria-hidden', 'true'); o.onclick = () => o.remove(); document.body.appendChild(o); hapus(o, akhir + 380);
   };
+
+  // satu gelombang petir di layar petir kesengsaraan
+  M.gelombang = (cd, B) => { if (!M.aktif() || !B.lg.length) return; const ar = cd.querySelector('.ar'); if (!ar) return; const a = B.lg[B.lg.length - 1], f = document.createElement('div'); f.className = 'fx'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = `<div class="tt tg"><svg class="sambar" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${kilat(64, -6, 50, 72, 6)}"/><path d="${kilat(30, -6, 48, 72, 7)}"/></svg>${a[2][0] === 'p' ? '<b class="tameng"></b>' : ''}${a[2] === 's' && a[4] ? butir('qi', 12, 80) : butir('Petir', 8, 60)}</div><em class="luka">−${a[3]}</em>`; ar.appendChild(f); hapus(f, 2900) };
 
   /* ---------- kartu hasil: hiasan menurut ikon dan isinya ---------- */
   M.hias = (ov, ic, teks) => {

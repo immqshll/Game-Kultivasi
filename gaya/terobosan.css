@@ -1,0 +1,24 @@
+/* ============================================================
+   TEROBOSAN RANAH: dipakai kedua tampilan. Warna memakai variabel --card, --soft, --line, --ink, --mut.
+   ============================================================ */
+.tbr{text-align:center}.tbr h3{margin:14px 0 6px;font-size:16px;text-align:left}.tbr .sub{font-size:14px;margin:8px 0;text-align:left}
+.tb4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.tb4 div{padding:9px 6px;border-radius:12px;background:var(--soft)}.tb4 small{display:block;font-size:14px;line-height:1.25;color:var(--mut)}.tb4 b{display:block;margin-top:3px;font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tb4 .utama{grid-column:1/-1;padding:12px;color:#fff}.tb4 .utama small{color:#fff}.tb4 .utama b{font-size:38px}.tb4 .utama.baik{background:#1f6b42}.tb4 .utama.sedang{background:#8a5a10}.tb4 .utama.buruk{background:#a5261d}
+.bhy{margin:10px 0;padding:11px 14px;border-radius:12px;background:#a5261d;color:#fff;font-size:15px;line-height:1.4;text-align:left}.bhy b{display:block;font-size:17px}
+.tbc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tbc button{flex:1 1 44%;min-height:48px;padding:7px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;line-height:1.25}.tbc button[aria-pressed=true]{background:#1f6b42;color:#fff}.tbc button:disabled{opacity:.5}
+.tbf{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.tbf div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--mut) 35%,transparent);font-size:14px;text-align:left}.tbf b{white-space:nowrap;font-variant-numeric:tabular-nums}.tbf .baik{color:light-dark(#1a6239,#8fe0ae)}.tbf .buruk{color:light-dark(#a5261d,#ff9b90)}
+.tbs{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:var(--soft);text-align:left}.tbs b{font-size:15px}.tbs p{display:flex;justify-content:space-between;gap:12px;margin:7px 0 0;font-size:15px;line-height:1.35}.tbs em{font-style:normal;font-weight:900;white-space:nowrap}
+/* tombol utama menempel di bawah supaya selalu terlihat */
+.tbr:has(.tba){padding-bottom:0!important}.tba{position:sticky;z-index:1;bottom:0;margin:12px -16px 0;padding:4px 16px 16px;background:var(--card);box-shadow:0 -8px 14px -8px #00000040;display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.tba .btn:first-child{grid-column:1/-1}.tba .btn:nth-child(2):last-child{grid-column:1/-1}.tba .btn.g{font-size:14px}
+.tbp .blog{min-height:0}
+/* petir */
+.tbt{display:flex;gap:6px;justify-content:center;margin:10px 0 8px}.tbt i{width:14px;height:14px;border-radius:50%;background:var(--soft);border:2px solid var(--mut)}.tbt .ok{background:#2fa866;border-color:#2fa866}.tbt .kini{background:#f0c040;border-color:#a87708;transform:scale(1.3)}
+.tbh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:15px;font-weight:800}.tbh .hp{margin:0}.tbh strong{font-size:27px;line-height:1;font-variant-numeric:tabular-nums}
+.tbo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 14px;text-align:left}.tbo b{font-size:16px}.tbo small{font-size:14px;font-weight:700;line-height:1.3}.tbp .bmv small{display:block;font-size:14px;font-weight:700}
+@media(max-width:359px){.tbf{grid-template-columns:1fr}.tb4{grid-template-columns:1fr 1fr}}
+.teks2 .tbf{grid-template-columns:1fr}
+/* gaya baru */
+.baru .tbr{padding:20px 18px 18px}.baru .tba{margin:12px -18px 0;padding:4px 18px 18px}.baru .tbr h3{font:700 18px/1.25 var(--f-judul);color:var(--aksen)}html.baru body.abadi .tbr h3{color:var(--sinar)}.baru .tbc button{border:0;background:var(--isi)}.baru .tbc button[aria-pressed=true]{background:#1f6b42;color:#fff}
+.baru .tbr.tbp{padding:0 16px 14px;overflow-x:hidden;max-height:95vh}.baru .tbp .ar{height:176px;margin:0 -16px}.baru .tbp .ar h2{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:88%;margin:0;padding:5px 18px;border-radius:99px;background:#1a1430d9;color:#fff7e6;font-size:19px;z-index:2}
+.baru .tbp .pt{left:50%;width:150px;height:150px;margin-left:-75px}.baru .fx .tg{left:50%;top:62%}.baru .tbp .luka{top:58px;right:22%}.baru .tbp .btn{margin-top:7px}.baru .tbp .tbc{margin:7px 0 0}
+html.baru body:not(.abadi) .tbf .baik{color:#1a6239}html.baru body:not(.abadi) .tbf .buruk{color:#a5261d}html.baru body.abadi .tbf .baik{color:#8fe0ae}html.baru body.abadi .tbf .buruk{color:#ff9b90}

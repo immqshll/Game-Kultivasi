@@ -149,6 +149,13 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Bagian baru di menu bertab masuk ke tab `lain` sampai polanya ditambahkan di `tab`.
 - Teks penting minimal 14px. Warna judul memakai `--judul`, supaya terbaca di mode terang dan gelap.
 
+## Terobosan ranah
+
+- `data/terobosan.js`: semua angka peluang, petir, luka, dan bonus.
+- `fitur/terobosan.js` (`TRB`): layar persiapan, petir per gelombang, hasil, dan saran. Peluang yang tampil dihitung dengan mesin yang sama dengan permainannya.
+- Data di `S.cv`: `fs` (ranah dengan Fondasi Sempurna, tempur +2% tiap ranah) dan `ptr` (petir yang sedang berjalan; kalau game ditutup di tengah petir, dihitung mundur).
+- Target keseimbangan mulai Inti Emas: pemain bersiap berhasil 70-85% di setiap ranah.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.
