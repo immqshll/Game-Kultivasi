@@ -156,6 +156,13 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Data di `S.cv`: `fs` (ranah dengan Fondasi Sempurna, tempur +2% tiap ranah) dan `ptr` (petir yang sedang berjalan; kalau game ditutup di tengah petir, dihitung mundur).
 - Target keseimbangan mulai Inti Emas: pemain bersiap berhasil 70-85% di setiap ranah.
 
+## Pengatur kejadian
+
+- Isi kejadian acak ada di array `EV` (`index.html`). Tiap kejadian punya `id` tetap yang tidak boleh sama atau diganti, karena dipakai di simpanan.
+- `data/kejadian.js`: jeda, peluang, daftar sekali seumur hidup, dan pasangan yang berbagi jeda.
+- `fitur/kejadian.js` (`KJD`): memilih paling banyak satu kejadian acak per tahun. Kejadian wajib dan kejadian dari pilihan pemain masuk antrean `Q` langsung.
+- Data di `S.kej`: `r` = {id: [umur terakhir, jumlah]}, `tolak` = penolakan panggilan Kaisar Langit.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.
