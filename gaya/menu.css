@@ -124,3 +124,6 @@ html.baru body.abadi .wtitik .als{fill-opacity:.9}.baru .wtitik.kunci .als{fill-
 .baru .item .tx b{display:inline}
 .baru .lk0{background:#e0d8c6;color:#3a3226}.baru .lk1{background:#bfe0f7;color:#0c3350}.baru .lk2{background:#dccbf8;color:#36175e}.baru .lk3{background:#f5d68a;color:#4a3105}.baru .lk4{background:#a9efe7;color:#0b3a36}
 .baru .emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .08em}.baru .emo:empty{display:none}.baru .emo svg{width:100%;height:100%;display:block}
+
+/* ---------- potret ---------- */
+.baru .org{display:block;border-radius:50%}.baru .item .ic .org{overflow:hidden}.baru .item:has(.ic>.org) .ic{width:50px;height:50px}.baru .msg .ma{width:44px;height:44px}

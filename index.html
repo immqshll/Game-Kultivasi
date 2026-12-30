@@ -239,6 +239,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/navigasi.js"></script>
 <script src="fitur/gaya.js"></script>
 <script src="fitur/ikon.js"></script>
+<script src="fitur/karakter.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -378,6 +379,7 @@ const mixc=(h,t,k)=>{if(!/^#[0-9a-f]{6}$/i.test(h))return h;const a=parseInt(h.s
 const dk=(h,k=.22)=>mixc(h,'#000000',k),lt=(h,k=.35)=>mixc(h,'#ffffff',k);
 const hsh=s=>{let h=7;for(const ch of String(s||''))h=(h*31+ch.charCodeAt(0))>>>0;return h};
 function av(p,aura){
+  if(GYA.on())return GYA.potret(p,aura);
   const u='v'+(UID++),a=p.age??25,f=p.g==='f',sk=SKIN[p.skin||0]||SKIN[0],grey=a>=60,hc=grey?'#d6d3d1':(HAIR[p.hair||0]||HAIR[0]);
   const sd=(p.sd??hsh(p.n))+(p.skin||0)*7+(p.hair||0)*3,st=sd%3,baby=a<3,kid=a<13;
   const sc=baby?1.2:kid?1.08:1,hy=baby?50:46,hp=p.hap??(p.rel!=null?20+p.rel*.7:60);
@@ -451,7 +453,8 @@ function av(p,aura){
   return `<svg viewBox="0 0 100 100" width="100%" height="100%">${g}</g></svg>`;
 }
 /* sprite musuh */
-function foe(n,ic,bg){
+function foe(n,ic,bg,jenis){
+  if(GYA.on())return GYA.musuh(n,ic,bg,jenis);
   const u='f'+(UID++),h=hsh(n),nm=String(n);
   const kind=/Naga/.test(nm)?'dragon':(ic==='beast'||/Binatang|Serigala|Harimau|Kera|Ular/.test(nm))?'beast':/Iblis|Tengkorak|Darah|Racun|Hantu|Kegelapan|Gelap|Kehancuran|Pemakan/.test(nm)||(ic==='skull'&&!/Tuan|Muda|Bandit|Kultivator|Patriark|Penantang|Musuh|Murid|Tetua/.test(nm))?'demon':'human';
   const O='stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
@@ -1171,7 +1174,7 @@ const ACT={
      lastSheet=null;Q.push({h:'Tawaran Headhunter',i:'phone',b:'#bfdbfe',t:`Headhunter dari ${co} menawariku posisi ${jTitle(j)} dengan gaji ${rp(ns)}/th (+${r}%). Tapi di sana aku harus membangun hubungan dari nol.`,o:[{l:'Terima tawaran',f:()=>{j.s=ns;j.boss=50;j.col=40;j.perf=55;fx({hap:6});return `Aku pindah ke ${co}. Gaji naik ${r}%!`}},{l:'Pakai untuk nego gaji',f:()=>{if(P(.55)){j.s=Math.round(j.s*(1+r/200));return `Kantorku menahanku dengan menaikkan gaji jadi ${rp(j.s)}.`}j.boss=cl(j.boss-15);return 'Bosku tersinggung dan tidak mau menaikkan gaji.'}},{l:'Tolak',f:()=>{j.boss=cl(j.boss+5);return 'Aku tetap setia pada kantor lama. Atasan menghargainya.'}}]});save();render();nextQ();return}}
    else if(k==='sab'){if(P(.55)){j.perf=cl(j.perf+R(10,18));fx({karma:-10});t='Aku memfitnah rekan kerja. Dia dimutasi dan posisiku makin aman.';ic='mask';bg='#fca5a5'}else{j.col=cl(j.col-30);j.boss=cl(j.boss-20);j.perf=cl(j.perf-15);fx({karma:-8,hap:-8});t='Fitnahku ketahuan! Seisi kantor memusuhiku.';ic='skull';bg='#fecaca'}}
    done(ic,bg,t)},
- hairdo:()=>{S.hs=((S.hs||0)+1)%3;save();render();sfx('tap');toast('Gaya rambut baru!')},
+ hairdo:()=>{S.hs=((S.hs||0)+1)%(GYA.on()?GYA.nRambut():3);save();render();sfx('tap');toast('Gaya rambut baru!')},
  gym:()=>{if(!once('gym'))return;fx({hea:R(3,8),loo:R(1,4),hap:2});done('gym','#fecaca','Aku berolahraga. Badan terasa bugar.')},
  silat:()=>{if(!once('silat'))return;fx({hea:R(3,6)});done('fist','#fed7aa','Aku berlatih pencak silat.'+(isC()?addQi(qiGain(.3)):''))},
  lib:()=>{if(!once('lib'))return;fx({sma:R(3,7)});done('book','#bfdbfe','Aku membaca buku di perpustakaan.')},

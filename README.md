@@ -156,12 +156,13 @@ Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap
 - `gaya/tema.css`: semua warna, ukuran huruf, jarak, dan sudut sebagai variabel. `html.baru` untuk dunia bawah, `html.baru body.abadi` untuk Dunia Atas.
 - `gaya/menu.css`: lembar, daftar, tab, kartu, tombol, bar, isian, dan mini-game.
 - `fitur/ikon.js`: 44 ikon menu, ikon barang, bingkai kelangkaan, dan pengganti emoji. Barang dikenali dari aksi tombolnya di `GYA.rupa`.
+- `fitur/karakter.js`: potret pemain dan orang lain (ekspresi, rambut, seragam, jubah menurut ranah) dan rupa musuh.
 - `fitur/gaya.js`: ikon satu keluarga, pemandangan berlapis, sakelar tampilan dan animasi.
 
 - [x] Layar contoh: layar utama
 - [x] Fondasi untuk semua menu
 - [x] Ikon dan bingkai kelangkaan
-- [ ] Karakter
+- [x] Karakter
 - [ ] Latar wilayah dan peta
 - [ ] Layar khusus
 - [ ] Animasi
