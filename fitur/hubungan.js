@@ -21,7 +21,7 @@ window.HUB = (function () {
   const nikah = p => p.type === 'Suami' || p.type === 'Istri';
   H.pas = () => hidup().find(p => PAS.test(p.type));
   H.anak = () => hidup().filter(p => p.type === 'Anak');
-  H.kel = () => hidup().filter(p => KEL.test(p.type));
+  H.kel = () => hidup().filter(p => KEL.test(p.type.replace(/ (mertua|tiri)$/, '')));
   H.tmn = () => hidup().filter(p => TMN.test(p.type));
 
   /* ---------- data & migrasi ---------- */
@@ -159,7 +159,7 @@ window.HUB = (function () {
 
   V.kel = () => {
     const L = H.kel(), kecil = S().age < 17;
-    KS.sheet('Keluarga besar', INTI.baris('Kerukunan', H.rukun() + '/100') + `<p class="sub">Kerukunan 70 ke atas menambah bahagia tiap tahun.</p>` + L.map(p => nav('kl:' + p.id, KS.av(p), '', p.name, `${p.type} · ${p.age} tahun${G().kirim[p.id] ? ' · dikirimi uang' : ''}`, p.rel + '%')).join('') + `<div class="sec">Acara keluarga (1× setahun)</div>` + (!L.length ? '<p class="story">Tidak ada keluarga besar yang tersisa.</p>' : kecil ? act('bantuk', 'house', '#bbf7d0', 'Bantu menyiapkan acara', 'Semua keluarga +3', 'Gratis', sudah('acara') || S().age < 5) : D().acara.map(x => act('acara|' + x[0], x[4], '#fed7aa', x[1], `Semua keluarga, pasangan & anak +${x[3]}`, rp(hrg(x[2])), sudah('acara') || S().money < hrg(x[2]))).join('')), null, back('hub'));
+    KS.sheet('Keluarga besar', INTI.baris('Kerukunan', H.rukun() + '/100') + `<p class="sub">Kerukunan 70 ke atas menambah bahagia tiap tahun.</p>` + KS.item('smb', 'hub', 'panji', '#fed7aa', 'Orang tua & mertua', SMB.ket()) + L.map(p => nav('kl:' + p.id, KS.av(p), '', p.name, `${p.type} · ${p.age} tahun${G().kirim[p.id] ? ' · dikirimi uang' : ''}`, p.rel + '%')).join('') + `<div class="sec">Acara keluarga (1× setahun)</div>` + (!L.length ? '<p class="story">Tidak ada keluarga besar yang tersisa.</p>' : kecil ? act('bantuk', 'house', '#bbf7d0', 'Bantu menyiapkan acara', 'Semua keluarga +3', 'Gratis', sudah('acara') || S().age < 5) : D().acara.map(x => act('acara|' + x[0], x[4], '#fed7aa', x[1], `Semua keluarga, pasangan & anak +${x[3]}`, rp(hrg(x[2])), sudah('acara') || S().money < hrg(x[2]))).join('')), null, back('hub'));
   };
   V.kl = id => {
     const p = O(id); if (!p || !p.alive) return V.kel(); const g = G(), tua = p.age >= 55, dws = S().age >= 18;

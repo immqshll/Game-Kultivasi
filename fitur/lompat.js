@@ -35,7 +35,7 @@ window.LMP = (function () {
     } else if (J.keg === 'kelana') {
       if (abadi()) { const W = DATA.wilayah.w.filter(WLY.buka), g = s.wilayah, n = Math.max(1, Math.round(D_jatah() * h)); for (let k = 0; k < n && W.length; k++) { const w = W.find(x => g.jl[x.id] < 100) || W[Math.floor(Math.random() * W.length)]; g.jl[w.id] = Math.min(100, g.jl[w.id] + 4); g.bahan[w.bahan]++ } }
       else { c.herbs += Math.round((8 + c.r * 3) * 3 * h); c.stones += Math.round(KS.hasil(KS.L()) * .5) }
-    } else if (J.keg === 'dekat') hidup().forEach(p => { if (kawan(p)) { ke(p, 'rel', N.rel); if (p.ps) { ke(p.ps, 'hgt', N.mesra); ke(p.ps, 'per', N.mesra) } } });
+    } else if (J.keg === 'dekat') hidup().forEach(p => { if (kawan(p) || / (mertua|tiri)$/.test(p.type)) { ke(p, 'rel', N.rel); if (p.ps) { ke(p.ps, 'hgt', N.mesra); ke(p.ps, 'per', N.mesra) } } });
   };
   const D_jatah = () => DATA.wilayah.jelajah + (window.FKS ? FKS.jelajah() : 0);
   const bobot = t => { const p = D().penting.find(x => x[0].test(t)); return p ? p[1] : 0 };

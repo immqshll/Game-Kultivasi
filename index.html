@@ -162,6 +162,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <link rel="stylesheet" href="gaya/gerak.css">
 <link rel="stylesheet" href="gaya/rapi.css">
 <link rel="stylesheet" href="gaya/hamil.css">
+<link rel="stylesheet" href="gaya/sambung.css">
 </head>
 <body>
 <div id="app">
@@ -234,6 +235,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="data/takdir.js"></script>
 <script src="data/musik.js"></script>
 <script src="data/hamil.js"></script>
+<script src="data/sambung.js"></script>
 <script src="fitur/tarung.js"></script>
 <script src="data/rahasia.js"></script>
 <script src="fitur/rahasia.js"></script>
@@ -263,6 +265,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/takdir.js"></script>
 <script src="fitur/musik.js"></script>
 <script src="fitur/hamil.js"></script>
+<script src="fitur/sambung.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -601,6 +604,8 @@ function msgFor(p){const par=p.type==='Ayah'||p.type==='Ibu',sp=['Suami','Istri'
     if(isC())A.push('Katanya kamu sekarang bisa terbang? Hati-hati, Nak.');if(S.money<0)A.push('Kalau butuh uang bilang saja, jangan gengsi.');
     if(abd())A.push('Sejak kamu jadi abadi, kamu jarang menjenguk kami...');if(S.age>=27&&!partner())A.push('Kapan nikah? Teman-temanmu sudah gendong anak.');if(S.edu.cur)A.push('Belajar yang rajin ya, jangan main HP terus.')}
   else if(sp){A.push('Aku kangen 🥺','Nanti malam makan di luar yuk?','Jangan lupa hari jadi kita ya ❤️');if(isC())A.push('Kamu bertapa terus... aku juga butuh perhatian.');if(S.money>1e9)A.push('Lihat tas ini lucu deh 😍')}
+  else if(/ mertua$/.test(p.type)){A.push('Salam untuk anak saya. Suruh dia makan yang benar.','Kapan main ke rumah? Nasi sudah ditanak.','Tadi lewat depan rumah kalian, tapi lampunya mati.');if(S.people.some(x=>x.alive&&x.type==='Anak'))A.push('Kirim foto cucu saya. Yang kemarin buram.')}
+  else if(/ tiri$/.test(p.type)){A.push('Aku masak kebanyakan. Mau?','Boleh aku mampir akhir pekan ini?','Barangmu masih ada di sini. Kusimpan baik-baik.')}
   else if(p.type==='Teman'){A.push('Nongkrong yuk, sudah lama nggak ketemu!','Lihat meme ini 😂😂😂','Aku baru putus... boleh curhat?','Ada info lowongan kerja nih, mau?');if(S.fame>=40)A.push('Wih, kamu masuk berita! Traktir dong.');if(p.job)A.push(`Kerja jadi ${p.job} ternyata capek juga ya.`)}
   else if(p.type==='Anak'){if(p.age<6)A.push('(mengirim gambar krayon) "Ini kamu!"');else if(p.age<13)A.push('Aku dapat nilai 100! 🎉','Boleh main game sebentar lagi?');else if(p.age<18)A.push('Boleh minta uang jajan?','Jangan masuk kamarku tanpa ketuk ya!');else A.push(p.kids?'Aku kirim foto cucumu 📷':'Aku baik-baik saja, jangan khawatir.')}
   else{A.push('Pinjam charger dong.','Apa kabar? Lama nggak ngobrol.');if(living().some(x=>x.type==='Ibu'))A.push('Jangan lupa ulang tahun Ibu ya!')}
@@ -617,7 +622,7 @@ function newsYear(){const sub=x=>x.replace('{C}',CTRY[S.country][0]).replace('{N
   if(isC()&&P(.3))return P(.5)?`Peringkat Langit: ${ladN(R(0,19))} mengalahkan lawannya dan naik peringkat.`:ch(NEWSC);
   return sub(ch(NEWSM))}
 function npcYear(t){let k=0;const say=x=>{if(k<2){t.push(x);k++}};
-  living().forEach(p=>{const fam=['Teman','Anak','Kakak','Adik'].includes(p.type);
+  living().forEach(p=>{const fam=['Teman','Anak','Kakak','Adik','Kakak tiri','Adik tiri'].includes(p.type);
     if(fam&&!p.imm&&!p.kul&&!(p.type==='Anak'&&p.ank&&!p.ank.l18)){
       if(p.age>=18&&p.age<=25&&!p.job&&P(.3)){p.job=ch(NJOB);say(`${rl(p)} ${p.name} diterima kerja sebagai ${p.job}.`)}
       else if(p.age>=22&&p.age<=40&&!p.mar&&P(.1)){p.mar=ch(NM[p.g==='m'?'f':'m']);fx({hap:3});say(`${rl(p)} ${p.name} menikah dengan ${p.mar}. Aku datang ke pestanya.`)}
@@ -660,7 +665,7 @@ const daoQi=()=>1+daoLv(3)*.04+daoLv(6)*.03+daoLv(5)*.02;
 const talC=()=>Math.round(biaya(L())/4)+10;
 const talP=()=>Math.min(.95,.6+cv().form*.035);
 const bodyC=()=>Math.round(biaya(L())/5)+5;
-const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Aku dikaruniai|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
+const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Aku dikaruniai|memutuskan berpisah|dan Ibu rujuk|dengan sebutan|tanpa kata tiri|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
 function scanBio(){if(!S.bio)S.bio=[];let i=Math.max(0,S.bioP||0);for(;i<S.log.length;i++){const l=S.log[i],f=l.sb||0;for(let j=f;j<l.t.length;j++)if(BIORX.test(l.t[j])){const x=l.t[j];if(!S.bio.some(b=>b.a===l.a&&(b.t.includes(x)||x.includes(b.t))))S.bio.push({a:l.a,t:x})};l.sb=l.t.length}S.bioP=Math.max(0,S.log.length-1);if(S.bio.length>150)S.bio=S.bio.slice(-150)}
 function snap(){const c=S.cv;return {m:S.money,s:c.stones,lv:L(),hap:S.hap,hea:S.hea,sma:S.sma,loo:S.loo,karma:S.karma,fame:S.fame}}
 const CHP=[['m','Uang',v=>rp(v)],['s','◆',v=>big(v)],['lv','Tahap',v=>v],['hap','Bahagia'],['hea','Sehat'],['sma','Cerdas'],['loo','Rupawan'],['karma','Karma'],['fame','Tenar']];
@@ -818,7 +823,7 @@ function ageUp(quiet){ // quiet: true = menutup diri, {lompat:1,qi} = satu tahun
   if(S.age<20)S.hea=cl(S.hea+R(0,2));
   if(window.SHT){}else if(S.ill){S.hea=cl(S.hea-R(3,8));t.push(`Penyakit ${S.ill} terus menggerogoti tubuhku.`)}
   else if(S.age>40&&c.r<2&&P(.04)){S.ill=ch(ILL);t.push(`Dokter mendiagnosis aku menderita ${S.ill}.`)}
-  S.people.forEach(p=>{if(!p.alive)return;if(!p.inw)p.age++;if(!lp||INTI.sunyi===1)p.rel=cl(p.rel-R(0,['Ayah','Ibu','Anak','Kakak','Adik'].includes(p.type)?2:4));
+  S.people.forEach(p=>{if(!p.alive)return;if(!p.inw)p.age++;if(!lp||INTI.sunyi===1)p.rel=cl(p.rel-R(0,/^(Ayah|Ibu|Anak|Kakak|Adik)/.test(p.type)?2:4));
     if(p.type==='Pacar'&&p.rel<15&&!lp&&P(.5)){p.alive=false;p.gone=1;t.push(`${p.name} memutuskanku.`);fx({hap:-15});return}
     const old=p.cul?p.age-150:p.age;const dz=old>70?(old-70)*.025:old>50?.006:.001;
     if(!p.imm&&!p.inw&&P(dz*(p.cek===S.age-1?.6:1))){p.alive=false;t.push(`${p.type}ku, ${p.name}, meninggal dunia di usia ${p.age}.`);fx({hap:-20});
@@ -1557,7 +1562,7 @@ function tab(k){
   if(k==='relasi'){
     const pItem=p=>item('pp',p.id,av(p),'',p.name,`${p.type} · ${p.age} th · ${p.tr||''}${p.job?' · '+p.job:''}${p.cul?' · kultivator':''}${p.hurt?' · 💢':''}`,`${relMood(p.rel)[0]} ${p.rel}%`);
     const LV=living(),used=new Set();let h=INTI.html('relasi');
-    [['Pasangan',p=>['Pacar','Suami','Istri'].includes(p.type)],['Keluarga',p=>['Ayah','Ibu','Kakak','Adik','Kakek','Nenek'].includes(p.type)],['Anak & cucu',p=>p.type==='Anak'||p.type==='Cucu'],['Teman',p=>p.type==='Teman'||p.type==='Sahabat']].forEach(([n,f])=>{const l=LV.filter(p=>!used.has(p.id)&&f(p));l.forEach(p=>used.add(p.id));if(l.length)h+=`<div class="sec">${n} (${l.length})</div>`+l.map(pItem).join('')});
+    [['Pasangan',p=>['Pacar','Suami','Istri'].includes(p.type)],['Keluarga',p=>['Ayah','Ibu','Kakak','Adik','Kakek','Nenek'].includes(p.type)],['Mertua & keluarga tiri',p=>/ (mertua|tiri)$/.test(p.type)],['Anak & cucu',p=>p.type==='Anak'||p.type==='Cucu'],['Teman',p=>p.type==='Teman'||p.type==='Sahabat']].forEach(([n,f])=>{const l=LV.filter(p=>!used.has(p.id)&&f(p));l.forEach(p=>used.add(p.id));if(l.length)h+=`<div class="sec">${n} (${l.length})</div>`+l.map(pItem).join('')});
     const rest=LV.filter(p=>!used.has(p.id));if(rest.length)h+=`<div class="sec">Lainnya (${rest.length})</div>`+rest.map(pItem).join('');
     if(S.age>=6&&!S.jail){const o=petO(),T=o&&petT(o);h+=`<div class="sec">Hewan peliharaan</div>`+item('pets','',o?T[2]:'cat',o?T[3]:'#fed7aa',o?esc(o.n):'Pelihara hewan',o?`${T[1]} · ${o.age} th · ikatan ${o.bond}%`:'Kucing, anjing, kelinci, burung, ikan, rubah roh')}
     if(!S.jail&&S.age>=5)h+=`<div class="sec">Cari</div>`+item('friend','','teman','#bfdbfe','Cari teman','')+(S.age>=18&&!partner()&&!abd()?item('dateApp','','heart','#fbcfe8','Aplikasi kencan','Lihat 3 calon & tingkat kecocokan'):'')+(S.age>=18&&!partner()?item('dateFind','','heart','#fbcfe8','Kencan buta','Peluang tergantung rupawan'):'')+(S.age>=25?item('adopt','','heart','#fbcfe8','Adopsi anak','Rp 50 jt'):'');
@@ -1757,6 +1762,7 @@ const CHEATS={
  SEJUTAPENGIKUT:['+1 juta pengikut & centang biru di Kabarin',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;if(!g.akun)SOS.a.daftar();g.fol+=1e6;g.ver=1;g.th=null;SOS.fix()}}],
  JAGOKONTEN:['Semua keahlian konten & kepercayaan 100, suasana tenang',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;Object.keys(g.sk).forEach(k=>g.sk[k]=100);g.per=100;g.panas=0}}],
  PASANGANIDEAL:['Pasangan: percaya, kemesraan, rencana & restu 100, tanpa masalah',()=>{if(window.HUB){HUB.fix();const p=HUB.pas();if(p){Object.assign(p.ps,{per:100,hgt:100,visi:100,restu:100,kon:null});p.rel=100}else toast('Belum punya pasangan')}}],
+ MERTUAIDAMAN:['Mertua, keluarga tiri, dan sesepuh hubungan 100, orang tua rukun 100, ganjalan selesai',()=>{if(window.SMB)SMB.sempurna()}],
  KEMBARLANGIT:['Percobaan punya anak berikutnya pasti berhasil, kembar, dan berbakat akar roh',()=>{if(window.HML){HML.fix();S.hamil.sk={pasti:1,kembar:1};if(!HML.pas())toast('Tersimpan. Berlaku setelah menikah')}}],
  ANAKHEBAT:['Semua anak: cerdas, mandiri & bahagia 100',()=>{if(window.HUB){HUB.fix();HUB.anak().forEach(a=>{Object.assign(a.ank,{cer:100,man:100,hap:100,tahu:1});a.rel=100})}}],
  TUBUHBUGAR:['Sembuh dari semua penyakit, kebugaran & gizi 100, risiko nol',()=>{S.ill=null;S.hea=100;if(window.SHT){SHT.fix();const g=S.sehat;g.peny=[];g.gizi=100;g.tdr=100;Object.keys(g.bugar).forEach(k=>g.bugar[k]=100);Object.keys(g.risk).forEach(k=>g.risk[k]=0)}}],

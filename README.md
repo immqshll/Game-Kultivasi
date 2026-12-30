@@ -196,6 +196,14 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Data di `S.hamil`; saudara kembar dicatat di `p.kbr`.
 - Percintaan hanya untuk 18 tahun ke atas. `HUB.fix()` mengubah pacar di bawah 18 dari simpanan lama menjadi teman.
 
+## Orang tua, mertua, dan keluarga tiri
+
+- `data/sambung.js`: watak mertua, oleh-oleh, situasi, dan peluang.
+- `fitur/sambung.js` (`SMB`): keharmonisan orang tua, perpisahan dan rujuk, orang tua menikah lagi, mertua, keluarga tiri, dan sesepuh.
+- Tokohnya ada di `S.people` dengan jenis berakhiran `mertua` atau `tiri`, jadi ikut dihitung oleh Keluarga besar. Data lain di `S.sambung`.
+- Perpisahan, lamaran, dan ganjalan baru tidak terjadi selama lompat waktu atau pengasingan (`INTI.sunyi`).
+- Kode aksi modul harus unik. `ACT` digabung dari semua modul, jadi kode yang sama menimpa tombol modul lain.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

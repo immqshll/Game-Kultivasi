@@ -1,0 +1,5 @@
+/* ORANG TUA, MERTUA, DAN KELUARGA TIRI: silsilah kecil; dipakai kedua tampilan */
+.slh{--gr:color-mix(in srgb,var(--mut) 60%,transparent);margin:4px 0 12px;padding:12px 8px 10px;border-radius:16px;background:var(--soft)}.baru .slh{background:var(--isi)}
+.slh>div,.slh .at>div{display:flex;justify-content:center}.slh .at{gap:14px;position:relative;padding-bottom:16px}.slh .at>div{gap:6px;position:relative;flex-wrap:wrap}.slh .at>div:after{content:"";position:absolute;left:18%;right:18%;bottom:-9px;height:9px;border:2.5px solid var(--gr);border-top:0;border-radius:0 0 12px 12px}.slh .at>div.ps:after{border-style:dashed}
+.slh .bw{gap:8px;padding-top:4px}.slh span{display:block;width:60px;text-align:center}.slh i{display:block;width:44px;height:44px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 0 0 2px var(--gr)}.slh .ak i{box-shadow:0 0 0 3px #2fa866}.slh small{display:block;margin-top:4px;font-size:14px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}.slh .gn{opacity:.5}.slh .gn i{filter:grayscale(1)}
+@media(max-width:359px){.slh{padding:10px 4px}.slh .at{gap:8px}.slh span{width:52px}.slh i{width:40px;height:40px}}
