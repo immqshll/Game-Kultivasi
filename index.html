@@ -161,6 +161,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <link rel="stylesheet" href="gaya/layar.css">
 <link rel="stylesheet" href="gaya/gerak.css">
 <link rel="stylesheet" href="gaya/rapi.css">
+<link rel="stylesheet" href="gaya/hamil.css">
 </head>
 <body>
 <div id="app">
@@ -232,6 +233,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="data/lompat.js"></script>
 <script src="data/takdir.js"></script>
 <script src="data/musik.js"></script>
+<script src="data/hamil.js"></script>
 <script src="fitur/tarung.js"></script>
 <script src="data/rahasia.js"></script>
 <script src="fitur/rahasia.js"></script>
@@ -260,6 +262,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/lompat.js"></script>
 <script src="fitur/takdir.js"></script>
 <script src="fitur/musik.js"></script>
+<script src="fitur/hamil.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -657,7 +660,7 @@ const daoQi=()=>1+daoLv(3)*.04+daoLv(6)*.03+daoLv(5)*.02;
 const talC=()=>Math.round(biaya(L())/4)+10;
 const talP=()=>Math.min(.95,.6+cv().form*.035);
 const bodyC=()=>Math.round(biaya(L())/5)+5;
-const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
+const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Aku dikaruniai|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
 function scanBio(){if(!S.bio)S.bio=[];let i=Math.max(0,S.bioP||0);for(;i<S.log.length;i++){const l=S.log[i],f=l.sb||0;for(let j=f;j<l.t.length;j++)if(BIORX.test(l.t[j])){const x=l.t[j];if(!S.bio.some(b=>b.a===l.a&&(b.t.includes(x)||x.includes(b.t))))S.bio.push({a:l.a,t:x})};l.sb=l.t.length}S.bioP=Math.max(0,S.log.length-1);if(S.bio.length>150)S.bio=S.bio.slice(-150)}
 function snap(){const c=S.cv;return {m:S.money,s:c.stones,lv:L(),hap:S.hap,hea:S.hea,sma:S.sma,loo:S.loo,karma:S.karma,fame:S.fame}}
 const CHP=[['m','Uang',v=>rp(v)],['s','◆',v=>big(v)],['lv','Tahap',v=>v],['hap','Bahagia'],['hea','Sehat'],['sma','Cerdas'],['loo','Rupawan'],['karma','Karma'],['fame','Tenar']];
@@ -886,10 +889,10 @@ const EV=[
    {l:'Istirahat di rumah',f:()=>{if(P(.5)){fx({hea:-15});if(P(.3))S.ill=ch(ILL);checkDeath();return 'Penyakitku memburuk.'}return 'Aku sembuh sendiri.'}}]},
  {id:'investasiKripto',c:()=>S.age>=18,h:'Investasi kripto',i:'chart',b:'#fde68a',t:'Temanku menawarkan investasi koin "GajahCoin" Rp 10 jt.',o:[
    {l:'Investasi',f:()=>{if(P(.3)){fx({money:40e6,hap:12});return 'GajahCoin meroket! Untung Rp 40 jt.'}fx({money:-10e6,hap:-8});return 'GajahCoin ternyata penipuan.'}},{l:'Tolak',f:()=>'Aku menolak.'}]},
- {id:'tatapanDiKafe',c:()=>S.age>=16&&!partner(),h:'Tatapan di kafe',i:'heart',b:'#fbcfe8',t:'Seseorang tersenyum padaku di kafe.',o:[
-   {l:'Ajak kenalan',f:()=>{if(P(S.loo/120+.15)){const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-3,3),S.age>=18?18:16,999));S.people.push(p);fx({hap:12});return `Sekarang aku pacaran dengan ${p.name}!`}fx({hap:-5});return 'Dia sudah punya pacar.'}},{l:'Abaikan',f:()=>'Aku pura-pura tidak melihat.'}]},
- {id:'pertemuanDiPuncakGunung',c:()=>isC()&&S.age>=16&&!partner(),h:'Pertemuan di puncak gunung',i:'lotus',b:'#fbcfe8',t:'Seorang kultivator berparas menawan sedang bermeditasi di bawah pohon persik.',o:[
-   {l:'Sapa dan berdiskusi Dao',f:()=>{if(P(S.loo/140+S.sma/300+.1)){const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-5,20),S.age>=18?18:16,S.age>=18?999:18),{cul:1,root:R(2,5),robe:ch(['#e2e8f0','#bbf7d0','#fde68a'])});S.people.push(p);fx({hap:15});return `Kami cocok. ${p.name} menjadi kekasih Dao-ku.`}return 'Dia hanya mengangguk lalu terbang pergi di atas pedangnya.'}},{l:'Biarkan',f:()=>'Aku tidak mengganggu.'}]},
+ {id:'tatapanDiKafe',c:()=>S.age>=18&&!partner(),h:'Tatapan di kafe',i:'heart',b:'#fbcfe8',t:'Seseorang tersenyum padaku di kafe.',o:[
+   {l:'Ajak kenalan',f:()=>{if(P(S.loo/120+.15)){const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-3,3),18,999));S.people.push(p);fx({hap:12});return `Sekarang aku pacaran dengan ${p.name}!`}fx({hap:-5});return 'Dia sudah punya pacar.'}},{l:'Abaikan',f:()=>'Aku pura-pura tidak melihat.'}]},
+ {id:'pertemuanDiPuncakGunung',c:()=>isC()&&S.age>=18&&!partner(),h:'Pertemuan di puncak gunung',i:'lotus',b:'#fbcfe8',t:'Seorang kultivator berparas menawan sedang bermeditasi di bawah pohon persik.',o:[
+   {l:'Sapa dan berdiskusi Dao',f:()=>{if(P(S.loo/140+S.sma/300+.1)){const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-5,20),18,999),{cul:1,root:R(2,5),robe:ch(['#e2e8f0','#bbf7d0','#fde68a'])});S.people.push(p);fx({hap:15});return `Kami cocok. ${p.name} menjadi kekasih Dao-ku.`}return 'Dia hanya mengangguk lalu terbang pergi di atas pedangnya.'}},{l:'Biarkan',f:()=>'Aku tidak mengganggu.'}]},
  {id:'bakatTerpendam',c:()=>S.age>=6&&S.age<=17,h:'Bakat terpendam',i:'music',b:'#bbf7d0',t:'Guru mengajakku ikut lomba tingkat nasional.',o:[
    {l:'Ikut lomba',f:()=>{if(P((S.sma+S.loo)/220)){fx({fame:6,hap:10,money:5e6});return 'Aku juara 1! Hadiah Rp 5 jt.'}fx({hap:-3});return 'Aku belum menang.'}},{l:'Tidak tertarik',f:()=>'Aku menolak.'}]},
  {id:'tawaranRokok',c:()=>S.age>=13&&S.age<=25,h:'Tawaran rokok',i:'skull',b:'#e5e7eb',t:'Teman-teman menawariku rokok di belakang sekolah.',o:[
@@ -963,7 +966,7 @@ const EV=[
  {id:'pemberontakanIblisLangit',w:'a',c:()=>true,h:'Pemberontakan iblis langit',i:'mask',b:'#fecaca',t:'Pasukan iblis dari Jurang Kehampaan menyerbu gerbang Istana Langit!',o:[
    {l:'Maju bertempur',f:()=>{const e=base(L()+R(-2,3));if(fightE(e)){const v=Math.round(ns(e)/2);fx({fame:10,karma:8,stones:v});if(S.post==null&&P(.4)){S.post=0;return `Aku memukul mundur pasukan iblis. +${bs(v)}. Kaisar Langit mengangkatku sebagai ${POSTS[0][0]}!`}return `Aku memukul mundur pasukan iblis. +${bs(v)}.`}fx({hea:-R(20,45)});checkDeath();return 'Aku terluka parah di medan perang.'}},
    {l:'Lindungi para abadi lemah',f:()=>{fx({karma:6});return 'Aku melindungi ribuan abadi lemah.'}}]},
- {id:'abadiYangMenawan',w:'a',c:()=>!partner(),h:'Abadi yang menawan',i:'lotus',b:'#fbcfe8',t:'Seorang abadi menawan memainkan kecapi di tepi Sungai Bintang.',o:[
+ {id:'abadiYangMenawan',w:'a',c:()=>S.age>=18&&!partner(),h:'Abadi yang menawan',i:'lotus',b:'#fbcfe8',t:'Seorang abadi menawan memainkan kecapi di tepi Sungai Bintang.',o:[
    {l:'Hampiri',f:()=>{if(P(S.loo/120+.2)){const p=person('Pacar',S.g==='m'?'f':'m',R(300,9000),{cul:1,imm:1,root:R(3,6),robe:'#fde68a'});S.people.push(p);fx({hap:15});return `${p.name} (${p.age} tahun) menjadi kekasih Dao-ku.`}return 'Dia tersenyum lalu menghilang menjadi kelopak bunga.'}},
    {l:'Dengarkan dari jauh',f:()=>{fx({hap:5});return 'Melodi itu menenangkan jiwaku.'}}]},
  {id:'tantanganJeniusAbadi',w:'a',c:()=>true,h:'Tantangan jenius abadi',i:'sword',b:'#bfdbfe',t:'Jenius termuda Sekte Pedang Dewa menantangku di depan ribuan penonton.',o:[
@@ -1215,7 +1218,7 @@ const ACT={
  pick:()=>{if(!once('pick'))return;if(P(.3+(isC()?.3:0))){const g=R(1,8)*1e6;fx({money:g,karma:-5});done('money','#bbf7d0',`Aku mencopet ${rp(g)}.`)}else jail(R(1,2),'mencopet')},
  rob:()=>{if(!once('rob'))return;if(P(cl(.12+cv().r*.12,.12,.95))){const g=R(200,2000)*1e6;fx({money:g,karma:-20,fame:5});done('money','#fca5a5',`Perampokan bank sukses! Kabur dengan ${rp(g)}.`)}else jail(R(5,15),'merampok bank')},
  escape:()=>{if(!once('esc'))return;if(P(.1+cv().r*.15)){S.jail=0;S.record++;fx({fame:5});done('bars','#bbf7d0','Aku berhasil kabur dari penjara!')}else{S.jail+=2;done('bars','#fecaca','Gagal kabur. Hukuman ditambah 2 tahun.')}},
- dateFind:()=>{if(!once('date'))return;if(P(S.loo/110+.2)){const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-4,4),S.age>=18?18:16,999));S.people.push(p);fx({hap:10});done('heart','#fbcfe8',`Aku berkencan dengan ${p.name} (${p.age}) dan kami jadian!`)}else{fx({hap:-4});done('heart','#e5e7eb','Kencan buta hari ini gagal total.')}},
+ dateFind:()=>{if(S.age<18)return toast('Mulai umur 18');if(!once('date'))return;if(P(S.loo/110+.2)){const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-4,4),18,999));S.people.push(p);fx({hap:10});done('heart','#fbcfe8',`Aku berkencan dengan ${p.name} (${p.age}) dan kami jadian!`)}else{fx({hap:-4});done('heart','#e5e7eb','Kencan buta hari ini gagal total.')}},
  friend:()=>{if(!once('friend'))return;const p=person('Teman',P(.5)?'m':'f',cl(S.age+R(-2,2),3,999));S.people.push(p);fx({hap:5});done('teman','#bfdbfe',`Aku berteman dengan ${p.name}.`)},
  pp:i=>open(()=>personSheet(i)),
  dosp:i=>{const [id,k]=i.split('|');relDo(id,k)},
@@ -1256,7 +1259,7 @@ const ACT={
    if(r===1){const ks=Object.keys(TECH).filter(k=>TECH[k].g==='Abadi'&&!cv().techs.includes(k));if(ks.length){const k=ch(ks);cv().techs.push(k);t=`Di alam yang jauh, aku menemukan ${TECH[k].n}!`}else t='Aku berkelana tanpa menemukan apa-apa.'}
    else if(r===2){const ai=R(8,10);if(!cv().arts.includes(ai)){cv().arts.push(ai);t=`Aku menemukan pusaka ${ARTS[ai][0]}!`}else t='Perjalanan yang menenangkan.'}
    else if(r===3){fx({hea:-R(20,40)});if(checkDeath())return;t='Aku tersesat di badai kehampaan dan terluka.'}
-   else if(r===4){if(!partner()){const p=person('Pacar',S.g==='m'?'f':'m',R(500,5000),{cul:1,imm:1,root:R(3,6),robe:'#fde68a'});S.people.push(p);t=`Aku bertemu ${p.name}, abadi berusia ${p.age} tahun. Kami saling jatuh cinta.`}else t='Aku bertemu banyak abadi dan bertukar pemahaman Dao.'+addQi(qiGain(1))}
+   else if(r===4){if(S.age>=18&&!partner()){const p=person('Pacar',S.g==='m'?'f':'m',R(500,5000),{cul:1,imm:1,root:R(3,6),robe:'#fde68a'});S.people.push(p);t=`Aku bertemu ${p.name}, abadi berusia ${p.age} tahun. Kami saling jatuh cinta.`}else t='Aku bertemu banyak abadi dan bertukar pemahaman Dao.'+addQi(qiGain(1))}
    else{fx({stones:Math.round(hasil(L())/2),hap:8,karma:5});t='Aku menyelamatkan sebuah alam kecil dari bencana. Penduduknya memujaku sebagai dewa.'}
    done('plane','#bae6fd',t)},
  descend:()=>{if(!once('descend'))return;const ms=living().filter(p=>!p.imm);ms.forEach(p=>p.rel=cl(p.rel+20));fx({hap:12,karma:4});done('house','#fde68a',ms.length?`Aku turun ke dunia fana dan mengunjungi ${ms.map(p=>p.name).slice(0,4).join(', ')}. Mereka menangis bahagia.`:'Aku turun ke dunia fana. Kota kelahiranku sudah berubah total, dan orang-orang membangun kuil untukku.')},
@@ -1411,9 +1414,9 @@ function petSheet(){const o=petO();let h='';
 const JOBC=['Guru','Perawat','Programmer','Pedagang','Desainer','Dokter','Barista','Pegawai bank','Atlet','Penulis','Fotografer','Polisi'];
 const TRC={Ceria:['Humoris','Ceria'],Pemarah:['Bijak','Penyayang'],Bijak:['Pendiam','Bijak'],Pendiam:['Bijak','Penyayang'],Humoris:['Ceria','Humoris'],Ambisius:['Ambisius','Bijak'],Penyayang:['Penyayang','Pemarah'],Pelit:['Pelit','Ambisius']};
 function dateCands(){if(S.cand&&S.cand.a===S.age)return S.cand.l;const myT=S.tr||ch(TRAITS);
-  const l=[0,1,2].map(()=>{const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-5,6),S.age>=18?18:16,90));p.job=p.age<18?'Pelajar SMA':p.age<23?'Mahasiswa':ch(JOBC);let m=R(35,75)+((TRC[myT]||[]).includes(p.tr)?15:0)+Math.round((S.loo-p.loo)/8);p.match=cl(m,5,99);p.bio=ch(['Suka kopi dan senja.','Pecinta kucing garis keras.','Hobi mendaki gunung.','Mencari yang serius, bukan main-main.','Bisa masak rendang.','Gamer di akhir pekan.','Suka traveling dan foto-foto.','Introvert tapi asyik kalau sudah kenal.']);return p});
+  const l=[0,1,2].map(()=>{const p=person('Pacar',S.g==='m'?'f':'m',cl(S.age+R(-5,6),18,90));p.job=p.age<23?'Mahasiswa':ch(JOBC);let m=R(35,75)+((TRC[myT]||[]).includes(p.tr)?15:0)+Math.round((S.loo-p.loo)/8);p.match=cl(m,5,99);p.bio=ch(['Suka kopi dan senja.','Pecinta kucing garis keras.','Hobi mendaki gunung.','Mencari yang serius, bukan main-main.','Bisa masak rendang.','Gamer di akhir pekan.','Suka traveling dan foto-foto.','Introvert tapi asyik kalau sudah kenal.']);return p});
   S.cand={a:S.age,l};return l}
-function dateApp(){if(partner())return toast('Kamu sudah punya pasangan');const l=dateCands();
+function dateApp(){if(S.age<18)return toast('Mulai umur 18');if(partner())return toast('Kamu sudah punya pasangan');const l=dateCands();
   let h=`<p class="sub">Aplikasi Jodohku · ${S.done.dapp?'kamu sudah kencan tahun ini':'pilih satu untuk diajak kencan (1× per tahun)'}</p>`+l.map((p,i)=>`<div class="dcard"><div class="pva">${av(p)}</div><div><b>${esc(p.name)}, ${p.age}</b><p class="sub">${esc(p.job)} · ${esc(p.tr)} · rupawan ${p.loo}%</p><p class="sub"><i>“${esc(p.bio)}”</i></p>${wbar('Kecocokan',p.match,p.match>=70?'#ec4899':p.match>=45?'#f59e0b':'#9ca3af')}${item('dPick',i,'heart','#fbcfe8','Ajak kencan','',null,!!S.done.dapp)}</div></div>`).join('');
   sheet('Cari Jodoh',h)}
 
@@ -1557,7 +1560,7 @@ function tab(k){
     [['Pasangan',p=>['Pacar','Suami','Istri'].includes(p.type)],['Keluarga',p=>['Ayah','Ibu','Kakak','Adik','Kakek','Nenek'].includes(p.type)],['Anak & cucu',p=>p.type==='Anak'||p.type==='Cucu'],['Teman',p=>p.type==='Teman'||p.type==='Sahabat']].forEach(([n,f])=>{const l=LV.filter(p=>!used.has(p.id)&&f(p));l.forEach(p=>used.add(p.id));if(l.length)h+=`<div class="sec">${n} (${l.length})</div>`+l.map(pItem).join('')});
     const rest=LV.filter(p=>!used.has(p.id));if(rest.length)h+=`<div class="sec">Lainnya (${rest.length})</div>`+rest.map(pItem).join('');
     if(S.age>=6&&!S.jail){const o=petO(),T=o&&petT(o);h+=`<div class="sec">Hewan peliharaan</div>`+item('pets','',o?T[2]:'cat',o?T[3]:'#fed7aa',o?esc(o.n):'Pelihara hewan',o?`${T[1]} · ${o.age} th · ikatan ${o.bond}%`:'Kucing, anjing, kelinci, burung, ikan, rubah roh')}
-    if(!S.jail&&S.age>=5)h+=`<div class="sec">Cari</div>`+item('friend','','teman','#bfdbfe','Cari teman','')+(S.age>=17&&!partner()&&!abd()?item('dateApp','','heart','#fbcfe8','Aplikasi kencan','Lihat 3 calon & tingkat kecocokan'):'')+(S.age>=16&&!partner()?item('dateFind','','heart','#fbcfe8','Kencan buta','Peluang tergantung rupawan'):'')+(S.age>=25?item('adopt','','heart','#fbcfe8','Adopsi anak','Rp 50 jt'):'');
+    if(!S.jail&&S.age>=5)h+=`<div class="sec">Cari</div>`+item('friend','','teman','#bfdbfe','Cari teman','')+(S.age>=18&&!partner()&&!abd()?item('dateApp','','heart','#fbcfe8','Aplikasi kencan','Lihat 3 calon & tingkat kecocokan'):'')+(S.age>=18&&!partner()?item('dateFind','','heart','#fbcfe8','Kencan buta','Peluang tergantung rupawan'):'')+(S.age>=25?item('adopt','','heart','#fbcfe8','Adopsi anak','Rp 50 jt'):'');
     sheet('Relasi',h||'<p>Tidak ada siapa-siapa.</p>');
   }
   if(k==='aktivitas'){
@@ -1754,6 +1757,7 @@ const CHEATS={
  SEJUTAPENGIKUT:['+1 juta pengikut & centang biru di Kabarin',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;if(!g.akun)SOS.a.daftar();g.fol+=1e6;g.ver=1;g.th=null;SOS.fix()}}],
  JAGOKONTEN:['Semua keahlian konten & kepercayaan 100, suasana tenang',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;Object.keys(g.sk).forEach(k=>g.sk[k]=100);g.per=100;g.panas=0}}],
  PASANGANIDEAL:['Pasangan: percaya, kemesraan, rencana & restu 100, tanpa masalah',()=>{if(window.HUB){HUB.fix();const p=HUB.pas();if(p){Object.assign(p.ps,{per:100,hgt:100,visi:100,restu:100,kon:null});p.rel=100}else toast('Belum punya pasangan')}}],
+ KEMBARLANGIT:['Percobaan punya anak berikutnya pasti berhasil, kembar, dan berbakat akar roh',()=>{if(window.HML){HML.fix();S.hamil.sk={pasti:1,kembar:1};if(!HML.pas())toast('Tersimpan. Berlaku setelah menikah')}}],
  ANAKHEBAT:['Semua anak: cerdas, mandiri & bahagia 100',()=>{if(window.HUB){HUB.fix();HUB.anak().forEach(a=>{Object.assign(a.ank,{cer:100,man:100,hap:100,tahu:1});a.rel=100})}}],
  TUBUHBUGAR:['Sembuh dari semua penyakit, kebugaran & gizi 100, risiko nol',()=>{S.ill=null;S.hea=100;if(window.SHT){SHT.fix();const g=S.sehat;g.peny=[];g.gizi=100;g.tdr=100;Object.keys(g.bugar).forEach(k=>g.bugar[k]=100);Object.keys(g.risk).forEach(k=>g.risk[k]=0)}}],
  MAESTRO:['Semua hobi 100 dengan alat terbaik',()=>{if(window.HBI){HBI.fix();Object.keys(DATA.hobi.hobi).forEach(k=>{S.sk[k]=100;S.hobi.h[k].alat=3})}}],

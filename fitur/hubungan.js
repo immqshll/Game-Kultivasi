@@ -28,6 +28,8 @@ window.HUB = (function () {
   H.fix = () => {
     const st = S(); if (!st) return; if (!st.hub) st.hub = {}; const g = st.hub;
     if (!g.janji) g.janji = []; if (!g.kirim) g.kirim = {}; if (g.tugas == null) g.tugas = 1; if (g.biaya == null) g.biaya = 1; if (!g.hist) g.hist = [];
+    // percintaan hanya untuk 18+: pacar dari simpanan lama yang salah satunya belum 18 menjadi teman
+    st.people.forEach(p => { if (p.type === 'Pacar' && p.alive && (st.age < 18 || p.age < 18)) { p.type = 'Teman'; delete p.ps; if (st.log.length) st.log[st.log.length - 1].t.push(`Aku dan ${p.name} sepakat berteman dulu sampai sama-sama dewasa.`) } });
     st.people.forEach(p => {
       if (!p.jj) p.jj = { b: 0, x: 0 };
       if (PAS.test(p.type) && !p.ps) p.ps = nikah(p) ? { per: 65, hgt: 60, visi: 60, restu: 60, tahap: 3, kon: null, tmp: {} } : { per: 40, hgt: 50, visi: 30, restu: 0, tahap: 0, kon: null, tmp: {} };
@@ -96,7 +98,7 @@ window.HUB = (function () {
   V.hub = () => {
     const g = G(), p = H.pas(), A = H.anak(), rk = H.rukun(), ultah = hidup().filter(x => H.nilaiKesan(x) >= 8).length;
     let h = `<div class="wcard">` + KS.wbar('Kerukunan keluarga', rk, rk >= 70 ? '#22c55e' : rk >= 40 ? '#d4a017' : '#ef4444') + INTI.baris('Orang yang sangat menghargaiku', ultah) + INTI.baris('Janji yang harus ditepati', g.janji.length) + `</div>`;
-    h += nav(p ? 'pas' : 'cari', 'heart', '#fbcfe8', p ? `Pasangan: ${p.name}` : 'Pasangan', p ? `${D().tahap[p.ps.tahap]}${p.ps.kon != null ? ' · ada masalah yang perlu dibicarakan' : ''}` : S().age < 16 ? 'Nanti kalau sudah lebih besar' : 'Belum punya pasangan', null, !p && S().age < 16, !!p && p.ps.kon != null) + nav('ank', 'orang', '#fde68a', 'Anak', A.length ? A.map(a => a.name).join(', ') : 'Belum punya anak') + nav('kel', 'house', '#fed7aa', 'Keluarga besar', `${H.kel().length} orang · acara, kiriman, kesehatan`) + nav('tmn', 'cat', '#bfdbfe', 'Teman', `${H.tmn().length} orang · nongkrong, saling bantu`) + nav('jj', 'scroll', '#ddd6fe', 'Janji', g.janji.length ? 'Tepati sebelum tahun berganti' : 'Buat janji dan tepati', null, false, g.janji.length > 0);
+    h += nav(p ? 'pas' : 'cari', 'heart', '#fbcfe8', p ? `Pasangan: ${p.name}` : 'Pasangan', p ? `${D().tahap[p.ps.tahap]}${p.ps.kon != null ? ' · ada masalah yang perlu dibicarakan' : ''}` : S().age < 18 ? 'Mulai umur 18' : 'Belum punya pasangan', null, !p && S().age < 18, !!p && p.ps.kon != null) + nav('ank', 'orang', '#fde68a', 'Anak', A.length ? A.map(a => a.name).join(', ') : 'Belum punya anak') + nav('kel', 'house', '#fed7aa', 'Keluarga besar', `${H.kel().length} orang · acara, kiriman, kesehatan`) + nav('tmn', 'cat', '#bfdbfe', 'Teman', `${H.tmn().length} orang · nongkrong, saling bantu`) + nav('jj', 'scroll', '#ddd6fe', 'Janji', g.janji.length ? 'Tepati sebelum tahun berganti' : 'Buat janji dan tepati', null, false, g.janji.length > 0);
     if (g.hist.length > 1) h += `<div class="sec">Kerukunan dari tahun ke tahun</div><p class="story">${g.hist.slice(-8).map(x => `Umur ${x.a}: ${x.r}`).join(' · ')}</p>`;
     KS.sheet('Hubungan & keluarga', h, null, () => KS.tab('relasi'));
   };
@@ -133,12 +135,12 @@ window.HUB = (function () {
   };
   V.rt = () => {
     const p = H.pas(); if (!p || !nikah(p)) return V.pas(); const g = G(), n = H.anak().length, b = hrg(15e6), tua = S().age > 50 && S().cv.r < 2;
-    KS.sheet('Rumah tangga', INTI.baris('Pekerjaan ' + esc(p.name), esc(p.job || 'Mengurus rumah')) + INTI.baris('Bantuan penghasilan', p.job ? rp(hrg(18e6)) + '/th' : '-') + `<div class="sec">Pembagian tugas rumah</div>` + D().tugas.map((x, i) => act('tugas|' + i, 'house', g.tugas === i ? '#fde68a' : '#fff', x[0] + (g.tugas === i ? ' (sekarang)' : ''), `Kemesraan ${x[2] >= 0 ? '+' : '−'}${Math.abs(x[2])}/th · bahagiaku ${x[1] >= 0 ? '+' : '−'}${Math.abs(x[1])}/th`, null, g.tugas === i)).join('') + `<div class="sec">Menambah keluarga</div>` + act('anak', 'heart', '#bbf7d0', 'Punya anak', S().age < 20 || p.age < 20 ? 'Mulai umur 20' : tua ? 'Sudah terlalu tua' : p.ps.visi < 40 ? 'Butuh kesamaan rencana 40. Bicarakan masa depan dulu' : `Sekarang ${n} anak · biaya persalinan`, rp(b), S().age < 20 || p.age < 20 || tua || p.ps.visi < 40 || sudah('anak') || S().money < b || n >= 10), null, back('pas'));
+    KS.sheet('Rumah tangga', INTI.baris('Pekerjaan ' + esc(p.name), esc(p.job || 'Mengurus rumah')) + INTI.baris('Bantuan penghasilan', p.job ? rp(hrg(18e6)) + '/th' : '-') + `<div class="sec">Pembagian tugas rumah</div>` + D().tugas.map((x, i) => act('tugas|' + i, 'house', g.tugas === i ? '#fde68a' : '#fff', x[0] + (g.tugas === i ? ' (sekarang)' : ''), `Kemesraan ${x[2] >= 0 ? '+' : '−'}${Math.abs(x[2])}/th · bahagiaku ${x[1] >= 0 ? '+' : '−'}${Math.abs(x[1])}/th`, null, g.tugas === i)).join('') + `<div class="sec">Menambah keluarga</div>` + KS.item('hml', 'hub', 'bayi', '#fbcfe8', S().hamil && S().hamil.k ? `Kehamilan · trimester ${S().hamil.k.tr}` : 'Rencana keluarga', HML.larang() || (S().hamil.k ? 'Lanjutkan kegiatan trimester ini' : `Peluang ${HML.peluang('alami').n}% · persiapan, bayi tabung, bidan`)), null, back('pas'));
   };
 
   V.ank = () => {
     const g = G(), A = H.anak(), kc = A.filter(a => a.age < 18);
-    KS.sheet('Anak', (A.length ? A.map(a => nav('an:' + a.id, KS.av(a), '', a.name, `${a.age} tahun${a.job ? ' · ' + a.job : ''} · cerdas ${Math.round(a.ank.cer)} · mandiri ${Math.round(a.ank.man)}`, a.age < 18 ? `sisa ${INTI.sisa('as' + a.id, 4)}×` : a.rel + '%')).join('') : '<p class="story">Belum punya anak. Bisa lewat menu Rumah tangga setelah menikah, atau adopsi di tab Relasi.</p>') + (kc.length ? `<div class="sec">Anggaran tiap anak per tahun</div>` + D().biaya.map((b, i) => act('biaya|' + i, 'money', g.biaya === i ? '#fde68a' : '#fff', b[0] + (g.biaya === i ? ' (sekarang)' : ''), efT(b[2]), rp(hrg(b[1])), g.biaya === i)).join('') : ''), null, back('hub'));
+    KS.sheet('Anak', (A.length ? A.map(a => nav('an:' + a.id, KS.av(a), '', a.name, `${a.age} tahun${a.job ? ' · ' + a.job : ''} · cerdas ${Math.round(a.ank.cer)} · mandiri ${Math.round(a.ank.man)}`, a.age < 18 ? `sisa ${INTI.sisa('as' + a.id, 4)}×` : a.rel + '%')).join('') : '<p class="story">Belum punya anak. Setelah menikah, buka Rencana keluarga di tab Relasi. Adopsi juga ada di sana.</p>') + (kc.length ? `<div class="sec">Anggaran tiap anak per tahun</div>` + D().biaya.map((b, i) => act('biaya|' + i, 'money', g.biaya === i ? '#fde68a' : '#fff', b[0] + (g.biaya === i ? ' (sekarang)' : ''), efT(b[2]), rp(hrg(b[1])), g.biaya === i)).join('') : ''), null, back('hub'));
   };
   const NE = { cer: 'cerdas', man: 'mandiri', hap: 'bahagia', rel: 'hubungan' }, efT = e => Object.entries(e).map(([k, v]) => `${NE[k]} ${v > 0 ? '+' : '−'}${Math.abs(v)}`).join(' · ');
   V.an = id => {
@@ -207,10 +209,7 @@ window.HUB = (function () {
     },
     tugas(i) { G().tugas = +i; const p = H.pas(); KS.save(); KS.toast(D().tugas[+i][0]); if (p && +i === 2) p.rel = cl(p.rel - 2) },
     konsul() { const p = H.pas(); if (!p || sudah('konsul') || !INTI.bayar(hrg(3e6), 'Konseling pasangan', 'keluarga')) return; tandai('konsul'); p.ps.per = cl(p.ps.per + 12); p.ps.hgt = cl(p.ps.hgt + 12); p.ps.kon = null; res(KS.av(p), '#bbf7d0', `Konselor membantu kami mendengarkan satu sama lain. ${p.name} tersenyum lagi di perjalanan pulang.`) },
-    anak() {
-      const p = H.pas(), st = S(); if (!p || !nikah(p) || st.age < 20 || p.age < 20 || (st.age > 50 && st.cv.r < 2) || p.ps.visi < 40 || sudah('anak') || H.anak().length >= 10 || !INTI.bayar(hrg(15e6), 'Biaya persalinan', 'keluarga')) return; tandai('anak'); const ab = st.world === 'abadi', rt = (st.cv.r >= 1 || p.cul) ? KS.rollRoot(st.cv.root >= 4 ? 1 : 0) : null, c = KS.person('Anak', Math.random() < .5 ? 'm' : 'f', 0, Object.assign({ rel: 90, skin: Math.random() < .5 ? st.skin : p.skin, root: rt }, ab ? { imm: 1, cul: 1, robe: '#fde68a' } : {})); st.people.push(c); H.fix(); KS.fx({ hap: 15 }); p.ps.hgt = cl(p.ps.hgt + 5); KS.mem(c, 'Lahir ke dunia'); KS.setLast(() => H.v('an:' + c.id));
-      res(KS.av(c), '#bbf7d0', `${c.name} lahir dengan tangis paling keras di rumah sakit. ${p.name} dan aku menangis juga.${rt >= 4 ? ' Bayi ini memancarkan aura roh yang kuat.' : ''}`);
-    },
+    anak() { KS.open(() => HML.v('hub')) }, // pindah ke fitur/hamil.js
     biaya(i) { G().biaya = +i; KS.save(); KS.toast('Anggaran: ' + D().biaya[+i][0]) },
     asuh(id, k) {
       const a = O(id), x = D().asuh.find(z => z[0] === k); if (!a || !a.ank || a.age < x[2] || a.age > x[3] || a.age >= 18 || !INTI.sisa('as' + id, 4) || (x[4] && !INTI.bayar(hrg(x[4]), x[1], 'keluarga'))) return; INTI.kuota('as' + id, 4); a.ank.asuh = 1; const c = 'as2' + id + k, ul = S().done[c] = (S().done[c] || 0) + 1, f0 = ul > 1 ? .5 : 1;

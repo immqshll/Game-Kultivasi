@@ -1,0 +1,4 @@
+/* RENCANA KELUARGA: gambar teratai dan kartu nama bayi; dipakai kedua tampilan */
+.hmg{display:block;width:100%;height:auto;margin:4px 0 12px;border-radius:16px}
+.hmn{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;margin:12px 0;text-align:left}.hmn .pva{width:64px;height:64px;margin:0}.hmn label{display:block;margin:0 0 4px;font-size:14px;font-weight:700}.hmn input{min-height:46px;margin:0}.hmn small{display:block;min-height:19px;margin-top:3px;font-size:14px;color:var(--mut)}.hmn .btn{width:auto;min-height:46px;margin:0;padding:0 14px;font-size:15px}
+@media(max-width:359px){.hmn{grid-template-columns:48px minmax(0,1fr) auto}.hmn .pva{width:48px;height:48px}.hmn .btn{padding:0 10px}}

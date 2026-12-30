@@ -188,6 +188,14 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Pilihan disimpan per perangkat di `kehidupan-kultivasi-musik`; sakelar lama `kehidupan-kultivasi-snd` mematikan semuanya.
 - `gaya/rapi.css`: menu bawah, pemberitahuan singkat, panah tab, dan halaman Suara.
 
+## Rencana keluarga
+
+- `data/hamil.js`: peluang, persiapan, kegiatan trimester, tempat persalinan, dan nama bayi.
+- `fitur/hamil.js` (`HML`): rencana punya anak, bayi tabung, kehamilan tiga trimester, persalinan, dan bayi kembar.
+- Satu kehamilan selesai dalam satu tahun permainan. `HML.tahun()` melahirkan bayi yang belum lahir saat UMUR ditekan, termasuk di dalam lompat waktu.
+- Data di `S.hamil`; saudara kembar dicatat di `p.kbr`.
+- Percintaan hanya untuk 18 tahun ke atas. `HUB.fix()` mengubah pacar di bawah 18 dari simpanan lama menjadi teman.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.
