@@ -31,6 +31,7 @@ window.BLJ = (function () {
   B.isi = t => t === 'super' ? D().habis.map(x => x[0]) : t === 'dealer' ? D().dealer : t === 'properti' ? D().properti : t === 'mewah' ? D().barang.mewah.map(x => x[0]).concat(D().mewahBesar) : (D().barang[t] || []).map(x => x[0]);
   const bermerek = b => !!D().merek[b.t] && !D().mewahBesar.includes(b.id);
   const mrk = (b, m) => bermerek(b) ? D().merek[b.t][m] || D().merek[b.t][0] : ['Tanpa merek', 2, 1];
+  B.mutu = i => { const b = B.brg(i.id); return b ? Math.max(0, mrk(b, i.m)[1] - 1) : -1 }; // 0 biasa, 1 langka, 2 epik (untuk bingkai gaya baru)
   B.harga = (b, m) => bulat(b.harga * mrk(b, m)[2]);
   const kuat = q => q === 3 ? 2 : q === 2 ? 1.5 : 1;
   const teksEf = (ef, k) => Object.entries(ef).map(([e, v]) => `${D().namaEfek[e]} +${String(Math.round(v * k * 10) / 10).replace('.', ',')}`).join(', ');

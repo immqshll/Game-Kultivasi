@@ -113,3 +113,14 @@ html.baru body.abadi .wb i b{filter:brightness(1.4) saturate(.9)}
   .baru .hd{margin:0 -24px var(--s2);padding:20px 24px 8px}.baru .hd:before{display:none}.baru .tabs{margin:2px -24px 0;padding:4px 24px 6px;flex-basis:calc(100% + 48px);flex-wrap:wrap}
   .baru .card{max-width:440px}.baru .item:not([disabled]):hover{background:var(--isi)}.baru .nb:hover{background:var(--isi)}.baru .btn:not(:disabled):hover{filter:brightness(1.06)}
 }
+
+/* ---------- ikon, kelangkaan, dan pengganti emoji ---------- */
+.baru .als{fill-opacity:.7}html.baru body.abadi .als{fill-opacity:.24}
+.baru .item .ic svg{display:block;overflow:visible}
+html.baru body.abadi .wtitik .als{fill-opacity:.9}.baru .wtitik.kunci .als{fill-opacity:.5}
+.baru :is(.kz-row,.wb,.story) + .item{margin-top:10px}
+.baru .item:has(.lk) .ic{width:50px;height:50px}
+.baru .lk{display:inline-block;margin:1px 0;padding:1px 9px;border-radius:99px;font:800 var(--t1)/1.35 var(--f-teks);vertical-align:1px;white-space:nowrap}
+.baru .item .tx b{display:inline}
+.baru .lk0{background:#e0d8c6;color:#3a3226}.baru .lk1{background:#bfe0f7;color:#0c3350}.baru .lk2{background:#dccbf8;color:#36175e}.baru .lk3{background:#f5d68a;color:#4a3105}.baru .lk4{background:#a9efe7;color:#0b3a36}
+.baru .emo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .08em}.baru .emo:empty{display:none}.baru .emo svg{width:100%;height:100%;display:block}

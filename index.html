@@ -238,6 +238,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="data/navigasi.js"></script>
 <script src="fitur/navigasi.js"></script>
 <script src="fitur/gaya.js"></script>
+<script src="fitur/ikon.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -530,7 +531,7 @@ const ICO={
  fish:`<defs>${LG('a','#fed7aa','#ea580c',0)}</defs><path d="M66 50 L82 36 L80 64Z" fill="#ea580c" ${ST}/><path d="M44 37 Q50 28 58 38" fill="#f97316" ${ST} stroke-width="1.6"/><ellipse cx="46" cy="50" rx="24" ry="14" fill="url(#§a)" ${ST}/><path d="M40 39 Q47 47 41 60 M52 37 Q58 50 52 63" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><circle cx="30" cy="47" r="3" fill="#111"/><circle cx="31" cy="46" r="1" fill="#fff"/><circle cx="22" cy="38" r="2" fill="none" stroke="#38bdf8" stroke-width="1.4"/><circle cx="17" cy="30" r="3" fill="none" stroke="#38bdf8" stroke-width="1.4"/>`,
  cat:`<defs>${LG('a','#fed7aa','#ea580c')}</defs><path d="M30 46 L30 26 L44 38Z M70 46 L70 26 L56 38Z" fill="url(#§a)" ${ST}/><path d="M33 34 L33 30 L39 36Z M67 34 L67 30 L61 36Z" fill="#fda4af"/><ellipse cx="50" cy="56" rx="22" ry="19" fill="url(#§a)" ${ST}/><path d="M50 37 v6 M44 38 l1 5 M56 38 l-1 5" stroke="#9a3412" stroke-width="2"/><ellipse cx="41" cy="54" rx="3" ry="4" fill="#111"/><ellipse cx="59" cy="54" rx="3" ry="4" fill="#111"/><circle cx="42" cy="53" r="1" fill="#fff"/><circle cx="60" cy="53" r="1" fill="#fff"/><path d="M47 61 h6 l-3 3z" fill="#f472b6"/><path d="M50 64 q-3 4 -6 2 M50 64 q3 4 6 2 M28 60 h10 M28 64 l10 -2 M72 60 h-10 M72 64 l-10 -2" fill="none" stroke="#111" stroke-width="1.3"/>`
 };
-const ico=(k,bg='#fef3c7')=>{const u='i'+(UID++);return `<svg viewBox="0 0 100 100" width="100%" height="100%">${seal(bg,u)}${(ICO[k]||ICO.star).replace(/§/g,u)}</svg>`};
+const ico=(k,bg='#fef3c7')=>{if(GYA.on())return GYA.medali(k,bg);const u='i'+(UID++);return `<svg viewBox="0 0 100 100" width="100%" height="100%">${seal(bg,u)}${(ICO[k]||ICO.star).replace(/§/g,u)}</svg>`};
 
 /* ---------- inti ---------- */
 const person=(type,g,age,extra={})=>({id:Math.random().toString(36).slice(2,9),type,g,age,name:ch(NM[g]),skin:R(0,3),hair:R(0,3),rel:R(55,85),alive:true,loo:R(20,95),tr:ch(TRAITS),...extra});
@@ -1055,7 +1056,7 @@ const SEKALI={escape:'esc',dateFind:'date',disciple:'disc',freelance:'free',msRe
 const DOSP={time:'t',deep:'d',joke:'j',comp:'c',advice:'a',hug:'h',talk:'k',lend:'l',money:'m',teach:'teach',kid:'kid'};
 function habis(a,i){if(!S||!S.done)return'';if(SEKALI[a]&&S.done[SEKALI[a]])return'Sudah tahun ini';if(a==='dosp'){const [id,k]=String(i).split('|');if(S.done[(k.startsWith('out:')?'o':DOSP[k]||'-')+id])return'Sudah tahun ini';if(S.jail&&/^(time|out:|hug|gift:|teach|bring|inw)/.test(k))return'Tidak bisa dari penjara'}return''}
 const item=(a,i,ic,bg,t,s,r,dis,hl)=>{const x=habis(a,i);return tombol(a,i,ic,bg,t,x||s,r,dis||!!x,hl&&!x)};
-const tombol=(a,i,ic,bg,t,s,r,dis,hl)=>`<button class="item${hl?' hl':''}" data-a="${a}" data-i="${i??''}" ${dis?'disabled':''}><span class="ic">${ic.startsWith('<')?ic:ico(ic,bg)}</span><span class="tx"><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span>${r!=null&&r!==''?`<span class="r">${esc(r)}</span>`:''}</button>`;
+const tombol=(a,i,ic,bg,t,s,r,dis,hl)=>{const x=GYA.on()&&GYA.rupa(a,i);return `<button class="item${hl?' hl':''}" data-a="${a}" data-i="${i??''}" ${dis?'disabled':''}><span class="ic">${x?x[0]:ic.startsWith('<')?ic:ico(ic,bg)}</span><span class="tx"><b>${esc(t)}</b>${x?GYA.label(x[1]):''}${s?`<small>${esc(s)}</small>`:''}</span>${r!=null&&r!==''?`<span class="r">${esc(r)}</span>`:''}</button>`};
 const meOut=()=>{const a=appAge();if(S.jail)return 'jail';if(abd())return 'imm';if(cv().r>=1)return 'robe';if(a<3)return 'baby';const e=S.edu.cur;if(e>=1&&e<=3)return ['','sd','smp','sma'][e];if(e>=4)return 'uni';if(S.job)return 'work';return a>=60?'old':'casual'};
 const meAv=()=>av({g:S.g,age:appAge(),skin:S.skin,hair:S.hair,hap:S.hap,sd:S.hs??0,out:meOut(),robe:cv().r>=1?(sect()?sect().c:abd()?'#fde68a':'#f5f5f4'):null,mk:cv().r>=3?REALM[cv().r].c:null},pwc());
 
