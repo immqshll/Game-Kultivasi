@@ -29,7 +29,8 @@
     return { aku, h, f, a, tua, bayi, anak, out, kul, gaya, rb: rb0, sk: KULIT[p.skin || 0] || KULIT[0], r, abadi, jb };
   };
   M.nRambut = () => S().cv.r >= 1 && KS.umurTampak() >= 13 ? 4 : S().g === 'f' ? 9 : 8; // banyaknya gaya rambut yang bisa dipilih pemain
-  M.rasa = (p, c) => { if (p.ang) return 'marah'; if (c.aku) { const h = p.hap == null ? 60 : p.hap; return h >= 75 ? 'senang' : h >= 50 ? 'senyum' : h >= 35 ? 'datar' : h >= 18 ? 'sedih' : 'nangis' } if (p.hurt) return 'marah'; if (p.rel == null) return 'senyum'; return p.rel >= 80 ? 'senang' : p.rel >= 50 ? 'senyum' : p.rel >= 32 ? 'datar' : p.rel >= 18 ? 'sedih' : 'marah' };
+  M.raut = null; // raut wajah pemain saat bertarung (diatur fitur/layar.js)
+  M.rasa = (p, c) => { if (c.aku && M.raut) return M.raut; if (p.ang) return 'marah'; if (c.aku) { const h = p.hap == null ? 60 : p.hap; return h >= 75 ? 'senang' : h >= 50 ? 'senyum' : h >= 35 ? 'datar' : h >= 18 ? 'sedih' : 'nangis' } if (p.hurt) return 'marah'; if (p.rel == null) return 'senyum'; return p.rel >= 80 ? 'senang' : p.rel >= 50 ? 'senyum' : p.rel >= 32 ? 'datar' : p.rel >= 18 ? 'sedih' : 'marah' };
 
   /* ---------- rambut: [belakang, depan]; kepala berpusat di x 50, puncak y 21 ---------- */
   const rambut = (g, w, c) => {

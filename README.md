@@ -158,6 +158,7 @@ Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap
 - `fitur/ikon.js`: 44 ikon menu, ikon barang, bingkai kelangkaan, dan pengganti emoji. Barang dikenali dari aksi tombolnya di `GYA.rupa`.
 - `fitur/karakter.js`: potret pemain dan orang lain (ekspresi, rambut, seragam, jubah menurut ranah) dan rupa musuh.
 - `fitur/latar.js`: pemandangan 8 negara, 7 sekte, 5 kediaman abadi, wilayah, peta, menara, Dunia Kecil, dan warna aksen tiap tempat (`--wilayah`).
+- `fitur/layar.js` dan `gaya/layar.css`: arena pertarungan, tas berbentuk kisi, profil, layar pembuka, dan layar kelahiran.
 - `fitur/gaya.js`: ikon satu keluarga, pemandangan berlapis, sakelar tampilan dan animasi.
 
 - [x] Layar contoh: layar utama
@@ -165,5 +166,5 @@ Tampilan baru dinyalakan lewat Menu → Tampilan. Tanpa itu, tampilan lama tetap
 - [x] Ikon dan bingkai kelangkaan
 - [x] Karakter
 - [x] Latar wilayah dan peta
-- [ ] Layar khusus
+- [x] Layar khusus
 - [ ] Animasi

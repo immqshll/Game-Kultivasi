@@ -155,6 +155,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 </style>
 <link rel="stylesheet" href="gaya/tema.css">
 <link rel="stylesheet" href="gaya/menu.css">
+<link rel="stylesheet" href="gaya/layar.css">
 </head>
 <body>
 <div id="app">
@@ -241,6 +242,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/ikon.js"></script>
 <script src="fitur/karakter.js"></script>
 <script src="fitur/latar.js"></script>
+<script src="fitur/layar.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -1592,7 +1594,7 @@ const SUB={
  secret:()=>RHS.v('hub'),
  legend:()=>sheet('Tantangan Legenda',`<p class="sub">40 energi · tempurku ${big(cp())} · energi ${S.cheat.nrg?'∞':cv().en}</p>`+LEG.map((l,i)=>{const e=base(l[1])*1.5,d=cv().legends.includes(i);if(abd()!==(i>=6))return '';return item('legend',i,'crown',d?'#bbf7d0':'#fecaca',l[0],d?'Sudah ditaklukkan':`Kekuatan ${big(e)} · menang sekitar ${TRG.peluang(l[0],e)}%`,'',d||S.age<14)}).join(''),null,SUB.main),
  alch:()=>KDM.v('r:tun'),
- inv:()=>{const c=cv();let h=`<div class="sec">Pil</div>`+(Object.entries(c.pills).filter(([k,n])=>n>0).map(([k,n])=>item('pillUse',k,'pill','#fecaca',PILL[k].n,PILL[k].d,'×'+n)).join('')||'<p class="sub">Belum punya pil.</p>');
+ inv:()=>{if(GYA.on()&&!NAV.panen)return GYA.tas(SUB.main);const c=cv();let h=`<div class="sec">Pil</div>`+(Object.entries(c.pills).filter(([k,n])=>n>0).map(([k,n])=>item('pillUse',k,'pill','#fecaca',PILL[k].n,PILL[k].d,'×'+n)).join('')||'<p class="sub">Belum punya pil.</p>');
    h+=`<div class="sec">Kitab</div>`+(c.techs.map(k=>{const t=TECH[k],m=t.el&&c.els.includes(t.el);return `<p class="sub">${esc(t.n)} (${t.g}) · kecepatan +${Math.round(t.q*(m?150:100))}% · tempur +${Math.round(t.cp*100)}%${m?' · cocok dengan akarku':''}</p>`}).join('')||'<p class="sub">Belum punya kitab.</p>');
    h+=`<div class="sec">Pusaka · ketuk untuk menempa</div>`+(c.arts.map(i=>{const lv=c.alv[i]||0;return item('forge',i,'sword','#e2e8f0',`${ARTS[i][0]}${lv?' +'+lv:''}`,`Tempur +${Math.round(ARTS[i][1]*(1+.25*lv)*100)}% · tempa: ${bs(Math.round(ARTS[i][2]*.3*(lv+1)))}, 10 energi`,lv>=9?'Sempurna':'Tempa',lv>=9)}).join('')||'<p class="sub">Belum punya pusaka.</p>');
    h+=`<div class="sec">Binatang roh</div>`+item('bnt','hub','beast','#fed7aa','Binatang roh',c.beast?`${c.beast.n} ikut bertarung`:'Kandang & telur');
@@ -1665,7 +1667,7 @@ function creator(){
     q('[data-f]').forEach(b=>b.onclick=()=>{fam=+b.dataset.f;tog('[data-f]',b)});
     q('[data-r]').forEach(b=>b.onclick=()=>{rt=b.dataset.r;tog('[data-r]',b);ov.querySelector('#tiers').hidden=rt!=='pilih'});
     q('[data-t]').forEach(b=>b.onclick=()=>{tier=+b.dataset.t;tog('[data-t]',b)});
-    ov.querySelector('#go').onclick=()=>{close(ov);Q=[];lastSheet=null;newLife({g,fam,name:ov.querySelector('#cn').value.trim(),sur:ov.querySelector('#cs').value.trim(),root:rt==='pilih'?tier:null});let seen=1;try{seen=localStorage.getItem(HELPK);localStorage.setItem(HELPK,'1')}catch(e){}if(!seen)helpSheet()};
+    ov.querySelector('#go').onclick=()=>{close(ov);Q=[];lastSheet=null;newLife({g,fam,name:ov.querySelector('#cn').value.trim(),sur:ov.querySelector('#cs').value.trim(),root:rt==='pilih'?tier:null});let seen=1;try{seen=localStorage.getItem(HELPK);localStorage.setItem(HELPK,'1')}catch(e){}if(!seen)helpSheet()};if(GYA.on())GYA.lahir(ov);
   },!(S&&S.alive));
 }
 
@@ -1758,7 +1760,7 @@ function cheatSheet(){
   sheet('Cheat',h,ov=>{const inp=ov.querySelector('#cc');const go=()=>{const c=inp.value.trim().toUpperCase().replace(/\s+/g,'');const x=CHEATS[c];if(!x){toast('Kode tidak dikenal');return}x[1]();S.cheat.used=true;save();render();toast('Cheat aktif: '+x[0]);inp.value='';ov.querySelector('#cst').textContent=cheatStatus()};ov.querySelector('#ccgo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}});
 }
 function achSheet(){const n=ACH.filter(a=>ACH0[a[0]]).length;sheet('Pencapaian',`<p class="sub">${n} dari ${ACH.length} terbuka · tersimpan lintas kehidupan</p><div class="achbar"><i style="width:${n/ACH.length*100}%"></i></div><div class="ach">${ACH.slice().sort((a,b)=>(ACH0[b[0]]?1:0)-(ACH0[a[0]]?1:0)).map(a=>`<div class="${ACH0[a[0]]?'':'no'}">${esc(a[1])}</div>`).join('')}</div>`)}
-function profSheet(){scanBio();const c=cv(),E=S.edu;sheet('Profil',`<div style="width:120px;height:120px;margin:0 auto">${meAv()}</div><div class="grid2">
+function profSheet(){scanBio();const c=cv(),E=S.edu;sheet('Profil',`${GYA.on()&&!NAV.panen?GYA.profil():`<div style="width:120px;height:120px;margin:0 auto">${meAv()}</div>`}<div class="grid2">
  <div>Umur<b>${S.age}</b></div><div>Tampak<b>${appAge()}</b></div><div>Generasi<b>${S.gen}</b></div><div>Keluarga<b>${['Miskin','Sederhana','Kaya','Klan'][S.fam]}</b></div>
  <div>Pendidikan<b>${EDU[E.lv]}</b></div><div>Pekerjaan<b>${S.job?esc(S.job.n):'-'}</b></div><div>Uang<b>${rp(S.money)}</b></div><div>Investasi<b>${rp(S.inv)}</b></div>
  <div>Aset<b>${S.assets.length}</b></div><div>Catatan kriminal<b>${S.record}</b></div><div>Penyakit<b>${S.ill?esc(S.ill):'-'}</b></div><div>Peliharaan<b>${S.pet?esc(S.pet):'-'}</b></div>
@@ -1786,7 +1788,7 @@ $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHT
 window.KS={get S(){return S},SECTS,fight,menu,HAIR,SKIN,ROOT,umurTampak:()=>appAge(),cvSheet,autoB,daoLv,meAv,foe,checkDeath,daoTambah,SECRET,BEAST,spend,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
-if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen()}else creator();
+if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen();else if(GYA.on())GYA.pembuka()}else creator();
 }
 </script>
 </body>

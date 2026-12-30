@@ -11,12 +11,14 @@
 
   /* ---------- warna aksen: cukup gelap untuk teks putih ---------- */
   const NEG = ['#2f7a4c', '#3f7a34', '#a84a68', '#8a6424', '#a04a2c', '#4c6a34', '#9a6420', '#33689a'], SK = ['#2f5fb0', '#2f7a48', '#5a6a94', '#94681c', '#8a2430', '#a0601c', '#8a6a1c'], WL = { mount: '#2c6a58', jail: '#5a5468', sky: '#5b4fa8', kota: '#9c5a24', pedang: '#4a6288', hutan: '#24744c', laut: '#2a5cb0', reruntuhan: '#9c5434', jurang: '#6a3cae', rumah: '#2f7478', istana: '#8c6818' };
-  const iSk = () => { const k = KS.sect(); return S().ms || !k ? -1 : KS.SECTS.findIndex(x => x.n === k.n) };
-  M.aksen = t => t === 'village' || t === 'city' ? NEG[S().country] || NEG[0] : t === 'sect' ? iSk() < 0 ? '#7a4a8c' : SK[iSk()] : WL[t] || WL.mount;
+  let paksa = null; const neg = () => paksa ? paksa.c : S().country, sms = () => paksa ? null : S().ms;
+  M.pura = (o, f) => { paksa = o; try { return f() } finally { paksa = null } }; // menggambar negara atau sekte tertentu tanpa data hidup
+  const iSk = () => { if (paksa) return paksa.s; const k = KS.sect(); return S().ms || !k ? -1 : KS.SECTS.findIndex(x => x.n === k.n) };
+  M.aksen = t => t === 'village' || t === 'city' ? NEG[neg()] || NEG[0] : t === 'sect' ? iSk() < 0 ? '#7a4a8c' : SK[iSk()] : WL[t] || WL.mount;
   M.langitSendiri = t => t === 'sect' && (iSk() === 2 || iSk() === 4); // sekte yang sudah punya bulan sendiri
   // warna tanah menurut negara dan sekte
   const TV = ['#3f8250', '#4d8438', '#5a7f5e', '#6f7a3c', '#a5813a', '#54803c', '#c0924e', '#4a8a6a'], TK = ['#3f7a78', '#437a68', '#55708c', '#5f7286', '#4c6c88', '#54745c', '#b08a58', '#4a7c94'], TS = ['#3f6f96', '#3f8a5a', '#5f7196', '#8a7038', '#5a3040', '#7a5a34', '#6a5a9a'];
-  M.tanah = t => t === 'village' ? TV[S().country] : t === 'city' ? TK[S().country] : t === 'sect' ? TS[iSk()] || TN.sect : TN[t];
+  M.tanah = t => t === 'village' ? TV[neg()] : t === 'city' ? TK[neg()] : t === 'sect' ? TS[iSk()] || TN.sect : TN[t];
 
   /* ---------- benda ---------- */
   const palem = (x, y, s, c, b) => di(x, y, s, G('M0 0Q-4-26 4-50', b, 5) + P('M4-50Q-14-66-28-50Q-12-54 4-50Q-20-46-24-32Q-10-44 4-50Q6-68 26-66Q14-60 4-50Q24-54 32-38Q18-48 4-50Q16-40 14-28Q6-38 4-50z', c)), bulat = (x, y, s, c, b) => di(x, y, s, G('M0 0V-16', b, 4) + `<circle cy="-28" r="16" fill="${c}"/><circle cx="-10" cy="-20" r="10" fill="${c}"/><circle cx="11" cy="-20" r="10" fill="${c}"/><circle cx="-5" cy="-33" r="7" fill="#ffffff30"/>`);
@@ -28,7 +30,7 @@
 
   /* ---------- desa dan kota tiap negara ---------- */
   const desa = w => {
-    const { n, m, d, L, mlm } = w, c = S().country, at = z => mlm ? mix(z, '#1b2350', .42) : z, dd = mix(n, '#0d1420', .3), dt = mlm ? '#ffd98a' : mix('#6b4f36', L[2], .25), dg = at('#f6e8cc'), bt = at('#6b4a30'), tn = P(`M-20 380V250Q80 224 190 246T380 256T500 240V380z`, n), kb = kabut(218, .5, L[3]), pd = mix(m, L[2], .25), pt = mix('#ffffff', L[1], .18);
+    const { n, m, d, L, mlm } = w, c = neg(), at = z => mlm ? mix(z, '#1b2350', .42) : z, dd = mix(n, '#0d1420', .3), dt = mlm ? '#ffd98a' : mix('#6b4f36', L[2], .25), dg = at('#f6e8cc'), bt = at('#6b4a30'), tn = P(`M-20 380V250Q80 224 190 246T380 256T500 240V380z`, n), kb = kabut(218, .5, L[3]), pd = mix(m, L[2], .25), pt = mix('#ffffff', L[1], .18);
     switch (c) {
       case 1: return P(baris(206, 40, 53), pd) + kb + [0, 1, 2, 3].map(i => P(`M-20 ${236 + i * 14}Q60 ${206 + i * 15} 160 ${230 + i * 13}T340 ${232 + i * 13}T520 ${236 + i * 13}V380H-20z`, mix(n, i % 2 ? '#0d1420' : L[2], .1 + i * .03))).join('') + [0, 1, 2].map(i => G(`M-10 ${240 + i * 15}Q66 ${212 + i * 15} 160 ${234 + i * 14}T330 ${238 + i * 13}T520 ${240 + i * 13}`, mix(n, '#ffffff', .2), 3, ' stroke-dasharray="7 6"')).join('') + [[70, 262, .92], [150, 256, .72], [250, 264, .8]].map(([x, y, s]) => di(x, y, s, G('M-18 0V-12M18 0V-12M0 0V-12', bt, 5)) + rumah(x, y - 11 * s, s, at('#e8c998'), at('#8a3f2a'), dt)).join('') + palem(24, 270, 1.1, dd, bt) + palem(204, 256, .8, dd, bt) + palem(302, 272, 1, dd, bt);
       case 2: return salju(176, 262, 210, 170, m, mix(m, '#0d1420', .16), pt) + kb + tn + rumah(66, 262, 1, dg, at('#5f5a56'), dt) + rumah(252, 260, .72, dg, at('#5f5a56'), dt) + di(158, 280, .92, G('M-20 0V-46M20 0V-46', at('#c8453c'), 6) + P('M-34-50Q0-44 34-50L31-42Q0-36-31-42z', at('#c8453c')) + G('M-24-32H24', at('#c8453c'), 5)) + [[20, 262, 1], [112, 258, .74], [206, 258, .7], [304, 266, .95]].map(([x, y, s]) => bulat(x, y, s, at('#f0a9bd'), bt)).join('');
@@ -41,7 +43,7 @@
     }
   };
   const kota = w => {
-    const { n, m, d, L, mlm } = w, c = S().country, at = z => mlm ? mix(z, '#1b2350', .42) : z, dd = mix(n, '#0d1420', .3), dt = mlm ? '#ffd98a' : mix('#fff6dc', m, .35), jh = mix(m, L[2], .5), dk = mix(n, L[2], .2), pt = mix('#ffffff', L[1], .18), bt = at('#5b3f2c');
+    const { n, m, d, L, mlm } = w, c = neg(), at = z => mlm ? mix(z, '#1b2350', .42) : z, dd = mix(n, '#0d1420', .3), dt = mlm ? '#ffd98a' : mix('#fff6dc', m, .35), jh = mix(m, L[2], .5), dk = mix(n, L[2], .2), pt = mix('#ffffff', L[1], .18), bt = at('#5b3f2c');
     const G2 = (x, h, l, k, z) => P(`M${x} 270V${270 - h}q0-5 5-5h${l - 10}q5 0 5 5V270z`, k) + P(`M${x + l * .62} 270V${265 - h}h${l * .38 - 5}q5 0 5 5V270z`, '#0000001c') + (z ? Array.from({ length: Math.floor((h - 8) / 15) }, (_, i) => [0, 1, 2].map(j => (i * 7 + j * 5 + x) % 4 ? `<rect x="${(x + 6 + j * (l - 12) / 3).toFixed(1)}" y="${276 - h + i * 15}" width="${((l - 12) / 3 - 4).toFixed(1)}" height="7" rx="1.5" fill="${dt}" opacity="${mlm ? .95 : .55}"/>` : '').join('')).join('') : '');
     const jauh = [[-10, 78, 40], [36, 104, 34], [78, 70, 40], [262, 84, 42], [306, 112, 36], [350, 78, 44], [400, 104, 40], [446, 74, 44]].map(b => G2(...b, jh)).join(''), dekat = [[2, 62, 44], [50, 88, 40], [94, 50, 42], [218, 54, 40], [262, 82, 40], [306, 48, 46], [358, 70, 42], [404, 52, 48]].map(b => G2(...b, dk, 1)).join('');
     const E = {
@@ -71,7 +73,7 @@
       case 4: return `<circle cx="116" cy="116" r="42" fill="#d9404a" opacity=".85"/><circle cx="116" cy="116" r="54" fill="#d9404a" opacity=".2"/>` + [[24, 90], [92, 130], [170, 170], [250, 140], [318, 96], [404, 130]].map(([x, h], k) => P(`M${x - 34} 300L${x - 8} ${280 - h * .6}L${x} ${290 - h}L${x + 10} ${286 - h * .7}L${x + 36} 300z`, mix(k % 2 ? '#3a2036' : '#4a2a40', L[2], .12))).join('') + kabut(222, .5, mix('#e07a78', L[3], .4)) + tn + tiga('#7a1f2c', at('#5a4652')) + [70, 100, 156, 184, 246, 268].map((x, k) => `<circle class="tw" style="animation-delay:-${k * .4}s" cx="${x}" cy="${k > 1 && k < 4 ? 196 : 228}" r="3" fill="#ff7a5a"/>`).join('') + P('M140 206h60q4 34 14 60q14 30 26 52H98q14-30 26-52q12-28 16-60z', mix('#8a2a34', n, .2)) + [[34, 278], [286, 280], [60, 284]].map(([x, y], k) => G(`M${x} ${y}V${y - 34}M${x} ${y - 20}l-13-13M${x} ${y - 26}l12-15M${x - 8} ${y - 28}l-2-10`, '#241420', 4)).join('');
       case 5: return gn + naga(at('#c9832e'), at('#f0c868'), at('#fbe3a0')) + kb + tn + pagoda(170, 214, .96, dg, at('#a8562a'), dt) + pagoda(80, 244, .56, dg, at('#a8562a'), dt) + pagoda(262, 246, .52, dg, at('#a8562a'), dt) + tg + [130, 214].map(x => di(x, 266, 1, P('M-6 0V-46H6V0z', at('#c9b089')) + P('M-10-46h20v-6h-20z', at('#a88a5a')) + `<circle cy="-60" r="7" fill="${at('#e8923a')}"/>`)).join('') + pn;
       case 6: return pulau(170, 212, 1.15, mix(m, '#1a1430', .42), mix(m, '#1a1430', .2), mix('#7fb0a8', L[1], .25)) + tiga('#d79a22', at('#fff4d8')) + mega(60, 270, 1.3, '#ffffff', .9) + mega(290, 276, 1.4, '#ffffff', .85) + P(baris(304, 14, 31), n);
-      default: { const k = at('#8a4a9c'); return gn + kb + tn + tiga(S().ms ? '#7a4a8c' : '#a8622f') + tg + [118, 222, 40, 292].map((x, j) => di(x, 268 + j * 3, 1, G('M0 0V-54', at('#5b3a2a'), 3.4) + `<g class="kb">${P('M1-54Q14-58 26-50V-26Q14-32 1-28z', k)}<circle cx="12" cy="-41" r="5" fill="#f0c868"/></g>`)).join('') + pn }
+      default: { const k = at('#8a4a9c'); return gn + kb + tn + tiga(sms() ? '#7a4a8c' : '#a8622f') + tg + [118, 222, 40, 292].map((x, j) => di(x, 268 + j * 3, 1, G('M0 0V-54', at('#5b3a2a'), 3.4) + `<g class="kb">${P('M1-54Q14-58 26-50V-26Q14-32 1-28z', k)}<circle cx="12" cy="-41" r="5" fill="#f0c868"/></g>`)).join('') + pn }
     }
   };
 
