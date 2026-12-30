@@ -163,6 +163,14 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - `fitur/kejadian.js` (`KJD`): memilih paling banyak satu kejadian acak per tahun. Kejadian wajib dan kejadian dari pilihan pemain masuk antrean `Q` langsung.
 - Data di `S.kej`: `r` = {id: [umur terakhir, jumlah]}, `tolak` = penolakan panggilan Kaisar Langit.
 
+## Lompat waktu
+
+- `data/lompat.js`: pilihan tahun, kegiatan, batas berhenti, dan bobot peristiwa.
+- `fitur/lompat.js` (`LMP`): pilihan waktu, perkiraan, dan ringkasan. Tiap tahun tetap dihitung `ageUp({lompat:1, qi})`; hanya simpan dan gambar yang ditunda sampai selesai.
+- `KS.coba(f)` menjalankan f di salinan kehidupan untuk membuat perkiraan tanpa mengubah data asli.
+- `INTI.sunyi` diulang tiap 10 tahun, jadi restu, wibawa, dan hubungan turun sekali tiap 10 tahun dan tidak di bawah batas `lantai`.
+- Data di `S.lompat`: kegiatan dan lama lompatan terakhir.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

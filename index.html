@@ -154,6 +154,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 @media(prefers-reduced-motion:reduce){.sorot{animation:none}}
 </style>
 <link rel="stylesheet" href="gaya/terobosan.css">
+<link rel="stylesheet" href="gaya/lompat.css">
 <link rel="stylesheet" href="gaya/tema.css">
 <link rel="stylesheet" href="gaya/menu.css">
 <link rel="stylesheet" href="gaya/layar.css">
@@ -182,6 +183,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
   <button class="nb" data-tab="karier"><svg viewBox="0 0 40 40"><rect x="6" y="13" width="28" height="20" rx="3" fill="#c0392b" stroke="#111" stroke-width="2.5"/><path d="M15 13v-4h10v4" fill="none" stroke="#111" stroke-width="2.5"/></svg>Karier</button>
   <button class="nb" data-tab="aset"><svg viewBox="0 0 40 40"><path d="M6 19 20 7l14 12v14H6z" fill="#d4a017" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><rect x="16" y="22" width="8" height="11" fill="#0f8a6b" stroke="#111" stroke-width="2"/></svg>Aset</button>
   <button class="age" id="ageBtn"><span>+</span>UMUR</button>
+  <button class="lmpb" id="lmpBtn" aria-label="Pilihan lompat waktu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l8 7-8 7zM12.5 5l8 7-8 7z" fill="currentColor"/></svg></button>
   <button class="nb" data-tab="relasi"><svg viewBox="0 0 40 40"><path d="M20 34S5 25 5 15a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 10-15 19-15 19z" fill="#c0392b" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>Relasi</button>
   <button class="nb" data-tab="aktivitas"><svg viewBox="0 0 40 40"><polygon points="20,4 24.5,15 36,15.5 27,23 30,35 20,28 10,35 13,23 4,15.5 15.5,15" fill="#d4a017" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>Aktivitas</button>
 </div></nav>
@@ -225,6 +227,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="data/tarung.js"></script>
 <script src="data/terobosan.js"></script>
 <script src="data/kejadian.js"></script>
+<script src="data/lompat.js"></script>
 <script src="fitur/tarung.js"></script>
 <script src="data/rahasia.js"></script>
 <script src="fitur/rahasia.js"></script>
@@ -250,6 +253,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/gerak.js"></script>
 <script src="fitur/terobosan.js"></script>
 <script src="fitur/kejadian.js"></script>
+<script src="fitur/lompat.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -379,7 +383,8 @@ const SHOP=[['Sepeda Motor',25e6,3,'motor'],['Mobil Keluarga',350e6,6,'car'],['M
 const ILL=['diabetes','asma','hipertensi','penyakit jantung','tifus kronis','radang sendi'];
 
 let S=null,lastSheet=null,Q=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let TUNDA=false; // lompat waktu menunda simpan sampai selesai
+const save=()=>{if(TUNDA)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
 let ACH0={};try{ACH0=JSON.parse(localStorage.getItem(AKEY))||{}}catch(e){}
 
@@ -569,7 +574,7 @@ function newLife(o){
 }
 /* Penyesuaian sekali untuk save lama: batu roh dihitung ulang supaya daya belinya tetap sama dengan harga baru. */
 function ekoBaru(){if(S.eko===2)return;S.eko=2;const c=S.cv,n=c.stones||0;if(n<=5e4)return;const u=n/base(L());c.stones=Math.round(Math.min(1e9,Math.max(5e4,u*hasil(L()))));if(c.stones!==n&&S.log.length)S.log[S.log.length-1].t.push(`Harga di dunia kultivasi kini lebih murah. Batu rohku dihitung ulang: ${big(n)} menjadi ${big(c.stones)}, daya belinya tetap.`)}
-function norm(){const d={world:'fana',sk:{music:0,write:0,game:0},biz:null,pol:null,post:null,caves:[],disc:[],ms:null,lad:21,lad2:21,rival:null,club:null,grade:0,country:0};for(const k in d)if(S[k]===undefined)S[k]=d[k];if(!S.cv.alv)S.cv.alv={};if(S.cv.form==null){S.cv.form=0;S.cv.fxp=0}if(S.cv.body==null){S.cv.body=0;S.cv.bxp=0}if(!S.cv.dao)S.cv.dao={k:null,lv:0,xp:0};if(!S.cv.tal)S.cv.tal={petir:0,perisai:0,kabur:0};if(!S.st)S.st={win:0,lose:0,flee:0,brk:0};if(!S.kej)S.kej={r:{},tolak:0};if(!Array.isArray(S.cv.fs))S.cv.fs=[];if(S.cv.ptr==null)S.cv.ptr=0;if(!S.bio)S.bio=[];if(S.bioP==null)S.bioP=0;S.people.forEach(p=>{if(!p.tr)p.tr=ch(TRAITS)});ekoBaru();MODS.forEach(m=>m.norm&&m.norm(S))}
+function norm(){const d={world:'fana',sk:{music:0,write:0,game:0},biz:null,pol:null,post:null,caves:[],disc:[],ms:null,lad:21,lad2:21,rival:null,club:null,grade:0,country:0};for(const k in d)if(S[k]===undefined)S[k]=d[k];if(!S.cv.alv)S.cv.alv={};if(S.cv.form==null){S.cv.form=0;S.cv.fxp=0}if(S.cv.body==null){S.cv.body=0;S.cv.bxp=0}if(!S.cv.dao)S.cv.dao={k:null,lv:0,xp:0};if(!S.cv.tal)S.cv.tal={petir:0,perisai:0,kabur:0};if(!S.st)S.st={win:0,lose:0,flee:0,brk:0};if(!S.kej)S.kej={r:{},tolak:0};if(!S.lompat)S.lompat={keg:'kult',n:10};if(!Array.isArray(S.cv.fs))S.cv.fs=[];if(S.cv.ptr==null)S.cv.ptr=0;if(!S.bio)S.bio=[];if(S.bioP==null)S.bioP=0;S.people.forEach(p=>{if(!p.tr)p.tr=ch(TRAITS)});ekoBaru();MODS.forEach(m=>m.norm&&m.norm(S))}
 const abd=()=>S.world==='abadi';
 const AUTOK='kehidupan-kultivasi-auto',SNDK='kehidupan-kultivasi-snd';
 const sndOn=()=>{try{return localStorage.getItem(SNDK)!=='0'}catch(e){return true}};
@@ -761,7 +766,8 @@ const partner=()=>S.people.find(p=>p.alive&&(p.type==='Pacar'||p.type==='Suami'|
 const spouse=()=>S.people.find(p=>p.alive&&(p.type==='Suami'||p.type==='Istri'));
 const fx=o=>{for(const k in o){if(k==='money')S.money+=o[k];else if(k==='stones')cv().stones=Math.max(0,cv().stones+o[k]);else S[k]=cl(S[k]+o[k])}};
 
-function ageUp(quiet){
+function ageUp(quiet){ // quiet: true = menutup diri, {lompat:1,qi} = satu tahun di dalam lompat waktu
+  const lp=!!(quiet&&quiet.lompat);
   if(!S||!S.alive)return;
   if(S.snap){const pv=cur(),n=snap(),d={};for(const k in n){const v=n[k]-S.snap[k];if(v)d[k]=v}pv.d=d}S.snap=snap();
   S.age++;S.done={};const L0=cur(),c=cv(),E=S.edu,t=L0.t;
@@ -803,16 +809,16 @@ function ageUp(quiet){
   if(S.age<20)S.hea=cl(S.hea+R(0,2));
   if(window.SHT){}else if(S.ill){S.hea=cl(S.hea-R(3,8));t.push(`Penyakit ${S.ill} terus menggerogoti tubuhku.`)}
   else if(S.age>40&&c.r<2&&P(.04)){S.ill=ch(ILL);t.push(`Dokter mendiagnosis aku menderita ${S.ill}.`)}
-  S.people.forEach(p=>{if(!p.alive)return;if(!p.inw)p.age++;p.rel=cl(p.rel-R(0,['Ayah','Ibu','Anak','Kakak','Adik'].includes(p.type)?2:4));
-    if(p.type==='Pacar'&&p.rel<15&&P(.5)){p.alive=false;p.gone=1;t.push(`${p.name} memutuskanku.`);fx({hap:-15});return}
+  S.people.forEach(p=>{if(!p.alive)return;if(!p.inw)p.age++;if(!lp||INTI.sunyi===1)p.rel=cl(p.rel-R(0,['Ayah','Ibu','Anak','Kakak','Adik'].includes(p.type)?2:4));
+    if(p.type==='Pacar'&&p.rel<15&&!lp&&P(.5)){p.alive=false;p.gone=1;t.push(`${p.name} memutuskanku.`);fx({hap:-15});return}
     const old=p.cul?p.age-150:p.age;const dz=old>70?(old-70)*.025:old>50?.006:.001;
     if(!p.imm&&!p.inw&&P(dz*(p.cek===S.age-1?.6:1))){p.alive=false;t.push(`${p.type}ku, ${p.name}, meninggal dunia di usia ${p.age}.`);fx({hap:-20});
       if((p.type==='Ayah'||p.type==='Ibu')&&S.age>=18){const w=p.money||R(10,300)*1e6;S.money+=w;t.push(`Aku menerima warisan ${rp(w)}.`)}}});
   if(c.root===null&&S.age===6)Q.push(evRoot());
   else if(c.root>0&&c.r===0&&S.age>=6&&beginCult())t.push('Aku mulai berkultivasi: Pemurnian Qi tahap 1.');
   if(c.r>=1){c.en=100+daoLv(5)*3;
-    let g=qiGain(.6);if(quiet){g+=qiGain(1.3)*5;c.en=0}
-    t.push((quiet?'Aku berkultivasi dalam pengasingan. ':'')+`Qi bertambah ${big(g)}.`+addQi(g));
+    let g=qiGain(.6);if(quiet){g+=qiGain(1.3)*5*(lp?quiet.qi:1);c.en=0}
+    t.push((quiet&&!lp?'Aku berkultivasi dalam pengasingan. ':'')+`Qi bertambah ${big(g)}.`+addQi(g));
     if(c.beast)c.beast.L=Math.min(c.beast.L+1,L()+6);
     const sc=sect();if(sc){c.stones+=stip(c.srank);if(sc.n.includes('Buddha'))fx({hea:2,karma:2});if(sc.n.includes('Bulan'))fx({loo:2});if(sc.n.includes('Vajra'))fx({hea:2});if(sc.path==='sesat')fx({karma:-3});promo()}
     if(c.techs.includes('iblisDarah'))fx({karma:-2});
@@ -824,7 +830,7 @@ function ageUp(quiet){
   if(S.rival)S.rival.L=Math.max(L()-2,Math.min(S.rival.L+R(0,1),L()+2));
   if(c.r>=2&&c.fz==null)c.fz=Math.max(18,Math.min(S.age,40));
   if(!S.jail&&!quiet){Q.push(...KJD.pilih(EV,M))}
-  npcYear(t);if(!quiet&&!S.jail&&S.age>=4)L0.c=chatYear();L0.nw=newsYear();
+  npcYear(t);if(!quiet&&!S.jail&&S.age>=4)L0.c=chatYear();if(!lp)L0.nw=newsYear();
   L0.t=t.filter(Boolean);
   if(!L0.t.length)L0.t.push(ch(['Tahun yang tenang.','Tidak banyak yang terjadi tahun ini.','Hidup berjalan seperti biasa.']));
   scanBio();if(S.log.length>500){const n=S.log.length-500;S.log.splice(0,n);S.bioP=Math.max(0,S.bioP-n)}
@@ -1777,12 +1783,15 @@ function menu(){
 /* ---------- mulai ---------- */
 GYA.pasang();
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(S&&!ovs.children.length)open(()=>tab(b.dataset.tab))});
-$('#ageBtn').onclick=()=>{if(ovs.children.length)return;ageUp()};
+$('#ageBtn').onclick=()=>{if(LMP.tahan){LMP.tahan=false;return}if(ovs.children.length||LMP.sibuk)return;ageUp()};
 $('#cvBtn').onclick=()=>{if(S&&!ovs.children.length)open(cvSheet)};
 $('#scn').onclick=()=>{if(S&&S.alive&&abd()&&!ovs.children.length)NAV.a&&open(()=>NAV.v('latar'))};
 $('#menuBtn').onclick=()=>{if(ovs.children.length&&S&&S.alive)return;ovs.innerHTML='';lastSheet=null;S?menu():creator()};
+LMP.pasang();
 /* jembatan untuk modul fitur (fitur/*.js) */
-window.KS={get S(){return S},EV,naikRanah,SUB_BODY:BODY,lanjutLembar:()=>{if(lastSheet)lastSheet()},SECTS,fight,menu,HAIR,SKIN,ROOT,umurTampak:()=>appAge(),cvSheet,autoB,daoLv,meAv,foe,checkDeath,daoTambah,SECRET,BEAST,spend,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
+window.KS={get S(){return S},umur:ageUp,siapTerobos:()=>ready(),antre:()=>Q.length,lanjutQ:()=>nextQ(),tunda:v=>{TUNDA=v},persenQi:()=>Math.min(100,Math.round(cv().qi/need(L())*100)),
+// menjalankan f di salinan kehidupan; kehidupan asli, antrean, dan simpanan tidak tersentuh
+coba:f=>{const a=S,q=Q,t=TUNDA,n=INTI.sunyi;S=JSON.parse(JSON.stringify(S));Q=[];TUNDA=true;try{return f()}finally{S=a;Q=q;TUNDA=t;INTI.sunyi=n}},EV,naikRanah,SUB_BODY:BODY,lanjutLembar:()=>{if(lastSheet)lastSheet()},SECTS,fight,menu,HAIR,SKIN,ROOT,umurTampak:()=>appAge(),cvSheet,autoB,daoLv,meAv,foe,checkDeath,daoTambah,SECRET,BEAST,spend,CAVES,PILL,TECH,ARTS,KEY,norm,deathScreen,ganti:d=>{S=d;norm();Q=[];lastSheet=null;PB=null;LA=null;SCN='';ovs.innerHTML='';render()},hasil,biaya,msI,bs,big,base,cp,sect,SRANK,POSTS,REALM,addQi,qiGain,promo,msU,rollRoot,SHOP,POL,abd,setLast:f=>{lastSheet=f},JOBS,JT,jTitle,jfix,eco,ECO,CTRY,L,lname,cv,NM,SUR,CLUBS,TRAITS,EDU,partner,ACT,SUB,item,sheet,card,open,close,toast,done,say,fx,once,mem,person,R,P,ch,cl,rp,esc,av,ico,save,render,addLog,relMood,wbar,tab,personSheet,sfx,ovs};
 MODS.forEach(m=>Object.assign(ACT,m.act||{}));
 const sv=load();
 if(sv&&sv.v===2){S=sv;norm();if(S.asc&&!S.alive){S.asc=false;S.alive=true;S.world='abadi';S.cv.r=8;S.cv.s=1;S.cv.qi=0;S.life=Math.max(S.life,S.age+10000)}render();if(!S.alive)deathScreen();else if(GYA.on())GYA.pembuka()}else creator();

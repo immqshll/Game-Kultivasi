@@ -22,7 +22,7 @@ window.KJD = (function () {
     const n = Math.min(...L.map(e => M.kali(e.id))), e = acak(sempit.length ? sempit : baru.length ? baru : L.filter(x => M.kali(x.id) === n)); M.catat(e.id); out.push(e); return out;
   };
   // Gelombang Binatang Roh datang dari ekosistem; kalau jadi datang, itulah kejadian tahun ini
-  M.gelombang = () => { if (!M.boleh('gelombangBinatangRoh')) return false; M.catat('gelombangBinatangRoh'); M.punya = S(); return true };
+  M.gelombang = () => { if (window.LMP && LMP.sibuk || !M.boleh('gelombangBinatangRoh')) return false; M.catat('gelombangBinatangRoh'); M.punya = S(); return true };
   M.tolakKaisar = () => { const g = G(); g.tolak++; return g.tolak >= D().tolakKaisar ? 'Aku lebih suka mengembara bebas. Utusan itu membungkuk dan berjanji tidak akan datang lagi. Kalau aku berubah pikiran, jabatan masih bisa kukejar lewat menu Istana Langit.' : 'Aku lebih suka mengembara bebas. Utusan itu berkata dia akan datang sekali lagi suatu hari nanti.' };
   return M;
 })();
