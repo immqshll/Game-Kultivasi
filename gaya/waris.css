@@ -1,0 +1,9 @@
+/* WASIAT & WARISAN: gulungan surat, pola cepat, dan pengatur bagian */
+.wrg{display:block;width:100%;height:auto;margin:2px 0 10px}
+.wrb{display:grid;grid-template-columns:12px minmax(0,1fr) 44px 48px 44px;gap:8px;align-items:center;min-height:60px;padding:6px 0;border-bottom:1.5px dashed color-mix(in srgb,var(--mut) 45%,transparent)}
+.wrb i{width:12px;height:34px;border-radius:6px}.wrb b,.wrb small{display:block;overflow-wrap:anywhere}.wrb b{font-size:16px;line-height:1.25}.wrb small{font-size:14px;line-height:1.3;color:var(--mut)}.wrb em{font-style:normal;font-weight:900;text-align:center;font-size:16px}
+.wrb button{width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-size:22px;font-weight:900;line-height:1}.wrb button:disabled{opacity:.4}
+.wrp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wrp button{min-height:64px;padding:9px 10px;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);text-align:left}.wrp b,.wrp small{display:block}.wrp b{font-size:15px}.wrp small{margin-top:2px;font-size:14px;line-height:1.3;color:var(--mut)}
+@media(max-width:340px){.wrp{grid-template-columns:1fr}.wrb{gap:6px;grid-template-columns:10px minmax(0,1fr) 44px 42px 44px}}.teks1 .wrp,.teks2 .wrp{grid-template-columns:1fr}
+.baru .wrb{border-bottom:1px solid var(--isi)}.baru .wrb button,.baru .wrp button{border:0;background:var(--isi);color:var(--tinta)}.baru .wrb small,.baru .wrp small{color:var(--tinta2)}
+.btn small.wru{display:block;margin-top:2px;font-size:14px;font-weight:700}

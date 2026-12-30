@@ -212,6 +212,14 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Data di `S.ikrar`; perjanjian menempel di `p.ps.pj`.
 - `INTI.kit` sekarang punya `harga`, `teks`, `cukup`, dan `bayar` yang memakai rupiah di dunia fana dan batu roh di Alam Abadi.
 
+## Wasiat dan warisan
+
+- `data/waris.js`: biaya, pola cepat, pesan terakhir, dan pertanyaan musyawarah serta sidang.
+- `fitur/waris.js` (`WRS`): surat wasiat, benda warisan, giok wasiat, harta orang tua, sengketa, dan pergantian generasi.
+- `ACT.inherit` memanggil `WRS.siap(anak)` sebelum kehidupan lama diganti, lalu `WRS.sambung(...)` sesudahnya. Pasangan, anak lain, orang tua, dan saudara berubah peran sesuai sudut pandang penerus.
+- Kematian Ayah atau Ibu lewat `WRS.tinggalan(p, t)`. Harta yang belum dibagi ada di `S.waris.kas`.
+- Notaris, sesepuh, dan pengacara memakai tokoh yang sudah ada.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

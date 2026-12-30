@@ -164,6 +164,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <link rel="stylesheet" href="gaya/hamil.css">
 <link rel="stylesheet" href="gaya/sambung.css">
 <link rel="stylesheet" href="gaya/ikrar.css">
+<link rel="stylesheet" href="gaya/waris.css">
 </head>
 <body>
 <div id="app">
@@ -238,6 +239,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="data/hamil.js"></script>
 <script src="data/sambung.js"></script>
 <script src="data/ikrar.js"></script>
+<script src="data/waris.js"></script>
 <script src="fitur/tarung.js"></script>
 <script src="data/rahasia.js"></script>
 <script src="fitur/rahasia.js"></script>
@@ -269,6 +271,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/hamil.js"></script>
 <script src="fitur/sambung.js"></script>
 <script src="fitur/ikrar.js"></script>
+<script src="fitur/waris.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -669,7 +672,7 @@ const daoQi=()=>1+daoLv(3)*.04+daoLv(6)*.03+daoLv(5)*.02;
 const talC=()=>Math.round(biaya(L())/4)+10;
 const talP=()=>Math.min(.95,.6+cv().form*.035);
 const bodyC=()=>Math.round(biaya(L())/5)+5;
-const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Aku dikaruniai|bercerai|rujuk dan menikah|memutuskan berpisah|dan Ibu rujuk|dengan sebutan|tanpa kata tiri|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
+const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Aku dikaruniai|bercerai|rujuk dan menikah|Urusan warisan|memutuskan berpisah|dan Ibu rujuk|dengan sebutan|tanpa kata tiri|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
 function scanBio(){if(!S.bio)S.bio=[];let i=Math.max(0,S.bioP||0);for(;i<S.log.length;i++){const l=S.log[i],f=l.sb||0;for(let j=f;j<l.t.length;j++)if(BIORX.test(l.t[j])){const x=l.t[j];if(!S.bio.some(b=>b.a===l.a&&(b.t.includes(x)||x.includes(b.t))))S.bio.push({a:l.a,t:x})};l.sb=l.t.length}S.bioP=Math.max(0,S.log.length-1);if(S.bio.length>150)S.bio=S.bio.slice(-150)}
 function snap(){const c=S.cv;return {m:S.money,s:c.stones,lv:L(),hap:S.hap,hea:S.hea,sma:S.sma,loo:S.loo,karma:S.karma,fame:S.fame}}
 const CHP=[['m','Uang',v=>rp(v)],['s','◆',v=>big(v)],['lv','Tahap',v=>v],['hap','Bahagia'],['hea','Sehat'],['sma','Cerdas'],['loo','Rupawan'],['karma','Karma'],['fame','Tenar']];
@@ -831,7 +834,7 @@ function ageUp(quiet){ // quiet: true = menutup diri, {lompat:1,qi} = satu tahun
     if(p.type==='Pacar'&&p.rel<15&&!lp&&P(.5)){p.alive=false;p.gone=1;t.push(`${p.name} memutuskanku.`);fx({hap:-15});return}
     const old=p.cul?p.age-150:p.age;const dz=old>70?(old-70)*.025:old>50?.006:.001;
     if(!p.imm&&!p.inw&&P(dz*(p.cek===S.age-1?.6:1))){p.alive=false;t.push(`${p.type}ku, ${p.name}, meninggal dunia di usia ${p.age}.`);fx({hap:-20});
-      if((p.type==='Ayah'||p.type==='Ibu')&&S.age>=18){const w=p.money||R(10,300)*1e6;S.money+=w;t.push(`Aku menerima warisan ${rp(w)}.`)}}});
+      if(p.type==='Ayah'||p.type==='Ibu')WRS.tinggalan(p,t)}});
   if(c.root===null&&S.age===6)Q.push(evRoot());
   else if(c.root>0&&c.r===0&&S.age>=6&&beginCult())t.push('Aku mulai berkultivasi: Pemurnian Qi tahap 1.');
   if(c.r>=1){c.en=100+daoLv(5)*3;
@@ -1318,9 +1321,9 @@ const ACT={
  sndT:()=>MSK.sakelar(),
  autoB:()=>{try{localStorage.setItem(AUTOK,autoB()?'0':'1')}catch(e){}toast('Pertarungan: '+(autoB()?'otomatis':'interaktif'));menu()},
  newGame:()=>{lastSheet=null;creator()},cheat:()=>open(cheatSheet),ach:()=>open(achSheet),prof:()=>open(profSheet),
- inherit:i=>{const p=S.people.find(x=>x.id===i);const m=Math.round(S.money*.8),st=Math.round(cv().stones*.8),gen=S.gen+1,fam=cv().r>=2?3:S.money>5e9?2:1;
+ inherit:i=>{const p=S.people.find(x=>x.id===i);const w=WRS.siap(p),m=w.uang,st=w.batu,gen=S.gen+1,fam=cv().r>=2?3:S.money>5e9?2:1;
    newLife({g:p.g,name:p.name,sur:S.sur,money:m,root:p.root??null,gen,fam,anak:1,cit:TKD.cheat()});S.age=p.age;S.cv.stones+=st;S.log=[{a:S.age,t:[`Aku ${p.name}, generasi ke-${gen}. Aku mewarisi ${rp(m)}${st?' dan '+bs(st):''}.`]}];setEdu(S.age);
-   if(S.cv.root==null&&S.age>6)setRoot(rollRoot(fam===3?2:0));if(S.age>=6)beginCult();save();render()}
+   if(S.cv.root==null&&S.age>6)setRoot(rollRoot(fam===3?2:0));if(S.age>=6)beginCult();WRS.sambung(w);save();render()}
 };
 function setEdu(a){const E=S.edu;if(a<6)return;if(a<12){E.cur=1;E.yrs=12-a}else if(a<15){E.lv=1;E.cur=2;E.yrs=15-a}else if(a<18){E.lv=2;E.cur=3;E.yrs=18-a}else E.lv=3}
 function jail(y,w){S.jail=y;S.record++;S.job=null;fx({hap:-20,karma:-10});lastSheet=null;done('bars','#d1d5db',`Aku tertangkap karena ${w}! Dipenjara ${y} tahun.`)}
@@ -1593,7 +1596,7 @@ const ABT={
    h+=`<div class="sec">Murid</div><p class="sub">${S.disc.length?esc(S.disc.join(', ')):'Belum punya murid.'}</p>`+item('disciple','','scroll','#bfdbfe','Terima murid baru','Murid mempersembahkan batu roh tiap tahun',null,S.disc.length>=12);
    sheet('Istana Langit',h)},
  aset:()=>{const c=cv();let h=`<p class="sub">Batu roh ${big(c.stones)} · kultivasi ×${caveMult()} dari kediaman terbaik</p><div class="sec">Kediaman abadi</div>`+CAVES.map((v,i)=>item('cave',i,v[3],S.caves.includes(i)?'#bbf7d0':'#fde68a',v[0],S.caves.includes(i)?'Milikku':`Kultivasi ×${v[2]}`,big(v[1])+' ◆',S.caves.includes(i)||c.stones<v[1])).join('');
-   h+=`<p class="sub" style="margin-top:12px">Harta di dunia fana: ${rp(S.money)}. Bisa ditukar ke batu roh di Paviliun Harta.</p>`;sheet('Aset Abadi',h)},
+   h+=`<p class="sub" style="margin-top:12px">Harta di dunia fana: ${rp(S.money)}. Bisa ditukar ke batu roh di Paviliun Harta.</p>`+INTI.html('asetAbadi');sheet('Aset Abadi',h)},
  aktivitas:()=>{if(window.WLY)return WLY.v('peta');sheet('Aktivitas Abadi',`<div class="sec">Kehidupan abadi</div>`+item('dharma','','scroll','#ddd6fe','Dengar ceramah Dao Agung','Cerdas & qi naik')+item('peach','','heart','#fbcfe8','Perjamuan Persik Abadi','Bahagia & ketenaran naik')+item('garden','','herb','#bbf7d0','Berkebun herba abadi','Dapat banyak herba')+item('stars','','star','#bfdbfe','Membaca nasib di bintang','Peruntungan acak')+item('wf','','lotus','#bbf7d0','Bertapa di air terjun bintang','Bahagia, sehat & qi')+`<div class="sec">Petualangan</div>`+item('arena','','sword','#fecaca','Duel di Arena Langit','20 energi · batu roh & ketenaran')+item('wander','','plane','#bae6fd','Berkelana ke alam lain','Kitab, pusaka, cinta, atau bahaya')+item('descend','','house','#fde68a','Turun ke dunia fana','Kunjungi keluarga di bumi'))}
 };
 const SUB={
@@ -1677,8 +1680,8 @@ function deathStory(){scanBio();const b=S.bio.slice(-6);return `<div class="sec"
 function deathScreen(){
   ovs.innerHTML='';lastSheet=null;
   const lk=S.tkd&&S.tkd.lk,kids=lk?[]:S.people.filter(p=>p.alive&&p.type==='Anak');const A=S.asc;
-  card(`<div class="pic">${A?ico('gate','#fff7ae'):lk?ico('yin','#ddd6fe'):ico('skull','#d1d5db')}</div><h2>${A?'Naik ke Alam Abadi':lk?'Benih kembali ke tanah':'Beristirahat dengan tenang'}</h2><p>${esc(S.name)} ${esc(S.sur)} ${A?'mencapai keabadian':lk?'memilih lahir kembali':'meninggal'} di usia ${S.age}.</p><div class="mini"><span>Harta ${rp(S.money)}</span><span>${esc(lname(L()))}</span><span>Karma ${S.karma}%</span><span>Ketenaran ${S.fame}%</span><span>Legenda ${cv().legends.length}/12</span></div>${A?'':TKD.htmlAkhir()+'<button class="btn g" data-pt>Pohon Takdir</button>'}${deathStory()}`+
-   kids.map(k=>`<button class="btn" data-k="${k.id}">Lanjut sebagai ${esc(k.name)} (${k.age} th)</button>`).join('')+`<button class="btn r" data-n>Hidup baru</button>`+(S.cheat.used&&!A?`<button class="btn g" data-rv>Cheat: Hidupkan kembali</button>`:'')+`<button class="btn g" data-ch>Kode cheat</button>`,
+  card(`<div class="pic">${A?ico('gate','#fff7ae'):lk?ico('yin','#ddd6fe'):ico('skull','#d1d5db')}</div><h2>${A?'Naik ke Alam Abadi':lk?'Benih kembali ke tanah':'Beristirahat dengan tenang'}</h2><p>${esc(S.name)} ${esc(S.sur)} ${A?'mencapai keabadian':lk?'memilih lahir kembali':'meninggal'} di usia ${S.age}.</p><div class="mini"><span>Harta ${rp(S.money)}</span><span>${esc(lname(L()))}</span><span>Karma ${S.karma}%</span><span>Ketenaran ${S.fame}%</span><span>Legenda ${cv().legends.length}/12</span></div>${A?'':TKD.htmlAkhir()+'<button class="btn g" data-pt>Pohon Takdir</button>'}${lk?'':WRS.htmlAkhir()}${deathStory()}`+
+   kids.map(k=>`<button class="btn" data-k="${k.id}">Lanjut sebagai ${esc(k.name)} (${k.age} th)<small class="wru">${WRS.untuk(k)}</small></button>`).join('')+`<button class="btn r" data-n>Hidup baru</button>`+(S.cheat.used&&!A?`<button class="btn g" data-rv>Cheat: Hidupkan kembali</button>`:'')+`<button class="btn g" data-ch>Kode cheat</button>`,
    ov=>{ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{close(ov);ACT.inherit(b.dataset.k)});ov.querySelector('[data-n]').onclick=()=>{close(ov);creator()};const pt=ov.querySelector('[data-pt]');if(pt){save();pt.onclick=()=>{close(ov);open(()=>TKD.v('pohon'))}}const rv=ov.querySelector('[data-rv]');if(rv)rv.onclick=()=>{close(ov);revive()};ov.querySelector('[data-ch]').onclick=()=>{close(ov);open(cheatSheet)}},true);
 }
 function akhiri(why,t){S.alive=false;recordLife(why);addLog(t);Q.length=0;save();render();deathScreen()}
@@ -1766,6 +1769,7 @@ const CHEATS={
  SEJUTAPENGIKUT:['+1 juta pengikut & centang biru di Kabarin',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;if(!g.akun)SOS.a.daftar();g.fol+=1e6;g.ver=1;g.th=null;SOS.fix()}}],
  JAGOKONTEN:['Semua keahlian konten & kepercayaan 100, suasana tenang',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;Object.keys(g.sk).forEach(k=>g.sk[k]=100);g.per=100;g.panas=0}}],
  PASANGANIDEAL:['Pasangan: percaya, kemesraan, rencana & restu 100, tanpa masalah',()=>{if(window.HUB){HUB.fix();const p=HUB.pas();if(p){Object.assign(p.ps,{per:100,hgt:100,visi:100,restu:100,kon:null});p.rel=100}else toast('Belum punya pasangan')}}],
+ WASIATLANGIT:['Surat wasiat sah, sengketa warisan selesai untukku, notaris, sesepuh, dan saudara 100',()=>{if(window.WRS)WRS.sempurna()}],
  CINTASETIA:['Saling percaya & kemesraan 100, semua masalah ikatan selesai, mantan siap diajak rujuk',()=>{if(window.IKR)IKR.sempurna()}],
  MERTUAIDAMAN:['Mertua, keluarga tiri, dan sesepuh hubungan 100, orang tua rukun 100, ganjalan selesai',()=>{if(window.SMB)SMB.sempurna()}],
  KEMBARLANGIT:['Percobaan punya anak berikutnya pasti berhasil, kembar, dan berbakat akar roh',()=>{if(window.HML){HML.fix();S.hamil.sk={pasti:1,kembar:1};if(!HML.pas())toast('Tersimpan. Berlaku setelah menikah')}}],
