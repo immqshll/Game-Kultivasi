@@ -8,7 +8,7 @@ window.SMP = (function () {
   const M = {}, D = () => DATA.simpanan, esc = t => KS.esc(t), act = (a, ic, bg, t, s, dis) => KS.item('smp', a, ic, bg, t, s, null, dis);
   const CAD = () => KS.KEY + '-cadangan';
   const baca = k => { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } };
-  M.teks = () => JSON.stringify({ app: D().penanda, versi: D().versiFile, dibuat: new Date().toISOString(), S: KS.S });
+  M.teks = () => JSON.stringify({ app: D().penanda, versi: D().versiFile, dibuat: new Date().toISOString(), S: KS.S, takdir: TKD.data() });
   M.nama = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `kultivasi-${String(KS.S.name || 'aku').toLowerCase().replace(/[^a-z0-9]/g, '') || 'aku'}-umur${KS.S.age}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json` };
 
   /* ---------- pembersihan ----------
@@ -42,12 +42,12 @@ window.SMP = (function () {
   const ringkas = s => `<b>${esc(s.name)} ${esc(s.sur || '')}</b><p class="sub">Umur ${Number(s.age).toLocaleString('id-ID')} · ${esc(KS.lname(s.cv.r >= 1 ? (s.cv.r - 1) * 9 + s.cv.s : 0))} · ${s.world === 'abadi' ? 'Alam Abadi' : 'Dunia fana'}</p><p class="sub">${KS.rp(s.money)} · ${KS.bs(s.cv.stones)}</p>`;
   const kabar = (ic, bg, h, p) => KS.card(`<div class="pic">${KS.ico(ic, bg)}</div><h2>${esc(h)}</h2><p>${esc(p)}</p><button class="btn" data-y>Oke</button>`, ov => { ov.querySelector('[data-y]').onclick = () => { KS.close(ov); if (KS.S.alive) KS.ACT.slots(); else KS.deathScreen() } });
   M.tinjau = teks => {
-    let s; try { s = M.periksa(teks) } catch (e) { return kabar('skull', '#fecaca', 'File ditolak', (typeof e === 'string' ? e : 'Isinya tidak bisa dibaca') + '. Simpanan sekarang tidak berubah.') }
-    KS.card(`<h2>Timpa simpanan?</h2><div style="text-align:left"><div class="sec">Dari file</div><div class="wcard">${ringkas(s)}</div><div class="sec">Yang akan diganti</div><div class="wcard">${ringkas(KS.S)}</div></div><p class="sub">Simpanan sekarang dicadangkan dulu, jadi impor ini bisa dibatalkan sekali. Tiga slot tidak berubah.</p><button class="btn r" data-y>Ya, timpa</button><button class="btn g" data-n2>Batal</button>`, ov => {
+    let s, tk = null; try { s = M.periksa(teks); const d = JSON.parse(teks); if (d.app && d.takdir && typeof d.takdir === 'object') tk = TKD.bersih(d.takdir) } catch (e) { return kabar('skull', '#fecaca', 'File ditolak', (typeof e === 'string' ? e : 'Isinya tidak bisa dibaca') + '. Simpanan sekarang tidak berubah.') }
+    KS.card(`<h2>Timpa simpanan?</h2><div style="text-align:left"><div class="sec">Dari file</div><div class="wcard">${ringkas(s)}</div><div class="sec">Yang akan diganti</div><div class="wcard">${ringkas(KS.S)}</div></div><p class="sub">Simpanan sekarang dicadangkan dulu, jadi impor ini bisa dibatalkan sekali. Tiga slot tidak berubah.</p><p class="sub">${tk ? `Benih Dao: file ${tk.total}, perangkat ini ${TKD.data().total} (total diperoleh). Yang lebih besar dipakai.` : 'File ini belum punya data Benih Dao, jadi benih dan Pohon Takdir di perangkat ini tetap.'}</p><button class="btn r" data-y>Ya, timpa</button><button class="btn g" data-n2>Batal</button>`, ov => {
       ov.querySelector('[data-n2]').onclick = () => { KS.close(ov); KS.ACT.slots() };
       ov.querySelector('[data-y]').onclick = () => {
-        KS.close(ov); try { localStorage.setItem(CAD(), JSON.stringify({ t: new Date().toLocaleString('id-ID'), s: KS.S })) } catch (e) { return kabar('skull', '#fecaca', 'Impor dibatalkan', 'Penyimpanan perangkat penuh, jadi cadangan tidak bisa dibuat. Simpanan sekarang tidak berubah.') }
-        if (M.pasang(s)) kabar('scroll', '#bbf7d0', 'Impor berhasil', `Selamat datang kembali, ${KS.S.name}.`); else { localStorage.removeItem(CAD()); kabar('skull', '#fecaca', 'File ditolak', 'Isinya lolos pemeriksaan tapi tidak bisa dijalankan. Simpanan lama sudah dikembalikan.') }
+        KS.close(ov); try { localStorage.setItem(CAD(), JSON.stringify({ t: new Date().toLocaleString('id-ID'), s: KS.S, k: tk ? TKD.data() : null, kt: tk ? Math.max(tk.total, TKD.data().total) : 0 })) } catch (e) { return kabar('skull', '#fecaca', 'Impor dibatalkan', 'Penyimpanan perangkat penuh, jadi cadangan tidak bisa dibuat. Simpanan sekarang tidak berubah.') }
+        if (M.pasang(s)) { if (tk) TKD.gabung(tk); kabar('scroll', '#bbf7d0', 'Impor berhasil', `Selamat datang kembali, ${KS.S.name}.`) } else { localStorage.removeItem(CAD()); kabar('skull', '#fecaca', 'File ditolak', 'Isinya lolos pemeriksaan tapi tidak bisa dijalankan. Simpanan lama sudah dikembalikan.') }
       };
     }, true);
   };
@@ -71,7 +71,7 @@ window.SMP = (function () {
       i.onchange = () => { const f = i.files[0]; i.remove(); if (!f) return; const ovs = document.getElementById('ovs'); ovs.textContent = ''; if (f.size > D().maks) return kabar('skull', '#fecaca', 'File ditolak', 'Filenya terlalu besar. Simpanan sekarang tidak berubah.'); const r = new FileReader(); r.onload = () => M.tinjau(String(r.result)); r.onerror = () => kabar('skull', '#fecaca', 'File ditolak', 'File tidak bisa dibuka. Simpanan sekarang tidak berubah.'); r.readAsText(f) }; i.click();
     },
     tempel() { KS.card(`<h2>Impor dari teks</h2><p class="sub">Tempel teks simpanan yang pernah kamu salin.</p><textarea id="smpP" rows="6" style="width:100%;font:16px monospace" aria-label="Teks simpanan"></textarea><button class="btn" data-y>Periksa</button><button class="btn g" data-t>Batal</button>`, ov => { ov.querySelector('[data-t]').onclick = () => { KS.close(ov); KS.ACT.slots() }; ov.querySelector('[data-y]').onclick = () => { const v = ov.querySelector('#smpP').value; KS.close(ov); M.tinjau(v) } }, true) },
-    batal() { const c = baca(CAD()); if (!c || !c.s) return KS.toast('Tidak ada cadangan'); localStorage.removeItem(CAD()); if (M.pasang(c.s)) kabar('scroll', '#bbf7d0', 'Impor dibatalkan', `Kehidupan ${KS.S.name} sudah dikembalikan.`) }
+    batal() { const c = baca(CAD()); if (!c || !c.s) return KS.toast('Tidak ada cadangan'); localStorage.removeItem(CAD()); if (M.pasang(c.s)) { if (c.k && TKD.data().total === c.kt) TKD.ganti(c.k); kabar('scroll', '#bbf7d0', 'Impor dibatalkan', `Kehidupan ${KS.S.name} sudah dikembalikan.`) } }
   };
   M.html = () => { const c = baca(CAD()); return `<div class="sec">File simpanan</div>` + act('ekspor', 'scroll', '#bbf7d0', 'Ekspor ke file', 'Simpan kehidupan ini di luar browser') + act('impor', 'book', '#bfdbfe', 'Impor dari file', 'Diperiksa dan dikonfirmasi dulu sebelum menimpa') + act('salin', 'phone', '#fff', 'Salin sebagai teks', 'Kalau perangkatmu tidak bisa mengunduh') + act('tempel', 'phone', '#fff', 'Impor dari teks', '') + (c && c.s ? act('batal', 'hourglass', '#fecaca', 'Batalkan impor terakhir', `Kembali ke ${c.s.name}, umur ${c.s.age} · ${c.t}`) : '') };
   return M;

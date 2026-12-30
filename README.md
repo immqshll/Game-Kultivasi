@@ -171,6 +171,14 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - `INTI.sunyi` diulang tiap 10 tahun, jadi restu, wibawa, dan hubungan turun sekali tiap 10 tahun dan tidak di bawah batas `lantai`.
 - Data di `S.lompat`: kegiatan dan lama lompatan terakhir.
 
+## Kelahiran kembali
+
+- `data/takdir.js`: pelambatan qi Alam Abadi, rumus Benih Dao, 12 bonus Pohon Takdir, dan 8 Tantangan Hidup.
+- `fitur/takdir.js` (`TKD`): perhitungan benih, bonus, aturan tantangan, dan semua layarnya.
+- Data lintas kehidupan disimpan di kunci localStorage `kehidupan-kultivasi-takdir`, terpisah dari `S`, dan ikut diekspor.
+- Data per kehidupan di `S.tkd`. Nomor kehidupan (`id`) mencegah satu hidup dihitung dua kali.
+- Pelambatan hanya membagi `qiGain()`. Kebutuhan qi tiap tahap tidak berubah, jadi simpanan lama tidak kehilangan ranah.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

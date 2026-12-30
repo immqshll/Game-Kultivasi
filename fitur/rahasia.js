@@ -109,7 +109,7 @@ window.RHS = (function () {
     },
     peti(i, x) { const r = G().run, d = r && r.pintu[+i]; if (!d || d.t !== 'harta' || !d.peti[+x]) return; r.masuk = +i; M.peti(r, +x); terus(r, 'lanjut') },
     rehat(i, x) { const r = G().run, d = r && r.pintu[+i]; if (!d || d.t !== 'istirahat' || !['hp', 'bersih', 'asah'].includes(x)) return; r.masuk = +i; M.istirahat(r, x); terus(r, 'lanjut') },
-    pil() { const r = G().run, c = C(); if (!r || !(c.pills.heal > 0) || r.hp >= 1) return; c.pills.heal--; r.hp = Math.min(1, r.hp + .45); KS.save(); KS.open(() => M.v('hub')) },
+    pil() { const r = G().run, c = C(); if (!r || !(c.pills.heal > 0) || r.hp >= 1) return; if (TKD.tp()) return KS.toast('Tantangan Tanpa pil sedang berjalan'); c.pills.heal--; r.hp = Math.min(1, r.hp + .45); KS.save(); KS.open(() => M.v('hub')) },
     pulang() { const r = G().run; if (r) tampil(M.tutup(r, 'pulang')) }
   };
   return M;

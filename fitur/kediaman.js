@@ -25,7 +25,7 @@ window.KDM = (function () {
   };
   /* ---------- alkimia ---------- */
   M.ab = () => { const c = C(), s = KS.sect(); return c.alch + (s && s.alch || 0) + (S().ms ? Math.floor(S().ms.lv[1] / 2) : 0) + Math.floor(KS.daoLv(1) / 3) };
-  M.skorPil = (m, tunda, ab) => m * 72 + Math.min(16, ab * 1.6) + tunda; M.mutuPil = s => s >= 88 ? 3 : s >= 62 ? 2 : s >= 36 ? 1 : 0;
+  M.skorPil = (m, tunda, ab) => m * 72 + Math.min(16, ab * 1.6) + tunda + TKD.alk(); M.mutuPil = s => s >= 88 ? 3 : s >= 62 ? 2 : s >= 36 ? 1 : 0;
   const xpAlk = p => { const c = C(); c.ax += 5 + p.h; let t = ''; while (c.ax >= c.alch * 25 + 20) { c.ax -= c.alch * 25 + 20; c.alch++; t += ` Alkimia naik ke tingkat ${c.alch}!` } return t };
   const bayarPil = id => { const p = KS.PILL[id], c = C(); if (!p || !p.h || M.ab() < p.a) return null; if (c.herbs < p.h) { KS.toast(`Butuh ${p.h} herba`); return null } if (!KS.spend(10)) return null; c.herbs -= p.h; KS.save(); return p };
   const hasilPil = (id, q) => { const p = KS.PILL[id], c = C(), up = xpAlk(p), g = G(); if (q > (g.resep[id] || 0)) g.resep[id] = q; if (!q) { const b = Math.floor(p.h / 2); c.herbs += b; return ['cauldron', '#e5e7eb', `Racikannya gagal. ${b} herba masih bisa diselamatkan.` + up] } c.pills[id] = (c.pills[id] || 0) + q; return ['cauldron', '#fde68a', `Mutu ${D().mutu[q].toLowerCase()}! Aku mendapat ${q} ${p.n}.` + up] };
