@@ -25,7 +25,7 @@ html.baru body.abadi{
 /* jembatan ke variabel lama: menu yang belum digambar ulang tetap serasi */
 html.baru body{--bg:var(--latar);--card:var(--kartu);--soft:var(--isi);--ink:var(--tinta);--mut:var(--tinta2);--line:var(--garis);--judul:var(--aksen);background:var(--latar);background-image:none;color:var(--tinta);font-family:var(--f-teks)}
 html.baru body:not(.abadi){--jade:#2f6b4a;--red:#b0413a}
-html.baru body.abadi{--jade:#5a45ac;--red:#c0463f;--gold:#f0c868}
+html.baru body.abadi{--jade:#5a45ac;--red:#ff9b90;--gold:#f0c868}
 html.baru :is(.sheet h2,.card h2,.sec,.yr h3,.help h3,.vs){font-family:var(--f-judul)}
 
 html.baru body.abadi :is(.yr h3,.sec){color:var(--sinar)}

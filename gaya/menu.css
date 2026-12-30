@@ -1,0 +1,115 @@
+/* ============================================================
+   GAYA BARU: komponen menu (lembar, daftar, tab, kartu, tombol, bar, isian, mini-game)
+   Semua nilai diambil dari variabel di gaya/tema.css. Hanya berlaku kalau <html> punya kelas "baru".
+   Aturan bentuk: satu tombol utama per layar; baris daftar tenang; yang menunggu perhatian (.hl) terangkat dan bertepi emas.
+   ============================================================ */
+
+/* ---------- lembar dan dialog ---------- */
+.baru .ov{background:#17102ab8;animation:gtirai .2s ease-out}@keyframes gtirai{from{background:#17102a00}}
+.baru .sheet{border:0;border-radius:28px 28px 0 0;background:var(--latar);box-shadow:0 -10px 40px #00000040;padding:0 var(--s4) calc(env(safe-area-inset-bottom) + 28px);max-width:520px;scrollbar-width:thin;scrollbar-color:var(--garis) transparent;animation:glembar .28s cubic-bezier(.2,.85,.25,1)}
+@keyframes glembar{from{transform:translateY(56px);opacity:0}}
+.baru .hd{top:0;margin:0 calc(var(--s4)*-1) var(--s2);padding:22px var(--s4) 8px;gap:10px;background:var(--latar);z-index:3}
+.baru .hd:before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--garis)}
+.baru .sheet h2,.baru .card h2{font:700 25px/1.15 var(--f-judul);color:var(--tinta);letter-spacing:0}
+.baru :is(.x,.bk,.cr){border:0;background:var(--kartu);color:var(--tinta);box-shadow:var(--bayang);font-weight:800;transition:transform .12s}
+.baru .bk{font-size:0}.baru .bk:before{content:"";width:11px;height:11px;border-left:3px solid;border-bottom:3px solid;border-radius:1px;display:block;margin:auto;transform:translateX(2px) rotate(45deg)}
+.baru .cr{background:var(--isi);padding:11px}.baru :is(.x,.bk,.cr):active{transform:scale(.92)}
+.baru .card{border:0;border-radius:28px;background:var(--kartu);box-shadow:0 20px 60px #00000059;padding:22px 20px 20px;animation:gkartu .24s cubic-bezier(.2,1.1,.3,1)}
+.baru body.abadi .card,.baru body.abadi .sheet{box-shadow:0 0 0 1px #8f7bea55,0 20px 60px #000000a6}
+@keyframes gkartu{from{transform:translateY(14px) scale(.95);opacity:0}}
+.baru .card p{color:var(--tinta);line-height:1.5}.baru .card .sub{color:var(--tinta2)}
+.baru .card .pic{width:128px;height:128px;margin-bottom:10px;animation:gmuncul .4s .05s cubic-bezier(.2,1.5,.4,1) backwards}@keyframes gmuncul{from{transform:scale(.6);opacity:0}}
+
+/* ---------- judul bagian dan teks ---------- */
+.baru .sec{font:700 19px/1.25 var(--f-judul);margin:22px 2px 8px}.baru .hd+.sec{margin-top:6px}
+.baru .sub{font-weight:600;color:var(--tinta2);line-height:1.5}
+.baru .story{font-weight:600;font-size:15px;line-height:1.5;color:var(--tinta2);margin:8px 2px}.baru .story b{color:var(--aksen)}
+.baru .qt{font:italic 600 var(--t2)/1.5 var(--f-teks);color:var(--tinta2)}
+.baru .help p{line-height:1.6}.baru .help h3{font-size:19px}
+/* warna suasana hati dan ekonomi ditulis di HTML lama; di sini hanya digelapkan atau diterangkan supaya terbaca */
+html.baru body:not(.abadi) .sheet :is(b,span)[style^="color:#"]{filter:brightness(.52) saturate(1.5)}html.baru body.abadi .sheet :is(b,span)[style^="color:#"]{filter:brightness(1.35)}
+
+/* ---------- daftar: baris menyatu menjadi satu kelompok ---------- */
+.baru .item{margin:0 0 2px;padding:11px 14px;min-height:64px;gap:13px;border:0;border-radius:6px;background:var(--kartu);color:var(--tinta);box-shadow:none;transition:background .12s,transform .12s}
+.baru .item:not(.item:not([hidden]) + .item){border-top-left-radius:var(--r2);border-top-right-radius:var(--r2)}
+.baru .item:not(:has(+ .item:not([hidden]))){border-bottom-left-radius:var(--r2);border-bottom-right-radius:var(--r2);margin-bottom:10px}
+.baru .item.hl + .item{border-top-left-radius:var(--r2);border-top-right-radius:var(--r2)}.baru .item:has(+ .item.hl:not([hidden])){border-bottom-left-radius:var(--r2);border-bottom-right-radius:var(--r2);margin-bottom:8px}
+.baru .item .ic{width:44px;height:44px}
+.baru .item .tx b{font:700 var(--t2)/1.3 var(--f-teks)}
+.baru .item .tx small{display:block;margin-top:2px;font:600 var(--t1)/1.4 var(--f-teks);color:var(--tinta2)}
+.baru .item .r{font:800 var(--t1)/1.3 var(--f-teks);color:var(--tinta);font-variant-numeric:tabular-nums}
+.baru .item:not([disabled]):active{transform:none;background:var(--isi)}
+.baru .item[disabled]{opacity:1;color:var(--tinta2);background:color-mix(in srgb,var(--kartu) 45%,var(--latar))}
+.baru .item[disabled] .ic{opacity:.45;filter:saturate(.35)}.baru .item[disabled] :is(.tx b,.r){color:var(--tinta2);font-weight:600}
+.baru .item.hl{margin:4px 0 10px;border-radius:var(--r2);background:linear-gradient(100deg,color-mix(in srgb,var(--sinar) 26%,var(--kartu)),var(--kartu) 72%);box-shadow:inset 0 0 0 2px var(--sinar)}
+.baru .item.hl:active{background:var(--isi)}
+.baru .lipat summary{border:0;border-radius:var(--r2);background:var(--isi);color:var(--tinta);font:700 var(--t1)/1.3 var(--f-teks)}
+
+.baru .item .tx small{overflow-wrap:anywhere}
+@media(max-width:359px){.baru .item{padding:10px;gap:9px}.baru .item .ic{width:36px;height:36px}.baru .item .r{max-width:34%}}
+.baru.teks2 .item{padding:10px;gap:9px}.baru.teks2 .item .ic{width:36px;height:36px}.baru.teks2 .item .r{max-width:34%}
+
+/* ---------- tab ---------- */
+.baru .tabs{gap:6px;margin:2px calc(var(--s4)*-1) 0;padding:4px var(--s4) 6px;flex-basis:calc(100% + var(--s4)*2)}
+.baru .tabs button{border:0;border-radius:99px;padding:0 17px;background:var(--isi);color:var(--tinta);font:700 var(--t1)/1 var(--f-teks);transition:background .15s}
+.baru .tabs .on{background:var(--utama);color:var(--di-utama)}.baru .titik{right:4px;top:4px;border-color:var(--latar);background:var(--stat-sehat)}
+
+/* ---------- kartu isi, baris data ---------- */
+.baru .wcard{border:0;border-radius:var(--r2);background:var(--kartu);padding:14px 16px;margin:6px 0 10px}
+.baru .wcard[style*="border-color"]{border-left:6px solid}.baru .wcard[style*="border-color:var(--line)"]{border-left:0}
+.baru .wcard>b{font:700 17px/1.3 var(--f-teks)}
+.baru .wcard[style*="background"]{background:color-mix(in srgb,var(--stat-karma) 20%,var(--kartu))!important;color:var(--tinta)!important}
+.baru .kz-row{padding:9px 0;border-bottom:1px solid var(--garis);font-weight:600;font-size:15px}.baru .kz-row:last-child{border-bottom:0}.baru .kz-row b{font-weight:800;color:var(--tinta)}
+.baru .grid2{gap:0 18px;margin:4px 0 14px}.baru .grid2 div{padding:9px 0;border-bottom:1px solid var(--garis);font-weight:600;color:var(--tinta2)}.baru .grid2 b{color:var(--tinta);font-weight:800}
+.baru .dcard{border:0;border-radius:var(--r2);background:var(--kartu)}
+.baru .pva{border:4px solid var(--kartu);box-shadow:0 0 0 2px var(--sinar)}.baru .pv{gap:16px;margin:4px 4px 12px}.baru .pv>div>b{font:700 var(--t3)/1.2 var(--f-judul)}
+.baru .ach div{border:0;border-radius:var(--r1);background:var(--kartu)}
+.baru :is(.kz-chip,.ef){border:0}.baru .kz-chip{background:var(--isi);color:var(--tinta);font-weight:700}
+.baru .kz-chip.no{background:#f7c9c3;color:#3a100b}.baru .kz-chip.ya{background:#bfe3cb;color:#0d2e1c}
+.baru .codes code{border:0;background:var(--isi)}
+
+/* ---------- bar ---------- */
+html.baru body.abadi .wb i b{filter:brightness(1.4) saturate(.9)}
+.baru .wb{grid-template-columns:minmax(0,1fr) minmax(52px,116px) 36px;font-weight:700;font-size:15px;margin:9px 0}.baru .wb i{height:9px;border:0;border-radius:9px;background:var(--garis)}.baru .wb i b{border-radius:9px}.baru .wb em{font-weight:800;color:var(--tinta);font-variant-numeric:tabular-nums}
+.baru .hp{height:14px;border:0;border-radius:9px;background:var(--garis)}.baru .hp i{border-radius:9px;background-image:linear-gradient(#ffffff59,transparent 55%)!important}
+.baru :is(.achbar,.kz-bar){height:9px;border:0;background:var(--garis)}.baru :is(.achbar,.kz-bar) i{border-radius:9px;background:var(--sinar)}
+.baru .sheet .qb,.baru .card .qb{height:12px;border:0;border-radius:9px;background:var(--garis)}.baru .sheet .qb i{border-radius:9px}
+
+/* ---------- tombol dan isian ---------- */
+.baru .btn{min-height:52px;border:0;border-radius:var(--r2);background:linear-gradient(var(--utama2),var(--utama));color:var(--di-utama);box-shadow:0 3px 0 var(--utama3);font:800 var(--t2)/1.25 var(--f-teks);transition:transform .1s,box-shadow .1s}
+.baru .btn.g{background:var(--isi);color:var(--tinta);box-shadow:0 3px 0 var(--garis)}
+.baru .btn.r{background:linear-gradient(#b9483e,#a33830);color:#fff;box-shadow:0 3px 0 #74241e}
+.baru .btn:not(:disabled):active{transform:translateY(3px);box-shadow:none}
+.baru .btn:disabled{opacity:1;background:var(--garis);color:var(--tinta2);box-shadow:none}
+.baru .btn small{font-weight:700;opacity:.92}
+.baru input{border:2px solid var(--garis);border-radius:var(--r2);background:var(--kartu);color:var(--tinta);font:700 var(--t2)/1.2 var(--f-teks);min-height:52px}.baru input::placeholder{color:var(--tinta2);opacity:1}
+.baru .card input{background:var(--latar)}.baru label{font-weight:700;color:var(--tinta)}
+.baru .seg button{border:0;border-radius:var(--r1);background:var(--isi);color:var(--tinta);min-height:48px}.baru .seg button.on{background:var(--utama);color:var(--di-utama)}
+
+/* ---------- kuis dan mini-game ---------- */
+.baru .kz-p{font-weight:700;color:var(--tinta2)}.baru .kz-q{font:700 21px/1.35 var(--f-teks)!important}
+.baru .kz-o .btn{padding:12px 16px}.baru .kz-o .btn.g:disabled{background:var(--isi);color:var(--tinta)}
+.baru .kz-o .btn.kz-ok:disabled{background:#2f7d5b;color:#fff}.baru .kz-o .btn.kz-no:disabled{background:#a93b33;color:#fff}
+.baru .mg-bar{height:52px;border:0;border-radius:var(--r2);background:var(--garis);overflow:visible;margin:18px 0}
+.baru .mg-z{background:linear-gradient(#5fd08f,#2f9a62);border-radius:10px;top:4px;bottom:4px;box-shadow:0 0 16px #5fd08f8c}
+.baru .mg-m{width:8px;margin-left:-4px;top:-7px;bottom:-7px;background:var(--tinta);border-radius:9px;box-shadow:0 0 0 3px var(--kartu)}
+.baru .mg-g{gap:12px;max-width:272px}.baru .mg-t{border:0;border-radius:22px;opacity:.5;box-shadow:inset 0 -6px 0 #00000030;transition:transform .1s}.baru .mg-t.on{opacity:1;transform:scale(1.06);box-shadow:0 0 0 4px var(--tinta),0 0 26px #ffffff80}
+
+/* ---------- pertarungan (dasar) ---------- */
+.baru .fg .pp{border:4px solid var(--isi);box-shadow:0 0 0 2px var(--garis)}.baru .fg b{font:700 15px/1.25 var(--f-teks)}
+.baru .niat{border:0;border-radius:var(--r2);background:var(--isi);color:var(--tinta);padding:10px 14px}.baru .niat small{color:var(--tinta2);font-weight:600}.baru .niat.besar{background:color-mix(in srgb,#d2433a 30%,var(--kartu));box-shadow:inset 0 0 0 2px #d2433a}
+.baru .blog{border:0;border-radius:var(--r2);background:var(--latar);padding:10px 14px}.baru .blog p{font-size:15px}
+.baru :is(.bmv,.bjr){gap:8px;margin-top:10px}.baru :is(.bmv,.bjr) .btn{border-radius:14px}
+
+/* ---------- gambar tempat dan peta ---------- */
+.baru .sheet .scene,.baru .wpeta{border:0;border-radius:20px;box-shadow:none;margin-bottom:12px}
+.baru .sheet .cap{background:#1a1430cc;color:#fff7e6;border-radius:99px;padding:5px 13px;font-weight:700}
+.baru .rjl i{border:0;background:var(--isi)}.baru .rjl .ok{background:#bfe3cb;color:#0d2e1c}.baru .rjl .kini{background:var(--sinar);color:#2b1d05;box-shadow:0 0 0 3px var(--aksen)}
+.baru .sorot{outline-color:var(--sinar)}
+
+/* ---------- komputer: lembar menjadi jendela di tengah ---------- */
+@media(min-width:900px){
+  .baru .ov{align-items:center;padding:24px}.baru .sheet{border-radius:28px;max-width:600px;max-height:min(86vh,860px);padding-left:24px;padding-right:24px}
+  .baru .hd{margin:0 -24px var(--s2);padding:20px 24px 8px}.baru .hd:before{display:none}.baru .tabs{margin:2px -24px 0;padding:4px 24px 6px;flex-basis:calc(100% + 48px);flex-wrap:wrap}
+  .baru .card{max-width:440px}.baru .item:not([disabled]):hover{background:var(--isi)}.baru .nb:hover{background:var(--isi)}.baru .btn:not(:disabled):hover{filter:brightness(1.06)}
+}
