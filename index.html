@@ -165,6 +165,7 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <link rel="stylesheet" href="gaya/sambung.css">
 <link rel="stylesheet" href="gaya/ikrar.css">
 <link rel="stylesheet" href="gaya/waris.css">
+<link rel="stylesheet" href="gaya/surat.css">
 </head>
 <body>
 <div id="app">
@@ -240,6 +241,15 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="data/sambung.js"></script>
 <script src="data/ikrar.js"></script>
 <script src="data/waris.js"></script>
+<script src="data/makam.js"></script>
+<script src="data/sim.js"></script>
+<script src="data/paspor.js"></script>
+<script src="data/paruh.js"></script>
+<script src="data/asrama.js"></script>
+<script src="data/tato.js"></script>
+<script src="data/kebiasaan.js"></script>
+<script src="data/gugat.js"></script>
+<script src="data/panggung.js"></script>
 <script src="fitur/tarung.js"></script>
 <script src="data/rahasia.js"></script>
 <script src="fitur/rahasia.js"></script>
@@ -272,6 +282,16 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/sambung.js"></script>
 <script src="fitur/ikrar.js"></script>
 <script src="fitur/waris.js"></script>
+<script src="fitur/makam.js"></script>
+<script src="fitur/sim.js"></script>
+<script src="fitur/paspor.js"></script>
+<script src="fitur/paruh.js"></script>
+<script src="fitur/asrama.js"></script>
+<script src="fitur/tato.js"></script>
+<script src="fitur/kebiasaan.js"></script>
+<script src="fitur/gugat.js"></script>
+<script src="fitur/panggung.js"></script>
+<script src="fitur/profesi.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -672,7 +692,7 @@ const daoQi=()=>1+daoLv(3)*.04+daoLv(6)*.03+daoLv(5)*.02;
 const talC=()=>Math.round(biaya(L())/4)+10;
 const talP=()=>Math.min(.95,.6+cv().form*.035);
 const bodyC=()=>Math.round(biaya(L())/5)+5;
-const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Aku dikaruniai|bercerai|rujuk dan menikah|Urusan warisan|memutuskan berpisah|dan Ibu rujuk|dengan sebutan|tanpa kata tiri|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
+const BIORX=/Lulus |menikah|menjadi orang tua|Aku menembus ke|diangkat menjadi|Aku mendirikan|TUMBANG|Naik jabatan|Alam Abadi terbuka|peringkat #1|permusuhan kami berakhir|Tubuhku naik|Tubuh naik|Pemahamanku naik|Pemahaman naik|Aku dipenjara|Aku bebas dari penjara|menerima warisan|Aku dikaruniai|bercerai|rujuk dan menikah|Urusan warisan|Pemakaman|memutuskan berpisah|dan Ibu rujuk|dengan sebutan|tanpa kata tiri|Menjinakkan|Aku diterima di|mengangkatku|Aku pindah ke|meninggal dunia|Aku mulai berkultivasi|lahir sebagai/;
 function scanBio(){if(!S.bio)S.bio=[];let i=Math.max(0,S.bioP||0);for(;i<S.log.length;i++){const l=S.log[i],f=l.sb||0;for(let j=f;j<l.t.length;j++)if(BIORX.test(l.t[j])){const x=l.t[j];if(!S.bio.some(b=>b.a===l.a&&(b.t.includes(x)||x.includes(b.t))))S.bio.push({a:l.a,t:x})};l.sb=l.t.length}S.bioP=Math.max(0,S.log.length-1);if(S.bio.length>150)S.bio=S.bio.slice(-150)}
 function snap(){const c=S.cv;return {m:S.money,s:c.stones,lv:L(),hap:S.hap,hea:S.hea,sma:S.sma,loo:S.loo,karma:S.karma,fame:S.fame}}
 const CHP=[['m','Uang',v=>rp(v)],['s','◆',v=>big(v)],['lv','Tahap',v=>v],['hap','Bahagia'],['hea','Sehat'],['sma','Cerdas'],['loo','Rupawan'],['karma','Karma'],['fame','Tenar']];
@@ -767,8 +787,8 @@ const lname=l=>{if(l<=0)return 'Manusia Fana';const r=Math.min(MAXR,Math.floor((
 const winP=(a,b)=>cl(.5+.3*Math.log2(Math.max(a,1)/Math.max(b,1)),.03,.97);
 const techQ=()=>cv().techs.reduce((t,k)=>{const x=TECH[k];return t+x.q*(x.el&&cv().els.includes(x.el)?1.5:1)},0);
 const sect=()=>cv().sect!=null?SECTS[cv().sect]:null;
-function cp(){const c=cv();if(c.r<1)return Math.round(3+S.hea/10);let m=1+c.techs.reduce((t,k)=>t+TECH[k].cp,0)+c.arts.reduce((t,i)=>t+ARTS[i][1]*(1+.25*(c.alv[i]||0)),0)+(sect()?sect().cp:0)+KDM.cpM();let v=base(L())*m*(1+c.form*.05)*(S.ms?1+S.ms.lv[4]*.04:1)*bodyM()*daoCp()*iwC()*KDM.cpK()*FKS.cpK()*JLN.cpK()*(1+Math.floor((S.menara&&S.menara.top||0)/10)*.02)*(1+(c.fs?c.fs.length:0)*DATA.terobosan.sempurna.cp);if(c.beast&&(c.beast.st==null||c.beast.st>=20||c.beast.s==='setia'))v+=base(c.beast.L)*.5;v*=.5+S.hea/200;return Math.round(v)}
-function qiGain(m=1){const c=cv();if(c.r<1)return 0;const v=need(L())*.1*ROOT[c.root][1]*(1+techQ())*(sect()?sect().q:1)*(S.assets.some(a=>a.k==='mount')&&!abd()?1.2:1)*caveMult()*KDM.qiK()*FKS.qiK()*JLN.qiK()*(S.ms?1+S.ms.lv[2]*.05:1)*daoQi()*(abd()?1:eco().qi)*iwQ()*(window.RMH?RMH.qiK():1)*TKD.qiK()*IKR.qiK()*m/(1+(c.r-1)*.35)/TKD.lambat(c.r);return Math.max(1,Math.round(v))}
+function cp(){const c=cv();if(c.r<1)return Math.round(3+S.hea/10);let m=1+c.techs.reduce((t,k)=>t+TECH[k].cp,0)+c.arts.reduce((t,i)=>t+ARTS[i][1]*(1+.25*(c.alv[i]||0)),0)+(sect()?sect().cp:0)+KDM.cpM();let v=base(L())*m*(1+c.form*.05)*(S.ms?1+S.ms.lv[4]*.04:1)*bodyM()*daoCp()*iwC()*KDM.cpK()*FKS.cpK()*JLN.cpK()*INTI.kali('cpK')*(1+Math.floor((S.menara&&S.menara.top||0)/10)*.02)*(1+(c.fs?c.fs.length:0)*DATA.terobosan.sempurna.cp);if(c.beast&&(c.beast.st==null||c.beast.st>=20||c.beast.s==='setia'))v+=base(c.beast.L)*.5;v*=.5+S.hea/200;return Math.round(v)}
+function qiGain(m=1){const c=cv();if(c.r<1)return 0;const v=need(L())*.1*ROOT[c.root][1]*(1+techQ())*(sect()?sect().q:1)*(S.assets.some(a=>a.k==='mount')&&!abd()?1.2:1)*caveMult()*KDM.qiK()*FKS.qiK()*JLN.qiK()*(S.ms?1+S.ms.lv[2]*.05:1)*daoQi()*(abd()?1:eco().qi)*iwQ()*(window.RMH?RMH.qiK():1)*TKD.qiK()*IKR.qiK()*INTI.kali('qiK')*m/(1+(c.r-1)*.35)/TKD.lambat(c.r);return Math.max(1,Math.round(v))}
 const ready=()=>cv().r>=1&&cv().r<MAXR&&cv().s===9&&cv().qi>=need(L());
 function addQi(n){const c=cv();if(c.r<1)return '';c.qi+=n;let out='';
   while(c.qi>=need(L())&&c.s<9){c.qi-=need(L());c.s++;out+=` Menembus ke ${lname(L())}!`}
@@ -834,10 +854,10 @@ function ageUp(quiet){ // quiet: true = menutup diri, {lompat:1,qi} = satu tahun
     if(p.type==='Pacar'&&p.rel<15&&!lp&&P(.5)){p.alive=false;p.gone=1;t.push(`${p.name} memutuskanku.`);fx({hap:-15});return}
     const old=p.cul?p.age-150:p.age;const dz=old>70?(old-70)*.025:old>50?.006:.001;
     if(!p.imm&&!p.inw&&P(dz*(p.cek===S.age-1?.6:1))){p.alive=false;t.push(`${p.type}ku, ${p.name}, meninggal dunia di usia ${p.age}.`);fx({hap:-20});
-      if(p.type==='Ayah'||p.type==='Ibu')WRS.tinggalan(p,t)}});
+      if(p.type==='Ayah'||p.type==='Ibu')WRS.tinggalan(p,t);MKM.wafat(p,t)}});
   if(c.root===null&&S.age===6)Q.push(evRoot());
   else if(c.root>0&&c.r===0&&S.age>=6&&beginCult())t.push('Aku mulai berkultivasi: Pemurnian Qi tahap 1.');
-  if(c.r>=1){c.en=100+daoLv(5)*3;
+  if(c.r>=1){c.en=100+daoLv(5)*3+(window.TTO?TTO.energi():0);
     let g=qiGain(.6);if(quiet){g+=qiGain(1.3)*5*(lp?quiet.qi:1);c.en=0}
     t.push((quiet&&!lp?'Aku berkultivasi dalam pengasingan. ':'')+`Qi bertambah ${big(g)}.`+addQi(g));
     if(c.beast)c.beast.L=Math.min(c.beast.L+1,L()+6);
@@ -908,7 +928,7 @@ const EV=[
  {id:'bakatTerpendam',c:()=>S.age>=6&&S.age<=17,h:'Bakat terpendam',i:'music',b:'#bbf7d0',t:'Guru mengajakku ikut lomba tingkat nasional.',o:[
    {l:'Ikut lomba',f:()=>{if(P((S.sma+S.loo)/220)){fx({fame:6,hap:10,money:5e6});return 'Aku juara 1! Hadiah Rp 5 jt.'}fx({hap:-3});return 'Aku belum menang.'}},{l:'Tidak tertarik',f:()=>'Aku menolak.'}]},
  {id:'tawaranRokok',c:()=>S.age>=13&&S.age<=25,h:'Tawaran rokok',i:'skull',b:'#e5e7eb',t:'Teman-teman menawariku rokok di belakang sekolah.',o:[
-   {l:'Coba',f:()=>{fx({hea:-6,hap:3});return 'Aku terbatuk-batuk.'}},{l:'Tolak',f:()=>{fx({hea:1,karma:2});return 'Aku menolak.'}}]},
+   {l:'Coba',f:()=>{fx({hea:-6,hap:3});if(window.KBS)KBS.tambah('rokok',22);return 'Aku terbatuk-batuk. Kebiasaan ini mudah dimulai dan sulit dihentikan.'}},{l:'Tolak',f:()=>{fx({hea:1,karma:2});return 'Aku menolak.'}}]},
  {id:'proyekBesar',c:()=>S.job&&S.age>=18,h:'Proyek besar',i:'palu',b:'#bfdbfe',t:'Bos menawarkan proyek besar dengan lembur berbulan-bulan.',o:[
    {l:'Terima',f:()=>{S.job.perf=cl(S.job.perf+20);fx({hap:-5,hea:-3});return 'Proyek sukses!'}},{l:'Tolak',f:()=>{S.job.perf=cl(S.job.perf-6);return 'Bos kecewa.'}}]},
  {id:'operasiDarurat',c:()=>jk()==='med',h:'Operasi darurat',i:'cross',b:'#fff',t:'Pasien kritis datang tengah malam. Semua dokter senior sedang cuti.',o:[{l:'Tangani sendiri',f:()=>{const j=jfix(S.job);if(P(.4+j.skill/150)){j.perf=cl(j.perf+20);fx({fame:4,karma:6});return 'Pasien selamat! Namaku jadi perbincangan di rumah sakit.'}j.perf=cl(j.perf-10);fx({hap:-10});return 'Pasien tidak tertolong. Aku sangat terpukul.'}},{l:'Rujuk ke RS lain',f:()=>{S.job.perf=cl(S.job.perf-3);return 'Pasien dirujuk. Aman, tapi tidak istimewa.'}}]},
@@ -1294,8 +1314,8 @@ const ACT={
  polQuit:()=>{const n=POL[S.pol][0];S.pol=null;done('crown','#e5e7eb',`Aku mundur dari jabatan ${n}.`)},
  adopt:()=>{if(S.money<50e6)return toast('Butuh Rp 50 jt');if(!once('adopt'))return;S.money-=50e6;const c=person('Anak',P(.5)?'m':'f',R(1,8),{rel:80});S.people.push(c);fx({hap:12,karma:5});done('heart','#fbcfe8',`Aku mengadopsi ${c.name} (${c.age} th) dari panti asuhan.`)},
  club2:i=>{S.club=+i;done('panji','#bfdbfe',`Aku bergabung dengan ekskul ${CLUBS[+i][0]}.`)},
- ctry:()=>open(()=>sheet('Pindah Negara',`<p class="sub">Gaji dan biaya hidup berbeda di tiap negara. Biaya pindah Rp 50 jt × biaya hidup.</p>`+CTRY.map((c,i)=>item('move',i,'plane',i===S.country?'#bbf7d0':'#bae6fd',c[0],`Gaji ×${c[1]} · biaya hidup ×${c[2]}`,i===S.country?'Di sini':rp(50e6*c[2]),i===S.country||S.money<50e6*c[2])).join(''),null,()=>tab('aktivitas'))),
- move:i=>{const c=CTRY[+i];if(S.money<50e6*c[2])return toast('Uang tidak cukup');S.money-=50e6*c[2];S.country=+i;fx({hap:8});done('plane','#bae6fd',`Aku pindah ke ${c[0]}. Hidup baru dimulai!`)},
+ ctry:()=>window.PSP?PSP.v('ngr'):open(()=>sheet('Pindah Negara',`<p class="sub">Gaji dan biaya hidup berbeda di tiap negara. Biaya pindah Rp 50 jt × biaya hidup.</p>`+CTRY.map((c,i)=>item('move',i,'plane',i===S.country?'#bbf7d0':'#bae6fd',c[0],`Gaji ×${c[1]} · biaya hidup ×${c[2]}`,i===S.country?'Di sini':rp(50e6*c[2]),i===S.country||S.money<50e6*c[2])).join(''),null,()=>tab('aktivitas'))),
+ move:i=>{if(window.PSP)return ACT.psp('ng:'+i);const c=CTRY[+i];if(S.money<50e6*c[2])return toast('Uang tidak cukup');S.money-=50e6*c[2];S.country=+i;fx({hap:8});done('plane','#bae6fd',`Aku pindah ke ${c[0]}. Hidup baru dimulai!`)},
  forge:i=>KDM.a.tempa(i),
  formStudy:()=>{const c=cv();if(c.form>=10)return;if(!spend(15))return;c.fxp+=10+Math.floor(S.sma/8);let t='Aku mempelajari susunan formasi kuno.';while(c.form<10&&c.fxp>=(c.form+1)*30){c.fxp-=(c.form+1)*30;c.form++;t+=` Formasi naik ke tingkat ${c.form}!`}done('gate','#ddd6fe',t)},
  formTrap:()=>{if(!spend(20))return;if(P(.45+cv().form*.05)){const v=Math.round(hasil(L())/3)+15;fx({stones:v});done('gate','#bbf7d0',`Formasi jebakanku menangkap binatang roh. Intinya senilai ${bs(v)}.`)}else done('gate','#e5e7eb','Jebakanku kosong. Binatang roh terlalu cerdik.')},
@@ -1327,7 +1347,7 @@ const ACT={
 };
 function setEdu(a){const E=S.edu;if(a<6)return;if(a<12){E.cur=1;E.yrs=12-a}else if(a<15){E.lv=1;E.cur=2;E.yrs=15-a}else if(a<18){E.lv=2;E.cur=3;E.yrs=18-a}else E.lv=3}
 function jail(y,w){S.jail=y;S.record++;S.job=null;fx({hap:-20,karma:-10});lastSheet=null;done('bars','#d1d5db',`Aku tertangkap karena ${w}! Dipenjara ${y} tahun.`)}
-function usePill(k){const c=cv();if(!(c.pills[k]>0))return;if(TKD.tp())return toast('Tantangan Tanpa pil sedang berjalan');let t='';
+function usePill(k){const c=cv();if(!(c.pills[k]>0))return;if(TKD.tp())return toast('Tantangan Tanpa pil sedang berjalan');if(window.KBS)KBS.pil();let t='';
   if(k==='tembus')return toast('Pil ini dipakai saat terobosan ranah');
   if(k==='qi'){if(c.r<1)return toast('Belum berkultivasi');const g=abd()?TKD.qiPil('qi'):Math.round(need(L())*.5);if(!g)return toast('Tubuhku sudah penuh. Lanjut tahun depan');t=`Qi +${big(g)}.`+addQi(g)}
   if(k==='heal'){fx({hea:40});t='Tubuhku pulih.';if(S.ill){t+=` Penyakit ${S.ill} lenyap!`;S.ill=null}}
@@ -1392,6 +1412,7 @@ const JTD=['Magang','Staf','Senior','Supervisor','Manajer','Direktur'];
 const jTitle=j=>JT[j.n]?JT[j.n][Math.min(5,(j.lvl||1)-1)]:`${JTD[Math.min(5,(j.lvl||1)-1)]} (${j.n})`;
 const jfix=j=>{if(j)for(const [k,v] of Object.entries({skill:10,str:20,boss:50,col:50}))if(j[k]==null)j[k]=v;return j};
 const JK={'Dokter':'med','Apoteker':'med','Perawat':'med','Tabib Ajaib':'med','Polisi':'sec','Tentara':'sec','Satpam':'sec','Pengawal Konglomerat':'sec','Programmer':'it','Guru':'edu','Pilot':'fly','Aktor / Aktris':'art','Influencer':'art','Desainer':'art'};
+if(window.DATA&&DATA.panggung){JOBS.push(...DATA.panggung.kerja);Object.assign(JT,DATA.panggung.jabatan);Object.assign(JK,DATA.panggung.jenis)}
 const jk=()=>S.job&&!S.jail?JK[S.job.n]||'off':null;
 
 /* ---------- interaksi ---------- */
@@ -1584,9 +1605,9 @@ function tab(k){
     if(!window.HBI)h+=`<div class="sec">Hobi & keahlian</div>`+HOB.map((x,i)=>item('hob',i,x[2],x[3],x[1],`${hobLv(S.sk[x[0]]||0)} · ${S.sk[x[0]]||0}/100`,null,a<x[5]||!!S.done['hb'+x[0]])).join('');
     h+=`<div class="sec">Jalan-jalan</div>`+GO.map((g,i)=>item('go',i,g[1],g[2],g[0],g[3]&&a>=18?rp(g[3]):'Gratis',null,a<g[6]||!!S.done['go'+i])).join('');
     if(!window.SHT)h+=`<div class="sec">Kesehatan</div>`+item('yoga','','lotus','#bbf7d0','Yoga','Sehat & bahagia',null,a<10)+item('diet','','herb','#bbf7d0','Diet sehat','Sehat & rupawan',null,a<14)+item('checkup','','cross','#fff','Cek kesehatan lengkap',a>=18?'Rp 3 jt · deteksi penyakit':'Gratis');
-    h+=`<div class="sec">Kerja sampingan</div>`+item('freelance','','phone','#bbf7d0','Proyek freelance','Hasil tergantung kecerdasan',null,a<16)+item('olshop','','money','#bbf7d0','Jualan online','Bisa untung atau rugi',null,a<15);
-    h+=`<div class="sec">Tempat tinggal</div>`+item('ctry','','plane','#bae6fd','Pindah negara',`Sekarang: ${CTRY[S.country][0]} · gaji ×${CTRY[S.country][1]}`,null,a<18);
-    h+=`<div class="sec">Sosial & hiburan</div>`+(window.SOS?'':item('post','','phone','#bfdbfe','Unggah ke media sosial','Ketenaran naik, bisa viral',null,a<13))+item('charity','','heart','#fbcfe8','Sedekah','Rp 10 jt · karma naik',null,a<18)+item('pet','','cat','#fed7aa','Adopsi hewan',S.pet?'Sudah punya '+S.pet:'Bahagia tiap tahun',null,a<8||!!S.pet)+item('trip','','plane','#bae6fd','Liburan','Rp 20 jt',null,a<18)+item('club','','music','#fbcfe8','Klub malam','',null,a<18)+item('plastic','','cermin','#fbcfe8','Operasi plastik','Rp 150 jt',null,a<18)+item('lotto','','crown','#fde68a','Beli lotere','Rp 100 rb · jackpot Rp 10 M',null,a<18)+item('casino','','dice','#bbf7d0','Kasino','Taruhan 10% uang',null,a<21);
+    if(!window.PRT)h+=`<div class="sec">Kerja sampingan</div>`+item('freelance','','phone','#bbf7d0','Proyek freelance','Hasil tergantung kecerdasan',null,a<16)+item('olshop','','money','#bbf7d0','Jualan online','Bisa untung atau rugi',null,a<15);
+    h+=`<div class="sec">Tempat tinggal</div>`+(window.PSP?item('psp','hub','plane','#bae6fd','Paspor & perjalanan',a<17?'Mulai umur 17':PSP.ket(),null,a<17):item('ctry','','plane','#bae6fd','Pindah negara',`Sekarang: ${CTRY[S.country][0]} · gaji ×${CTRY[S.country][1]}`,null,a<18));
+    h+=`<div class="sec">Sosial & hiburan</div>`+(window.SOS?'':item('post','','phone','#bfdbfe','Unggah ke media sosial','Ketenaran naik, bisa viral',null,a<13))+item('charity','','heart','#fbcfe8','Sedekah','Rp 10 jt · karma naik',null,a<18)+item('pet','','cat','#fed7aa','Adopsi hewan',S.pet?'Sudah punya '+S.pet:'Bahagia tiap tahun',null,a<8||!!S.pet)+(window.PSP?'':item('trip','','plane','#bae6fd','Liburan','Rp 20 jt',null,a<18))+item('club','','music','#fbcfe8','Klub malam','',null,a<18)+item('plastic','','cermin','#fbcfe8','Operasi plastik','Rp 150 jt',null,a<18)+item('lotto','','crown','#fde68a','Beli lotere','Rp 100 rb · jackpot Rp 10 M',null,a<18)+item('casino','','dice','#bbf7d0','Kasino','Taruhan 10% uang',null,a<21);
     if(window.KRM){if(a>=17)h+=`<div class="sec">Dunia gelap</div>`+INTI.html('gelap')}else h+=`<div class="sec">Dunia gelap</div>`+item('pick','','money','#bbf7d0','Mencopet','Risiko penjara',null,a<12)+item('rob','','mask','#9ca3af','Rampok bank','Kultivator lebih mudah lolos',null,a<18)+item('hack','','phone','#fca5a5','Retas sistem bank','Butuh Cerdas 70 · risiko penjara',null,a<16);
     sheet('Aktivitas',h);
   }
@@ -1769,6 +1790,21 @@ const CHEATS={
  SEJUTAPENGIKUT:['+1 juta pengikut & centang biru di Kabarin',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;if(!g.akun)SOS.a.daftar();g.fol+=1e6;g.ver=1;g.th=null;SOS.fix()}}],
  JAGOKONTEN:['Semua keahlian konten & kepercayaan 100, suasana tenang',()=>{if(window.SOS){SOS.fix();const g=S.sosmed;Object.keys(g.sk).forEach(k=>g.sk[k]=100);g.per=100;g.panas=0}}],
  PASANGANIDEAL:['Pasangan: percaya, kemesraan, rencana & restu 100, tanpa masalah',()=>{if(window.HUB){HUB.fix();const p=HUB.pas();if(p){Object.assign(p.ps,{per:100,hgt:100,visi:100,restu:100,kon:null});p.rel=100}else toast('Belum punya pasangan')}}],
+ PUSAKALELUHUR:['Pusaka keluarga tingkat 12 dan semua makam terawat',()=>{if(window.MKM)MKM.sempurna()}],
+ IZINLANGIT:['Semua SIM berlaku dan izin terbang pedang setinggi ranahku',()=>{if(window.SIM)SIM.sempurna()}],
+ PASPORDUNIA:['Paspor berlaku, izin menetap, dan 8 cap Paspor Roh lengkap',()=>{if(window.PSP&&!abd())PSP.sempurna()}],
+ UPAHBINTANG:['Kepala giliran di semua kerja paruh waktu, lelah hilang, target tabungan penuh',()=>{if(window.PRT&&!abd())PRT.sempurna()}],
+ RAJAKAMPUS:['Kamar bersih, teman sekamar dan penunggu Kamar 313 akrab, langsung ketua organisasi',()=>{if(window.ASR&&!abd())ASR.sempurna()}],
+ SEGELNAGA:['Segel roh terisi penuh tingkat 3 dan mutu semua tato 100',()=>{if(window.TTO)TTO.sempurna()}],
+ HIDUPBERSIH:['Semua vaksin aktif dan semua kecanduan hilang',()=>{if(window.KBS&&!abd())KBS.sempurna()}],
+ PALUHAKIM:['Bukti perkara 100, lawan lemah, pengacara dan mediator 100',()=>{if(window.HKM&&!abd())HKM.sempurna()}],
+ ALBUMEMAS:['Langsung jadi musisi ternama, semua keahlian 100',()=>{if(window.KAR)KAR.sempurna('musik')}],
+ PIALALAYAR:['Langsung jadi aktor ternama, semua keahlian 100',()=>{if(window.KAR)KAR.sempurna('aktor')}],
+ JUARADUNIA:['Langsung jadi atlet juara, semua keahlian 100',()=>{if(window.KAR)KAR.sempurna('atlet')}],
+ WAJAHMEREK:['Langsung jadi model ternama dengan kontrak merek (18+)',()=>{if(window.KAR)KAR.sempurna('model')}],
+ REGUBAJA:['Langsung jadi tentara dengan regu terbaik',()=>{if(window.KAR)KAR.sempurna('tentara')}],
+ BAYANGANNEGARA:['Langsung jadi agen rahasia dengan samaran sempurna',()=>{if(window.KAR)KAR.sempurna('agen')}],
+ BINTANGKHATULISTIWA:['Langsung jadi astronot yang sudah mencapai bulan',()=>{if(window.KAR)KAR.sempurna('antariksa')}],
  WASIATLANGIT:['Surat wasiat sah, sengketa warisan selesai untukku, notaris, sesepuh, dan saudara 100',()=>{if(window.WRS)WRS.sempurna()}],
  CINTASETIA:['Saling percaya & kemesraan 100, semua masalah ikatan selesai, mantan siap diajak rujuk',()=>{if(window.IKR)IKR.sempurna()}],
  MERTUAIDAMAN:['Mertua, keluarga tiri, dan sesepuh hubungan 100, orang tua rukun 100, ganjalan selesai',()=>{if(window.SMB)SMB.sempurna()}],

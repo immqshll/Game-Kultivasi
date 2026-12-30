@@ -273,6 +273,7 @@ window.KRJ = (function () {
       KS.wbar('Kinerja', j.perf, '#22c55e') + KS.wbar('Keahlian', j.skill, '#3b82f6') + KS.wbar('Stres', j.str, '#ef4444') +
       INTI.baris('Rapor tahun lalu', j.last || '-') + INTI.baris('Sisa cuti', k.cuti + ' hari') + `</div>`;
     h += `<div class="sec">Tugas khas ${esc(j.n)}</div>` + K.tugas().map(t => act('tg|' + t.id, t.ic, '#bfdbfe', t.n, `${t.d} · sisa ${INTI.sisa('tg' + t.id, 3)}×`, null, !INTI.sisa('tg' + t.id, 3))).join('');
+    if (window.KAR) h += KAR.item();
     h += `<div class="sec">Orang-orang</div>` + (b ? nav('org:' + b.id, KS.av(b), '', 'Atasan: ' + b.name, `${b.tr} · ${KS.relMood(b.rel)[0]}`, b.rel + '%') : '') +
       nav('rekan', 'heart', '#fbcfe8', 'Rekan kerja', `${K.rekan().length} orang${K.saingan() ? ' · saingan: ' + K.saingan().name : ''}`, j.col + '%');
     h += `<div class="sec">Karier</div>` + nav('nilai', 'chart', '#bbf7d0', 'Target & penilaian', `${k.hist.length} penilaian tersimpan`) +
@@ -391,7 +392,8 @@ window.KRJ = (function () {
       ['Pengalaman kerja', Math.min(14, st.kerjaTh * 2)],
       ['Ketenaran', Math.min(20, Math.round(st.fame / 5))],
       ['Kecerdasan', Math.round(st.sma / 10)],
-      [od ? 'Orang dalam: ' + od.name : 'Orang dalam', od ? 12 : 0]
+      [od ? 'Orang dalam: ' + od.name : 'Orang dalam', od ? 12 : 0],
+      ...(window.TTO ? TTO.cv(j) : [])
     ];
     return { b, total: b.reduce((a, x) => a + x[1], 0) };
   };
@@ -400,7 +402,7 @@ window.KRJ = (function () {
     const w = K.syarat(j), cv = K.cv(j), bt = K.batas(j), ok = !w.length || S().cheat.job, def = K.def(j.n), co = def[0][0] + ' ' + D().perusahaan[(+i + S().age) % D().perusahaan.length];
     let h = `<div class="wcard"><b>${esc(KS.JT[j.n] ? KS.JT[j.n][0] : j.n)}</b><p class="sub">${esc(co)} · ${esc(j.n)}</p>` + INTI.baris('Gaji awal', '± ' + rp(Math.round(j.s * KS.eco().price))) + INTI.baris('Syarat', w.length ? esc(w.join(', ')) : 'terpenuhi ✓') + INTI.baris('Puncak karier', esc(KS.JT[j.n] ? KS.JT[j.n][5] : 'Direktur')) + `</div>`;
     h += `<div class="sec">Tugas sehari-hari</div>` + def[1].map(t => `<p class="story"><b>${esc(t[1])}</b> · ${esc(t[2])}</p>`).join('');
-    h += `<div class="sec">Skor CV-mu: ${cv.total} (batas lolos berkas ${bt})</div>` + cv.b.map(x => INTI.baris(esc(x[0]), '+' + x[1])).join('');
+    h += `<div class="sec">Skor CV-mu: ${cv.total} (batas lolos berkas ${bt})</div>` + cv.b.map(x => INTI.baris(esc(x[0]), (x[1] < 0 ? '−' : '+') + Math.abs(x[1]))).join('');
     h += `<p class="story">Setelah lolos berkas: wawancara 2 soal ${esc(DATA.soal.topik[def[0][1]] || def[0][1])} + 1 pertanyaan HRD.</p>`;
     h += act('lamar|' + i, 'surat', '#bbf7d0', 'Kirim lamaran', ok ? (cv.total >= bt || S().cheat.job ? 'Berkas memenuhi batas' : 'Skor CV di bawah batas, kemungkinan ditolak') : 'Syarat belum terpenuhi', null, !ok || sudah('lm' + i) || (S().job && S().job.n === j.n));
     KS.sheet('Lowongan: ' + j.n, h, null, () => KS.tab('karier'));

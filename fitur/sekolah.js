@@ -151,6 +151,7 @@ window.SKL = (function () {
       (s.jen >= 2 ? nav('osis', 'crown', '#fde68a', I.osis, D().jabatanOsis[s.osis.jab]) : '') +
       nav('tempat', 'house', '#fed7aa', kampus() ? 'Tempat di kampus' : 'Tempat di sekolah', 'Kantin, perpustakaan, lapangan, ' + (kampus() ? 'klinik' : 'UKS')) +
       (s.jen >= 3 ? nav('beasiswa', 'crown', '#bbf7d0', 'Beasiswa', E().schol ? 'Sudah menerima beasiswa' : 'Lihat syarat & ikut seleksi') : '');
+    if (kampus() && window.ASR) h += KS.item('asr', 'hub', 'house', '#ddd6fe', 'Asrama & organisasi', ASR.ket());
     KS.sheet(s.nm, h, null, () => KS.tab('karier'));
   };
 

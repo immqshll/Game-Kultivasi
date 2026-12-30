@@ -241,6 +241,43 @@ window.INTI = (function () {
     k.rute = (V, fix) => x => { fix(); const s = String(x), n = s.indexOf(':'); (V[n < 0 ? s : s.slice(0, n)] || V.hub)(n < 0 ? '' : s.slice(n + 1)) };
     return k;
   };
+  /* ---------- perkakas lengkap untuk modul menu ----------
+     const k = INTI.alat('mkm', 'mk', 'makam', { kunci: ['Juru kunci', 'Juru kunci makam', 45, 50, 62, 76, 'Keterangan halaman'] })
+     tokoh: kunci: [type, kerja, hubungan awal, umur min, umur maks, umur pensiun, keterangan]. Data modul ada di S[kunci]. */
+  I.alat = (r, a, kunci, tokoh) => {
+    const k = I.kit(r, a, a + ':'), S = () => K().S, cl = (v, x = 0, y = 100) => Math.max(x, Math.min(y, v)), R = (x, y) => K().R(x, y), esc = t => K().esc(t), ch = L => L[Math.floor(Math.random() * L.length)], nama = g => ch(K().NM[g]) + ' ' + ch(K().SUR), T = tokoh || {}, tanda = n => (n >= 0 ? '+' : '−') + Math.abs(Math.round(n));
+    Object.assign(k, {
+      S, cl, R, esc, ch, nama, tanda, G: () => S()[kunci], C: () => S().cv, rp: n => K().rp(n), P: x => Math.random() * 100 < x, abadi: () => S().world === 'abadi', tenang: () => I.sunyi > 0, O: id => S().people.find(p => p.id === id) || null, nm: p => p.name.split(' ')[0], salin: x => JSON.parse(JSON.stringify(x)),
+      hidup: re => S().people.filter(p => p.alive && re.test(p.type)), keluarga: () => S().people.filter(p => p.alive && /^(Ayah|Ibu|Kakak|Adik|Kakek|Nenek|Anak|Suami|Istri)/.test(p.type)),
+      // nilai awal yang juga memperbaiki data rusak: tipe harus sama dengan contohnya
+      baru: isi => {
+        const s = S(); let g = s[kunci]; if (!g || typeof g !== 'object' || Array.isArray(g)) g = s[kunci] = {};
+        Object.entries(Object.assign({ rw: [], org: {} }, isi)).forEach(([x, v]) => { const t = g[x], L = Array.isArray(v); if (t === undefined || (L ? !Array.isArray(t) : v && typeof v === 'object' ? !t || typeof t !== 'object' || Array.isArray(t) : typeof v === 'number' ? !Number.isFinite(t) : false)) g[x] = v && typeof v === 'object' ? k.salin(v) : v });
+        Object.entries(T).forEach(([x, d]) => { if (d[7] ? g.org[x] && !g.org[x].name : !g.org[x] || !g.org[x].name) g.org[x] = k.npc(d[0], d[1], d[2], R(d[3], d[4])) }); return g;
+      },
+      // tokoh dengan penanda ke-8 baru dibuat saat dibutuhkan
+      hadir: x => { const g = k.G(), d = T[x]; if (!g.org[x]) g.org[x] = k.npc(d[0], d[1], d[2], R(d[3], d[4])); return g.org[x] },
+      catat: t => { const g = k.G(); g.rw.unshift({ a: S().age, t }); if (g.rw.length > 10) g.rw.length = 10 },
+      riwayat: j => k.G().rw.length ? `<div class="sec">${j || 'Catatan'}</div>` + k.G().rw.map(x => `<p class="story"><b>Umur ${x.a.toLocaleString('id-ID')}</b> · ${esc(x.t)}</p>`).join('') : '',
+      rinci: (L, akh) => L.filter(x => x[1]).map(([n, v]) => I.baris(esc(n), tanda(v) + (akh == null ? '%' : akh))).join(''),
+      peluang: (L, min, maks) => { const r = L.filter(x => x[1]).map(([n, v]) => [n, Math.round(v)]); return { r, n: cl(r.reduce((t, x) => t + x[1], 0), min == null ? 3 : min, maks == null ? 95 : maks) } },
+      orang: (x, s) => k.nav('org:' + x, K().av(k.G().org[x]), '', k.G().org[x].name, s || T[x][1], k.G().org[x].rel + '%'),
+      // tokoh menua, dan digantikan saat pensiun
+      tua: t => Object.entries(T).forEach(([x, d]) => { const p = k.G().org[x]; if (!p) return; p.age++; if (p.rel > 50 && I.sunyi <= 1) p.rel--; if (p.age > d[5]) { const n = p.name; Object.assign(p, { age: R(d[3], Math.min(d[4], d[3] + 8)), rel: Math.round(d[2] * .75 + p.rel * .25), name: nama(p.g), mem: [], tahu: [] }); t.push(`${n}, ${d[1].toLowerCase()} yang kukenal, pensiun. ${p.name} menggantikannya.`) } }),
+      biayaJamu: () => k.abadi() ? 0 : k.hrg(3e5),
+      pasang: (M, V, A, mod) => {
+        M.fix = M.fix || (() => { if (S()) k.baru({}) }); M.v = k.rute(V, M.fix); M.a = A; k.balik = x => () => K().open(() => M.v(x)); k.ke = x => K().setLast(() => M.v(x)); k.buka = x => K().open(() => M.v(x));
+        V.org = x => { const p = k.G().org[x]; if (!p) return V.hub(); K().sheet(p.name, k.kepala(p, `${p.kerja} · ${p.age} tahun · ${p.tr}`) + I.html('profil', p) + k.kenangan(p) + (T[x][6] ? `<p class="story">${T[x][6]}</p>` : '') + k.dekat(x, p, k.biayaJamu()), null, k.balik('hub')) };
+        A.sapa = x => { k.sapa(x, k.G().org[x]) }; A.jamu = x => { k.jamu(x, k.G().org[x], k.hrg(3e5)) };
+        M.cari = id => { const g = S() && S()[kunci]; return g && g.org ? Object.values(g.org).find(p => p && p.id === id) || null : null };
+        return I.daftar(Object.assign({ norm() { M.fix() }, cari: M.cari, bukaOrang(id) { const g = S()[kunci], x = g && g.org && Object.keys(g.org).find(z => g.org[z] && g.org[z].id === id); if (!x) return false; k.buka('org:' + x); return true }, act: { [r]: x => k.buka(x), [a]: v => { const [n, ...x] = String(v).split('|'); if (Object.prototype.hasOwnProperty.call(A, n)) A[n](...x) } } }, mod));
+      }
+    });
+    return k;
+  };
+  // hasil kali bonus dari semua modul yang punya qiK / cpK
+  I.kali = h => MODS.reduce((v, m) => m[h] ? v * m[h]() : v, 1);
+
   I.baris = (label, nilai) => `<div class="kz-row"><span>${label}</span><b>${nilai}</b></div>`;
   I.chip = t => `<span class="kz-chip">${t}</span>`;
 

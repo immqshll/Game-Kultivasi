@@ -220,6 +220,26 @@ Penurunan tahunan memakai `INTI.sunyi <= 1` supaya dihitung sekali saja selama M
 - Kematian Ayah atau Ibu lewat `WRS.tinggalan(p, t)`. Harta yang belum dibagi ada di `S.waris.kas`.
 - Notaris, sesepuh, dan pengacara memakai tokoh yang sudah ada.
 
+## Fitur 5 sampai 19
+
+Semua modul ini dibuat dengan `INTI.alat(rute, aksi, kunciSimpanan, tokoh)`: nilai awal yang juga memperbaiki data rusak, tokoh tetap, halaman tokoh, catatan, peluang, dan registri.
+
+| Modul | Berkas | Data | Isi |
+|---|---|---|---|
+| `MKM` | `makam.js` | `S.makam` | Pemakaman, ziarah, duka, pusaka keluarga yang naik tingkat tiap generasi |
+| `SIM` | `sim.js` | `S.sim` | SIM motor dan mobil, razia, izin terbang pedang |
+| `PSP` | `paspor.js` | `S.paspor` | Paspor, visa, izin tinggal, kewarganegaraan, liburan, Paspor Roh |
+| `PRT` | `paruh.js` | `S.paruh` | Kerja paruh waktu, tabungan, proyek lepas |
+| `ASR` | `asrama.js` | `S.asrama` | Kamar, teman sekamar, organisasi mahasiswa, Kamar 313 |
+| `TTO` | `tato.js` | `S.tato` | Tato (18+) dan segel roh |
+| `KBS` | `kebiasaan.js` | `S.kebiasaan` | Vaksin, musim wabah, kecanduan, pemulihan |
+| `HKM` | `gugat.js` | `S.gugat` | Gugatan perdata, bukti, mediasi, sidang, banding |
+| `KAR` | `panggung.js` | `S.panggung` | Mesin karier khusus: proyek tiga tahap, keahlian, reputasi, risiko, piala |
+| `PRF` | `profesi.js` | `S.panggung.d[karier].kh` | Halaman khas musisi, aktor, atlet, model, tentara, agen rahasia, astronot |
+
+- Modul bisa memberi `qiK()` dan `cpK()`; hasil kalinya dipakai lewat `INTI.kali('qiK')` dan `INTI.kali('cpK')`.
+- Empat pekerjaan baru ditambahkan ke `JOBS` dari `DATA.panggung.kerja`, jadi lamaran, gaji, dan jenjang tetap memakai `fitur/kerja.js`.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

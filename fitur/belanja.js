@@ -161,7 +161,7 @@ window.BLJ = (function () {
   B.jualToko = i => Math.round(nilaiJual(i) * (G().org.bekas.rel >= 60 ? 1.15 : 1));
   V.garasi = () => {
     const L = S().assets.filter(a => a.vk), g = G();
-    KS.sheet('Garasi', `<p class="sub">Kendaraan utama yang terawat menambah bahagia dan kinerja kerja. Yang rusak malah bikin terlambat.</p>` + (L.length ? L.map(a => nav('kd:' + a.vk.id, a.k, a.vk.id === g.utama ? '#bbf7d0' : '#fff', `${a.n} ${D().merek.dealer[a.vk.m][0]}`, `${a.vk.id === g.utama ? 'Utama · ' : ''}kondisi ${Math.round(a.vk.kond)}%${a.kpr ? ' · masih kredit' : ''}`, rp(a.val))).join('') : '<p class="story">Garasi kosong. Kunjungi dealer kendaraan.</p>'), null, back('hub'));
+    KS.sheet('Garasi', `<p class="sub">Kendaraan utama yang terawat menambah bahagia dan kinerja kerja. Yang rusak malah bikin terlambat.</p>` + (L.length ? L.map(a => nav('kd:' + a.vk.id, a.k, a.vk.id === g.utama ? '#bbf7d0' : '#fff', `${a.n} ${D().merek.dealer[a.vk.m][0]}`, `${a.vk.id === g.utama ? 'Utama · ' : ''}kondisi ${Math.round(a.vk.kond)}%${a.kpr ? ' · masih kredit' : ''}`, rp(a.val))).join('') : '<p class="story">Garasi kosong. Kunjungi dealer kendaraan.</p>') + KS.item('sim', 'hub', 'scroll', '#bfdbfe', 'SIM & pedang terbang', SIM.ket()), null, back('hub'));
   };
   V.kd = id => {
     const a = S().assets.find(x => x.vk && x.vk.id === id); if (!a) return V.garasi(); const v = a.vk, bs = biayaServis(a), cu = bulat(a.cost * .002);

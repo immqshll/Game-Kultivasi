@@ -79,6 +79,7 @@ window.SHT = (function () {
     let h = `<div class="wcard">` + KS.wbar('Sehat', Math.round(S().hea), '#ef4444') + D().bugar.map(b => KS.wbar(b[1], Math.round(g.bugar[b[0]]), b[2])).join('') + KS.wbar('Gizi', Math.round(g.gizi), '#22c55e') + KS.wbar('Istirahat', Math.round(g.tdr), '#64748b') + INTI.baris('Arah kesehatanku', `menuju ${tg}`) + `</div>`;
     if (sakti()) h += '<p class="story">Tubuh kultivatorku kebal dari penyakit biasa.</p>';
     h += nav('lat', 'gym', '#fecaca', 'Latihan', `Sisa ${INTI.sisa('latih', SESI)} sesi tahun ini`, null, false, INTI.sisa('latih', SESI) > 0) + nav('pola', 'herb', '#bbf7d0', 'Pola hidup', S().age < 18 ? 'Diatur orang tua sampai umur 18' : `${D().makan[g.makan][0]} · tidur ${D().tidur[g.tidur][0].toLowerCase()}`) + nav('org:dok', 'cross', '#fff', 'Dokter keluarga', curiga ? 'Ada gejala yang perlu diperiksa' : g.org.dok.name, null, false, curiga) + nav('peny', 'pill', '#fecaca', 'Penyakit & pengobatan', tahu.length ? tahu.map(p => p.n).join(', ') : 'Tidak ada yang diketahui', null, false, tahu.some(p => p.ter == null)) + nav('asur', 'scroll', '#ddd6fe', 'Asuransi kesehatan', D().asuransi[g.asur][0]);
+    if (window.KBS && S().world !== 'abadi') h += KS.item('kbs', 'hub', 'pill', '#ddd6fe', 'Vaksin & kebiasaan', KBS.ket(), null, false, /Kecanduan/.test(KBS.ket()));
     if (g.riw.length) h += `<div class="sec">Riwayat</div>` + g.riw.map(x => `<p class="story"><b>Umur ${x.a}</b> · ${esc(x.t)}</p>`).join('');
     KS.sheet('Kesehatan', h, null, () => KS.tab('aktivitas'));
   };

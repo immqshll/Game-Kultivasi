@@ -7,3 +7,4 @@
 @media(max-width:340px){.wrp{grid-template-columns:1fr}.wrb{gap:6px;grid-template-columns:10px minmax(0,1fr) 44px 42px 44px}}.teks1 .wrp,.teks2 .wrp{grid-template-columns:1fr}
 .baru .wrb{border-bottom:1px solid var(--isi)}.baru .wrb button,.baru .wrp button{border:0;background:var(--isi);color:var(--tinta)}.baru .wrb small,.baru .wrp small{color:var(--tinta2)}
 .btn small.wru{display:block;margin-top:2px;font-size:14px;font-weight:700}
+.mkg{display:block;width:100%;height:auto;margin:2px 0 10px;border-radius:16px}
