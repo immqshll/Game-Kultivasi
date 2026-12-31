@@ -393,7 +393,7 @@ window.KRJ = (function () {
       ['Ketenaran', Math.min(20, Math.round(st.fame / 5))],
       ['Kecerdasan', Math.round(st.sma / 10)],
       [od ? 'Orang dalam: ' + od.name : 'Orang dalam', od ? 12 : 0],
-      ...(window.TTO ? TTO.cv(j) : [])
+      ...(window.TTO ? TTO.cv(j) : []), ...(window.PJR ? PJR.cv() : [])
     ];
     return { b, total: b.reduce((a, x) => a + x[1], 0) };
   };

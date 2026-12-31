@@ -240,6 +240,20 @@ Semua modul ini dibuat dengan `INTI.alat(rute, aksi, kunciSimpanan, tokoh)`: nil
 - Modul bisa memberi `qiK()` dan `cpK()`; hasil kalinya dipakai lewat `INTI.kali('qiK')` dan `INTI.kali('cpK')`.
 - Empat pekerjaan baru ditambahkan ke `JOBS` dari `DATA.panggung.kerja`, jadi lamaran, gaji, dan jenjang tetap memakai `fitur/kerja.js`.
 
+## Fitur 20 sampai 24
+
+| Modul | Berkas | Data | Isi |
+|---|---|---|---|
+| `BGS` | `bangsawan.js` | `S.bangsawan` | Keraton fiktif: abdi sampai takhta, tugas, tanah, intrik, suksesi |
+| `PKP` | `perkumpulan.js` | `S.perkumpulan` | Organisasi gelap: tugas, pangkat, wilayah, menyusup, jalan keluar |
+| `PGL` | `pasar.js` | `S.pasar` | Pasar gelap: harga berbenih, gudang, barang palsu, razia; Pasar Bayangan di Alam Abadi |
+| `PJR` | `penjara.js` | `S.penjara` | Kelompok, kelas, surat, gelang penahan qi, bebas bersyarat, dan hidup setelah bebas |
+| `ASL` | `aliran.js` | `S.aliran` | Aliran sesat fiktif: menyelidiki, menolong keluarga, ikut, atau memimpin |
+
+- `KRM` (dunia gelap) tetap menjadi pintu masuk. Kelicinan, nama, kecurigaan, kru, dan polisi ada di `S.krim`. Penangkapan dari modul lain memakai `KRM.penjara(tahun, sebab, sunyi)`.
+- Gelar keraton diwariskan lewat `BGS.siap(p)` di `fitur/waris.js`.
+- Semua jalur organisasi gelap, pasar gelap, dan ikut aliran sesat hanya untuk umur 18 ke atas.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.
