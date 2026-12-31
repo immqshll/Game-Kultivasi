@@ -254,6 +254,19 @@ Semua modul ini dibuat dengan `INTI.alat(rute, aksi, kunciSimpanan, tokoh)`: nil
 - Gelar keraton diwariskan lewat `BGS.siap(p)` di `fitur/waris.js`.
 - Semua jalur organisasi gelap, pasar gelap, dan ikut aliran sesat hanya untuk umur 18 ke atas.
 
+## Fitur 25 sampai 27
+
+| Modul | Berkas | Data | Isi |
+|---|---|---|---|
+| `KBN` | `kebun.js` | `S.kebun` | Kebun binatang: penyelamatan, kesukaan satwa, bangunan, kelahiran, dilepas ke alam |
+| `DRH` | `darah.js` | `S.darah` | Klan Darah Malam (18+): haus, kendali, kekuatan, mengubah orang, sembuh; jalur Pemburu Fajar |
+| `HNT` | `hantu.js` | `S.hantu` | Rumah berhantu: petunjuk, menebak keinginan, wisata rumah hantu |
+
+- Wajah satwa digambar dari bentuk dasar di `DATA.kebun.satwa` lewat `KBN.wajah(jenis)`.
+- `DRH.malam()` membuat umur tampak berhenti (`appAge`) dan kebal penyakit biasa (`fitur/sehat.js`).
+- Makam dengan terawat di bawah 15 bisa mendatangkan leluhur; keinginannya selesai kalau terawat 60.
+- Kebun binatang bisa diwariskan lewat benda warisan.
+
 ## Gaya baru
 
 Tampilan baru adalah bawaan. Tampilan lama bisa dipilih lewat Menu → Tampilan dan diingat per perangkat.

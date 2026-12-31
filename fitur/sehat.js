@@ -13,7 +13,7 @@ window.SHT = (function () {
   const sudah = k => !!S().done['k:' + k], tandai = k => { S().done['k:' + k] = 1 };
   const bulat = n => { const s = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1)); return Math.round(n / s) * s };
   const hrg = n => n ? bulat(n * KS.eco().price) : 0;
-  const sakti = () => S().cv.r >= 2 || S().world === 'abadi';
+  const sakti = () => S().cv.r >= 2 || S().world === 'abadi' || !!(window.DRH && DRH.malam());
   const SESI = 4;
 
   /* ---------- data & migrasi ---------- */

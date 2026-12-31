@@ -254,6 +254,9 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="data/penjara.js"></script>
 <script src="data/aliran.js"></script>
 <script src="data/bangsawan.js"></script>
+<script src="data/kebun.js"></script>
+<script src="data/darah.js"></script>
+<script src="data/hantu.js"></script>
 <script src="fitur/tarung.js"></script>
 <script src="data/rahasia.js"></script>
 <script src="fitur/rahasia.js"></script>
@@ -301,6 +304,9 @@ button.scene{display:block;width:100%;padding:0;text-align:left;background:none}
 <script src="fitur/penjara.js"></script>
 <script src="fitur/aliran.js"></script>
 <script src="fitur/bangsawan.js"></script>
+<script src="fitur/kebun.js"></script>
+<script src="fitur/darah.js"></script>
+<script src="fitur/hantu.js"></script>
 <script src="data/panduan.js"></script>
 <script src="data/simpanan.js"></script>
 <script src="fitur/simpanan.js"></script>
@@ -805,7 +811,7 @@ function addQi(n){const c=cv();if(c.r<1)return '';c.qi+=n;let out='';
   return out}
 const path=()=>S.karma<30?'Jalan Iblis':S.karma>70?'Jalan Lurus':'Netral';
 const pwc=()=>cv().r>=1?REALM[cv().r].c:null;
-const appAge=()=>cv().r>=2&&cv().fz!=null?Math.min(S.age,cv().fz):S.age;
+const appAge=()=>window.DRH&&DRH.malam()?Math.min(S.age,S.darah.um):cv().r>=2&&cv().fz!=null?Math.min(S.age,cv().fz):S.age;
 const spend=n=>{if(S.cheat.nrg)return true;if(cv().en<n){toast(`Energi kurang (butuh ${n})`);return false}cv().en-=n;return true};
 const isC=()=>cv().r>=1;
 
@@ -855,7 +861,7 @@ function ageUp(quiet){ // quiet: true = menutup diri, {lompat:1,qi} = satu tahun
   }else immYear(t);
   iwYear(t);INTI.sunyi=quiet?INTI.sunyi+1:0;INTI.tahun(t);goalYear(t);
   S.hap=cl(S.hap+Math.sign(55-S.hap)*R(0,4));
-  if(c.r<2){if(S.age>45)S.hea=cl(S.hea-R(0,S.age>70?7:3));if(S.age>35)S.loo=cl(S.loo-R(0,2))}
+  if(c.r<2&&!(window.DRH&&DRH.malam())){if(S.age>45)S.hea=cl(S.hea-R(0,S.age>70?7:3));if(S.age>35)S.loo=cl(S.loo-R(0,2))}
   if(S.age<20)S.hea=cl(S.hea+R(0,2));
   if(window.SHT){}else if(S.ill){S.hea=cl(S.hea-R(3,8));t.push(`Penyakit ${S.ill} terus menggerogoti tubuhku.`)}
   else if(S.age>40&&c.r<2&&P(.04)){S.ill=ch(ILL);t.push(`Dokter mendiagnosis aku menderita ${S.ill}.`)}
@@ -1819,6 +1825,9 @@ const CHEATS={
  PASARBEBAS:['Kepercayaan pasar gelap 100, gudang terbesar, tanpa barang palsu',()=>{if(window.PGL)PGL.sempurna()}],
  KUNCIEMAS:['Di penjara: hormat 100 dan semua ijazah. Di luar: catatan kriminal bersih',()=>{if(window.PJR&&!abd())PJR.sempurna()}],
  PEMBEBAS:['Keluarga lepas dari aliran sesat, bukti penyelidikan 100',()=>{if(window.ASL)ASL.sempurna()}],
+ KEBUNBAHAGIA:['Kebun binatang lengkap, semua satwa sehat dan sejahtera 100',()=>{if(window.KBN)KBN.sempurna()}],
+ BULANPURNAMA:['Klan Darah Malam: tingkat tertinggi tanpa haus. Pemburu Fajar: jasa penuh (18+)',()=>{if(window.DRH)DRH.sempurna()}],
+ TEMANGAIB:['Semua petunjuk hantu terbuka, 4 jiwa menjadi teman, wisata paling seram',()=>{if(window.HNT&&!abd())HNT.sempurna()}],
  WASIATLANGIT:['Surat wasiat sah, sengketa warisan selesai untukku, notaris, sesepuh, dan saudara 100',()=>{if(window.WRS)WRS.sempurna()}],
  CINTASETIA:['Saling percaya & kemesraan 100, semua masalah ikatan selesai, mantan siap diajak rujuk',()=>{if(window.IKR)IKR.sempurna()}],
  MERTUAIDAMAN:['Mertua, keluarga tiri, dan sesepuh hubungan 100, orang tua rukun 100, ganjalan selesai',()=>{if(window.SMB)SMB.sempurna()}],
